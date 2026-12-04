@@ -1,5 +1,5 @@
 > **Judge 60-second test** (offline, no AI key or login needed)
-> 1. Open `<LIVE_URL>` (or run `npm install && npm run dev` and open http://localhost:5173), click **Load realistic sample demo** → in about 1 s you see "Export distribution deal · Reviewed as the Supplier · 20 clauses", risk index **92 Severe risk**, **14 high · 2 negotiate · 1 ok**, and a Trust panel that starts with "Offline mode. Instant demo".
+> 1. Open https://clauseradar-ai.vercel.app (or run `npm install && npm run dev` and open http://localhost:5173), click **Load realistic sample demo** → in about 1 s you see "Export distribution deal · Reviewed as the Supplier · 20 clauses", risk index **92 Severe risk**, **14 high · 2 negotiate · 1 ok**, and a Trust panel that starts with "Offline mode. Instant demo".
 > 2. Drag the **FX stress test** slider from 15% to 25% → "Contract value detected: EUR 480,000" and the margin at risk goes from **−EUR 72,000** to **−EUR 120,000** per year. The **§4.2** card "Uncapped penalty / liquidated damages" quotes the 2%-per-day clause with "✓ verbatim quote" and says it consumes the whole order after ~50 days.
 > 3. Click **Change party / AI**, choose **Distributor**, switch the **AI review** toggle off if it is on, click **Scan contract** → the same contract drops to **12 Low risk** (1 high · 1 negotiate · 15 ok), and clause 7.2's EUR 1,000 cap now reads "In your favour: very low liability cap for the other side".
 
@@ -80,8 +80,8 @@ Turkish, German and Arabic contracts, OCR for scanned PDFs, a jurisdiction profi
 ## Try it out / Working demo
 
 One click on **Load realistic sample demo** on the opening screen shows full results for a fictional export contract in about a second: no upload, no AI call, fully deterministic.
-- Live demo: **TODO (owner)**. Deploy to Vercel after approval (exact commands in `DEPLOY.md`), then paste the URL. Access: no login. Click one of the three *fictional sample* cards, or upload your own PDF/DOCX/TXT.
-- Source code: **TODO (owner)**. Push to a public GitHub repo, for example `github.com/<you>/clauseradar-ai`.
+- Live demo: https://clauseradar-ai.vercel.app (deployment steps are in `DEPLOY.md`). Access: no login. Click one of the three *fictional sample* cards, or upload your own PDF/DOCX/TXT.
+- Source code: https://github.com/ozgundoganbatuhan-lang/clauseradar-ai
 - Setup: `npm install && npm run dev` (Node 20+). An `ANTHROPIC_API_KEY` is optional; without it the app runs in offline-rules mode.
 
 ## Demo video

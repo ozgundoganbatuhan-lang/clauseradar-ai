@@ -14,3 +14,4 @@ coverage/
 test/.live-result.json
 *.log
 .DS_Store
+.vercel
