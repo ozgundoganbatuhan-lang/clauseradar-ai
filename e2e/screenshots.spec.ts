@@ -31,6 +31,17 @@ test('desktop walkthrough', async ({ page }) => {
   await page.screenshot({ path: `${dir}/07-email.png` });
 });
 
+test('compare versions', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.route('**/api/analyze', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ai: false }) }));
+  await page.goto('/');
+  await page.getByTestId('demo-compare').click();
+  await expect(page.getByTestId('change')).toHaveCount(7);
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${dir}/10-compare.png` });
+  await page.screenshot({ path: `${dir}/10b-compare-full.png`, fullPage: true });
+});
+
 test('mobile + dark', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, colorScheme: 'dark' });
   const page = await ctx.newPage();

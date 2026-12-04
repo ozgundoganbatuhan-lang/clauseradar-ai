@@ -40,6 +40,7 @@ Small exporters, freelancers and student founders sign contracts written by the 
 - **Claude Haiku 5.5** explains each risk in plain English, finds risks the rules missed and drafts balanced replacement wording.
 - Every finding is **red / amber / green**, cites the **verbatim clause**, and links to the highlighted text.
 - Outputs: a **risk index**, a category heat-map, an **FX stress test** (margin at risk for a currency move), a **word-level redline** downloadable as a `.docx` with tracked changes or as HTML, and an editable **negotiation e-mail**.
+- **Compare versions:** upload the original and the revised draft. Clauses are aligned by number and heading (with a wording-similarity fallback), changed clauses get a side-by-side word diff, the rules run on both versions to report risk deltas ("new red flag", "risk removed", "payment term shortened from 120 to 90 days"), and each change gets a better / worse / neutral verdict for your side. A summary ("Their revision made 7 changes: 3 worse for you…; risk index 92 → 93") and the change list go into the e-mail draft and the tracked-changes `.docx`. Rules only and offline; AI optionally explains the deltas under the same masking and checks. The demo uses a clearly labelled fictional v2 of the export sample.
 - A **"Not legal advice"** notice is shown on every screen.
 
 ### AI implementation
@@ -55,7 +56,7 @@ Small exporters, freelancers and student founders sign contracts written by the 
 ### How we built it
 
 Architecture diagram: `docs/architecture.svg` (PNG copy: `docs/architecture.png`).
-React 18 + TypeScript + Vite. pdf.js and mammoth handle in-browser PDF and DOCX extraction. A pure-TypeScript engine handles segmentation, party detection, rules, redaction and party-name masking, quote and explanation checks, a language guard, merge, LCS word diff, scoring and FX parsing. Claude API with structured outputs. A Vercel-style serverless function, and a Vite middleware that runs the same handler locally. Vitest (62 unit tests) and Playwright (16 end-to-end tests plus screenshots). A per-IP limit and a global daily cap (40 Anthropic calls per UTC day) shield the public demo from runaway cost; when either trips, the offline engine runs and the UI says why.
+React 18 + TypeScript + Vite. pdf.js and mammoth handle in-browser PDF and DOCX extraction. A pure-TypeScript engine handles segmentation, party detection, rules, redaction and party-name masking, quote and explanation checks, a language guard, merge, LCS word diff, scoring and FX parsing. Claude API with structured outputs. A Vercel-style serverless function, and a Vite middleware that runs the same handler locally. Vitest (91 unit tests) and Playwright (27 end-to-end tests plus screenshots). A per-IP limit and a global daily cap (40 Anthropic calls per UTC day) shield the public demo from runaway cost; when either trips, the offline engine runs and the UI says why.
 
 ### Challenges we ran into
 - **Trusting AI quotes.** Models paraphrase. The quote check maps a canonicalised match back to the original characters, so the UI only ever shows text that is really in the contract.
@@ -72,7 +73,7 @@ React 18 + TypeScript + Vite. pdf.js and mammoth handle in-browser PDF and DOCX 
 Hybrid systems with deterministic guardrails and an LLM for explanation and drafting are easier to trust and test than a pure-LLM pipeline. Structured outputs plus verification make LLM features testable.
 
 ### What's next for ClauseRadar AI
-Turkish, German and Arabic contracts, OCR for scanned PDFs, a jurisdiction profile (for example the EU Late Payment Directive and Turkish Commercial Code defaults), clause libraries per industry, and a "compare two versions" mode for negotiation rounds.
+Turkish, German and Arabic contracts, OCR for scanned PDFs, a jurisdiction profile (for example the EU Late Payment Directive and Turkish Commercial Code defaults), clause libraries per industry, and multi-round negotiation history on top of the two-version compare.
 
 ## Built with (tags)
 `typescript` `react` `vite` `anthropic` `claude` `claude-haiku` `structured-outputs` `pdf.js` `mammoth` `vitest` `playwright` `vercel` `node.js`
@@ -96,6 +97,7 @@ One click on **Load realistic sample** on the opening screen shows full results 
 5. `docs/screenshots/06-redline.png`: word-level redline + download
 6. `docs/screenshots/07-email.png`: negotiation e-mail draft
 7. `docs/screenshots/09-mobile-results-dark.png`: mobile, dark mode
+8. `docs/screenshots/10-compare.png`: compare versions, what changed and who it favours
 
 ## Limitations and external dependencies (disclosure per rules §7)
 - Not legal advice. Pattern-based rules can miss unusual wording, and the tool does not apply jurisdiction-specific mandatory law.

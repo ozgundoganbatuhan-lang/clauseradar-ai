@@ -59,3 +59,40 @@ export const AI_SCHEMA = {
     },
   },
 } as const;
+
+/**
+ * "Compare versions" request: only the changed clauses (already redacted client-side) plus the rule engine's
+ * verdict and risk deltas. The AI explains the deltas; it cannot change them.
+ */
+export interface CompareAiRequest {
+  mode: 'compare';
+  you: { name: string; side: string | null } | null;
+  other: { name: string; side: string | null } | null;
+  changes: { id: string; clauseId: string; heading: string; before: string; after: string; verdict: string; deltas: string[] }[];
+}
+
+export interface CompareAiResponse {
+  model: string;
+  explanations: { id: string; quote: string; explanation: string }[];
+}
+
+export const COMPARE_AI_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['explanations'],
+  properties: {
+    explanations: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['id', 'quote', 'explanation'],
+        properties: {
+          id: { type: 'string' },
+          quote: { type: 'string' },
+          explanation: { type: 'string' },
+        },
+      },
+    },
+  },
+} as const;

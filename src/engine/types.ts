@@ -45,6 +45,8 @@ export interface Finding {
   confidence: number; // 0..1
   verified: boolean; // quote found verbatim in the contract
   favours: 'you' | 'them' | 'neutral';
+  /** Rule findings only: the side the sentence burdens ('both' = mutual, null = could not be resolved). Used by the version comparison. */
+  hurts?: Side | 'both' | null;
 }
 
 export interface RejectedClaim {

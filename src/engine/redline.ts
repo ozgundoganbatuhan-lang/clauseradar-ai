@@ -5,9 +5,9 @@ export type Op = { kind: 'eq' | 'del' | 'ins'; text: string };
 const tokenize = (s: string) => s.match(/\s+|[A-Za-z0-9%$€£']+|[^\sA-Za-z0-9]/g) ?? [];
 
 /** Word-level LCS diff. Clauses are short, so O(n·m) is fine and dependency-free. */
-export function diffWords(a: string, b: string): Op[] {
-  const x = tokenize(a);
-  const y = tokenize(b);
+export function diffWords(a: string, b: string, tok: (s: string) => string[] = tokenize): Op[] {
+  const x = tok(a);
+  const y = tok(b);
   const n = x.length;
   const m = y.length;
   const dp: Uint16Array[] = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
@@ -77,6 +77,9 @@ export interface RedlinedClause {
   revised: string;
   ops: Op[];
   findings: Finding[];
+  /** Optional heading and note lines; when set they replace the default "Clause N — heading" line and the finding titles (used by the version comparison export). */
+  label?: string;
+  notes?: string[];
 }
 
 /** Apply each finding's counter-proposal to its quote and render the change as a redline. */
@@ -152,18 +155,18 @@ export function redlineDocumentXml(title: string, items: RedlinedClause[], discl
               : `<w:ins w:id="${++id}" ${rev}>${run(o.text)}</w:ins>`,
         )
         .join('');
-      return para(run(`Clause ${r.clause.id} — ${r.clause.heading}`, '<w:b/>')) + para(ops) + para(run(r.findings.map((f) => `• ${f.title}`).join('  '), '<w:i/><w:sz w:val="18"/>'));
+      return para(run(r.label ?? `Clause ${r.clause.id} — ${r.clause.heading}`, '<w:b/>')) + para(ops) + para(run((r.notes ?? r.findings.map((f) => f.title)).map((n) => `• ${n}`).join('  '), '<w:i/><w:sz w:val="18"/>'));
     })
     .join('');
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${para(run(title, '<w:b/><w:sz w:val="32"/>'))}${para(run(disclaimer, '<w:i/><w:sz w:val="18"/>'))}${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`;
 }
 
 /** .docx with tracked changes. JSZip is loaded on demand so it stays out of the first-load bundle. */
-export async function redlineDocx(title: string, items: RedlinedClause[], disclaimer: string): Promise<Blob> {
+export async function redlineDocx(title: string, items: RedlinedClause[], disclaimer: string, author?: string): Promise<Blob> {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
   zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
-  zip.file('word/document.xml', redlineDocumentXml(title, items, disclaimer));
+  zip.file('word/document.xml', redlineDocumentXml(title, items, disclaimer, undefined, author));
   return zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
 }

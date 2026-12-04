@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { AiRequest, AiResponse } from './engine/ai-contract';
+import type { AiRequest, AiResponse, CompareAiRequest, CompareAiResponse } from './engine/ai-contract';
 import { analyze, prepare } from './engine/analyze';
 import type { Analysis } from './engine/types';
 import { extractText } from './parse/extract';
-import { SAMPLES } from './samples';
+import { REVISED_SAMPLE, SAMPLES } from './samples';
+import { Compare } from './ui/Compare';
 import { Landing } from './ui/Landing';
 import { Results } from './ui/Results';
 import { Setup } from './ui/Setup';
@@ -13,7 +14,7 @@ import { Logo } from './ui/Logo';
 export const DISCLAIMER =
   'Not legal advice. ClauseRadar flags common risk patterns and drafts wording for discussion. It can miss issues or be wrong — have a qualified lawyer review important contracts before you sign.';
 
-type Stage = 'landing' | 'setup' | 'scanning' | 'results';
+type Stage = 'landing' | 'setup' | 'scanning' | 'results' | 'compare';
 
 export interface Doc {
   name: string;
@@ -24,14 +25,14 @@ export interface Doc {
 
 type Health = { ai: boolean; model?: string } | null;
 
-async function callAi(req: AiRequest): Promise<AiResponse> {
+async function postAi<Req, Res>(req: Req): Promise<Res> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 75_000);
   try {
     const res = await fetch('/api/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(req), signal: ctrl.signal });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(body.error || `AI service returned ${res.status}`);
-    return body as AiResponse;
+    return body as Res;
   } catch (e) {
     if (e instanceof DOMException && e.name === 'AbortError') throw new Error('AI took too long — showing offline rules.');
     if (e instanceof TypeError) throw new Error('AI service unreachable — showing offline rules.');
@@ -40,6 +41,9 @@ async function callAi(req: AiRequest): Promise<AiResponse> {
     clearTimeout(timer);
   }
 }
+
+const callAi = (req: AiRequest) => postAi<AiRequest, AiResponse>(req);
+const callCompareAi = (req: CompareAiRequest) => postAi<CompareAiRequest, CompareAiResponse>(req);
 
 export default function App() {
   const [stage, setStage] = useState<Stage>('landing');
@@ -50,6 +54,9 @@ export default function App() {
   const [result, setResult] = useState<Analysis | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pair, setPair] = useState<{ before: Doc; after: Doc; you: string | null } | null>(null);
+  const [compareError, setCompareError] = useState<string | null>(null);
+  const [comparing, setComparing] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -116,10 +123,37 @@ export default function App() {
     void run({ doc: d, you: s.you, offline: true });
   };
 
+  /** Compare two versions: both files are parsed in the browser; the comparison itself is rules only. */
+  const onCompareFiles = async (original: File, revised: File) => {
+    setCompareError(null);
+    setComparing(true);
+    try {
+      const [a, b] = await Promise.all([extractText(original), extractText(revised)]);
+      if (a.text.trim().length < 200 || b.text.trim().length < 200) throw new Error('Could not find enough text in one of the files to compare.');
+      setPair({ before: { name: a.name, text: a.text }, after: { name: b.name, text: b.text }, you: null });
+      setStage('compare');
+      window.scrollTo({ top: 0 });
+    } catch (e) {
+      setCompareError(e instanceof Error ? e.message : 'Could not read these files.');
+    } finally {
+      setComparing(false);
+    }
+  };
+
+  /** One click: the fictional export sample against its fictional revised draft. No upload, no AI call. */
+  const runCompareDemo = () => {
+    const s = SAMPLES.find((x) => x.id === REVISED_SAMPLE.of) ?? SAMPLES[0];
+    setPair({ before: { name: s.title, text: s.text, sample: true, suggestedYou: s.you }, after: { name: REVISED_SAMPLE.title, text: REVISED_SAMPLE.text, sample: true, suggestedYou: s.you }, you: s.you });
+    setStage('compare');
+    window.scrollTo({ top: 0 });
+  };
+
   const reset = () => {
     setStage('landing');
     setDoc(null);
     setResult(null);
+    setPair(null);
+    setCompareError(null);
   };
 
   return (
@@ -143,7 +177,7 @@ export default function App() {
       </div>
 
       <main>
-        {stage === 'landing' && <Landing samples={SAMPLES} onDemo={runDemo} onSample={(s) => openDoc({ name: s.title, text: s.text, sample: true, suggestedYou: s.you })} onFile={onFile} busy={busy} error={error} />}
+        {stage === 'landing' && <Landing samples={SAMPLES} onDemo={runDemo} onCompareDemo={runCompareDemo} onCompare={onCompareFiles} comparing={comparing} compareError={compareError} onSample={(s) => openDoc({ name: s.title, text: s.text, sample: true, suggestedYou: s.you })} onFile={onFile} busy={busy} error={error} />}
         {stage === 'setup' && doc && prepared && (
           <Setup
             doc={doc}
@@ -158,13 +192,16 @@ export default function App() {
           />
         )}
         {stage === 'scanning' && <Scanning ai={useAi && Boolean(health?.ai)} clauses={prepared?.clauses.length ?? 0} />}
+        {stage === 'compare' && pair && (
+          <Compare key={`${pair.before.name}|${pair.after.name}`} before={pair.before} after={pair.after} initialYou={pair.you} aiAvailable={Boolean(health?.ai)} callAi={callCompareAi} onRestart={reset} onScanRevised={() => openDoc(pair.after)} />
+        )}
         {stage === 'results' && result && doc && <Results doc={doc} analysis={result} onRestart={reset} onRerun={() => setStage('setup')} />}
       </main>
 
       <footer className="foot">
         <p>{DISCLAIMER}</p>
         <p>
-          Sample contracts are fictional and written for this demo. Documents are parsed in your browser; with AI on, only the clause text is sent to Anthropic's API, after e-mail addresses, phone numbers, IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders. Other names and addresses are not replaced. MIT licensed.
+          Sample contracts, including the revised draft used by the compare demo, are fictional and written for this demo. Documents are parsed in your browser; with AI on, only the clause text is sent to Anthropic's API, after e-mail addresses, phone numbers, IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders. Other names and addresses are not replaced. MIT licensed.
         </p>
       </footer>
     </div>

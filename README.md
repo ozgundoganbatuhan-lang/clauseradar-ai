@@ -28,6 +28,7 @@ Small exporters, SaaS buyers, freelancers and student founders who sign contract
 | **Explanation check** | When AI rewrites the explanation of a rule finding, every number in it must appear in the contract or in the rule's own calculation. If not, the rule's explanation is kept, and the Trust panel shows "explanations kept / reverted". |
 | **Privacy by default** | Files are parsed in the browser. Before the AI call, e-mail addresses, phone numbers (international format plus common Turkish and US local formats), IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders; other names and addresses are not. Placeholders are restored only on your device. You can switch AI off and nothing leaves your machine. |
 | **Language guard** | English only. A contract in another language gets a clear warning on the setup and results screens instead of a silent, falsely reassuring empty result. |
+| **Compare versions** | Upload two versions of the same contract (or press **Compare with revised draft** for a fictional v2 of the export sample). Clauses are aligned by number and heading, with a wording-similarity fallback for renumbered clauses. Each changed clause gets a side-by-side word diff, the rule engine runs on both versions and reports risk deltas ("new red flag", "risk removed", "payment term shortened from 120 days to 90 days"), and every change gets a verdict from your side: better, worse or neutral. A summary line ("Their revision made 7 changes: 3 worse for you…; risk index 92 → 93"), and the change list goes into the e-mail draft and a tracked-changes `.docx`. Fully offline; AI is optional and only explains the deltas, with the same masking, quote check and number check, and it cannot change a verdict. |
 | **Redline + e-mail** | A word-level redline that you can download as a `.docx` with real tracked changes (accept or reject each one in Word, LibreOffice or Google Docs) or as HTML, plus an editable negotiation e-mail. |
 | **FX stress test** | Detects the contract value and shows the margin at risk for an adverse currency move. |
 | **Graceful degradation** | No key, rate limit, timeout, refusal or malformed output: the app falls back to the rule engine and says why. |
@@ -45,13 +46,15 @@ npm run dev          # http://localhost:5173 (UI + /api/analyze in one process)
 
 AI is optional. To turn it on, set `ANTHROPIC_API_KEY`, or put the key in `~/.config/anthropic/key` or the file named by `ANTHROPIC_API_KEY_FILE`. The key is read **server-side only**. It is never bundled into the browser code. Without a key, the status pill shows "Offline rules engine" and everything else still works.
 
+To compare versions, press **Compare with revised draft** on the landing page (fictional, offline, no AI call), or upload an original and a revised file in the compare card.
+
 Production build + local preview (the same API middleware runs): `npm start`.
 
 ## Tests
 
 ```bash
-npm test             # 62 unit tests (Vitest): rules, perspective, quote check, explanation check, redaction + party masking, language guard, redline + docx tracked changes, scoring, FX, API handler, cost cap
-npm run e2e          # Playwright (16 tests): one-click demo + quote-check demo, offline flow, AI flow with an invented quote, reverted AI explanation, party masking, AI failure fallback, cost cap, PDF + DOCX upload, file errors, non-English warning, 375 px mobile + keyboard
+npm test             # 91 unit tests (Vitest): rules, version alignment + compare diff/verdicts, perspective, quote check, explanation check, redaction + party masking, language guard, redline + docx tracked changes, scoring, FX, API handler, cost cap
+npm run e2e          # Playwright (27 tests): one-click demo, compare-versions flow (demo, upload, .docx/e-mail export, AI explanation checks, AI failure, 375 px) + quote-check demo, offline flow, AI flow with an invented quote, reverted AI explanation, party masking, AI failure fallback, cost cap, PDF + DOCX upload, file errors, non-English warning, 375 px mobile + keyboard
 node scripts/eval.mjs # precision / recall, external set (3 real CUAD contracts) and own set (3 samples) reported separately; cached AI responses, --ai / --ai-external make 3 live calls each
 npm run screenshots  # regenerates docs/screenshots (offline/deterministic, no AI call)
 npm run test:live    # optional: one real Claude Haiku 5.5 call on the freelance sample (fractions of a cent)

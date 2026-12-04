@@ -1,4 +1,4 @@
-# ClauseRadar AI: demo video script (target 3:15, hard cap 4:00)
+# ClauseRadar AI: demo video script (target 3:30, hard cap 4:00)
 
 SLAY HACKS recommends a video of about 2–4 minutes. Keep this one under 4:00.
 Record at 1440×900 with `npm run dev` and AI on. Use the **fictional** export sample. Run one scan before recording so you know the timing; the AI review takes about 15–20 s, so cut that wait in editing or narrate over it.
@@ -13,8 +13,9 @@ Record at 1440×900 with `npm run dev` and AI on. Use the **fictional** export s
 | 1:50–2:15 | Findings list: click **§4.2** to jump to the highlighted clause; open the counter-proposal | "Each finding has a severity, a category and the exact quote, and clicking it jumps to the highlighted clause. This one works out that the penalty eats the whole order after about 50 days, and proposes 0.5% per week capped at 5%." |
 | 2:15–2:30 | Go back to Setup, pick **Distributor**, scan again offline, and show "In your favour: very low liability cap" | "Now flip sides. As the distributor, the same EUR 1,000 liability cap shows up green, in your favour. Same contract, different seat, different radar." |
 | 2:30–2:50 | **Redline** tab, scroll, click **Download .docx (tracked changes)** and open it in Word to show the revisions; then the **E-mail draft** tab | "Accepted counter-proposals turn into a Word file with tracked changes that the other side can accept or reject one by one, and into a polite, firm negotiation e-mail that cites the clause numbers. You can edit it before you send it." |
-| 2:50–3:07 | Quick cuts: terminal with `npm test` (62 passed) and `npm run e2e`; README architecture diagram | "Built with React, TypeScript and Vite, the Claude API, pdf.js and mammoth. There are 62 unit tests and a Playwright suite, including a test that feeds in an invented quote and checks it gets rejected. It works offline with the rule engine alone; AI adds explanations and extra findings." |
-| 3:07–3:15 | Back to the landing hero + logo | "ClauseRadar: read the fine print before it reads you." |
+| 2:50–3:05 | Back to the landing page, click **Compare with revised draft** (fictional v2, labelled). Show the summary line, one side-by-side diff (§3.1 payment 120 → 90 days, "better for you"), then switch **Viewing as** to Distributor | "Then the other side sends a revised draft. Compare versions lines up the clauses, even renumbered ones, and runs the same rules on both: seven changes, three worse for you, risk index 92 to 93. Each change has a word diff and a verdict for your side, and the list goes straight into the e-mail and the Word file. All offline." |
+| 3:05–3:20 | Quick cuts: terminal with `npm test` (91 passed) and `npm run e2e`; README architecture diagram | "Built with React, TypeScript and Vite, the Claude API, pdf.js and mammoth. There are 91 unit tests and a Playwright suite, including a test that feeds in an invented quote and checks it gets rejected. It works offline with the rule engine alone; AI adds explanations and extra findings." |
+| 3:20–3:28 | Back to the landing hero + logo | "ClauseRadar: read the fine print before it reads you." |
 
 ## Optional 10-second insert (offline, deterministic)
 Before the AI run, click **Load realistic sample** and show the box labelled **Demo of the quote check** in the Trust panel: one made-up claim, injected by the demo and rejected with "quote not found in the contract". Say on camera that it is a demonstration and not an AI output.

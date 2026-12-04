@@ -577,6 +577,7 @@ export function runRules(clauses: Clause[], ctx: RuleContext): Finding[] {
           confidence: hit.confidence ?? 0.9,
           verified: true,
           favours,
+          hurts: side,
         });
       }
     }

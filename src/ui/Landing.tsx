@@ -5,13 +5,21 @@ interface Props {
   samples: Sample[];
   onSample: (s: Sample) => void;
   onDemo: () => void;
+  onCompareDemo: () => void;
+  onCompare: (original: File, revised: File) => void;
+  comparing: boolean;
+  compareError: string | null;
   onFile: (f: File) => void;
   busy: boolean;
   error: string | null;
 }
 
-export function Landing({ samples, onSample, onDemo, onFile, busy, error }: Props) {
+const ACCEPT = '.pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';
+
+export function Landing({ samples, onSample, onDemo, onCompareDemo, onCompare, comparing, compareError, onFile, busy, error }: Props) {
   const input = useRef<HTMLInputElement>(null);
+  const [original, setOriginal] = useState<File | null>(null);
+  const [revised, setRevised] = useState<File | null>(null);
   const [over, setOver] = useState(false);
 
   return (
@@ -78,7 +86,7 @@ export function Landing({ samples, onSample, onDemo, onFile, busy, error }: Prop
           <input
             ref={input}
             type="file"
-            accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+            accept={ACCEPT}
             hidden
             data-testid="file-input"
             onChange={(e) => {
@@ -109,6 +117,55 @@ export function Landing({ samples, onSample, onDemo, onFile, busy, error }: Prop
               </span>
             </button>
           ))}
+        </div>
+      </section>
+
+      <section className="versions" aria-labelledby="versions-title">
+        <div className="versions-copy">
+          <p className="eyebrow">Compare versions</p>
+          <h2 id="versions-title">They sent back a revised draft. What changed, and who does it favour?</h2>
+          <p>
+            Upload the version you had and the one that came back. ClauseRadar lines the clauses up by number and wording, shows every edit side by side, runs the rules on both versions and gives each change a verdict from your seat: better, worse or neutral.
+          </p>
+          <button className="btn versions-demo" onClick={onCompareDemo} data-testid="demo-compare">
+            Compare with revised draft <span aria-hidden>→</span>
+          </button>
+          <p className="demo-note">Fictional contract and fictional revised draft · rules only, no AI call</p>
+        </div>
+        <div className="versions-form">
+          {(
+            [
+              ['original', 'Original', original, setOriginal],
+              ['revised', 'Revised draft', revised, setRevised],
+            ] as const
+          ).map(([id, label, file, set]) => (
+            <label key={id} className={`version-slot ${file ? 'set' : ''}`}>
+              <span className="version-label">{label}</span>
+              <span className="version-name">{file ? file.name : 'PDF, DOCX or TXT'}</span>
+              <span className="btn version-pick" aria-hidden>
+                {file ? 'Change' : 'Choose file'}
+              </span>
+              <input
+                type="file"
+                className="visually-hidden"
+                accept={ACCEPT}
+                data-testid={`compare-${id}`}
+                aria-label={`${label} version`}
+                onChange={(e) => {
+                  set(e.target.files?.[0] ?? null);
+                  e.target.value = '';
+                }}
+              />
+            </label>
+          ))}
+          <button className="btn versions-go" disabled={!original || !revised || comparing} onClick={() => original && revised && onCompare(original, revised)} data-testid="compare-run">
+            {comparing ? 'Reading both versions…' : 'Compare versions'}
+          </button>
+          {compareError && (
+            <p className="error" role="alert" data-testid="compare-error">
+              {compareError}
+            </p>
+          )}
         </div>
       </section>
 
