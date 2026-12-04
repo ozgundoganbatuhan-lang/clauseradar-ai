@@ -414,6 +414,11 @@ export const RULES: Rule[] = [
     title: 'Your data may be used for any purpose / AI training',
     test: (s) => {
       if (!/data/i.test(s) || !/(any purpose|train(ing)?|machine learning|sell)/i.test(s)) return null;
+      // A clause that forbids the use is protective, not risky ("shall never use ... to train").
+      // Carve-outs ("except", "unless", "other than") can re-open the use, so those still flag.
+      const prohibits = /\b(shall|will|may|must)\s+(not|never)\b|\bis\s+(strictly\s+)?prohibited\b|\bunder no circumstances\b/i.test(s);
+      const carveOut = /\b(except|unless|other than|save for|provided that)\b/i.test(s);
+      if (prohibits && !carveOut) return null;
       return {
         severity: 'red',
         hurts: 'customer',

@@ -10,7 +10,7 @@ There are two sets and they are reported separately: the **external set** (real 
 
 Three real commercial agreements taken unmodified from the [CUAD v1 dataset](https://www.atticusprojectai.org/cuad) (The Atticus Project, CC BY 4.0; originally public SEC EDGAR exhibits). Sources, licence and checksums: [`samples/EXTERNAL_SOURCES.md`](../samples/EXTERNAL_SOURCES.md).
 
-**Protocol.** The labels (the `external` block of `scripts/eval-labels.json`) were written by reading the contracts before the rule engine was run on them and without looking at the rules, and were not changed afterwards. The rules were not changed after the run either. Each label is a verbatim text anchor; the evaluator resolves it to the clause the segmenter put it in, so two labels that land in the same clause count once.
+**Protocol.** The labels (the `external` block of `scripts/eval-labels.json`) were written by reading the contracts before the rule engine was run on them and without looking at the rules, and were not changed afterwards. The rules were not changed after the run either. One later change (4 Dec 2026, after live QA): the data-use rule no longer flags clauses that *forbid* AI training or data sale unless they contain a carve-out ("except", "unless"…). Re-running `node scripts/eval.mjs` after that change gives the same external and own-set numbers shown below. Each label is a verbatim text anchor; the evaluator resolves it to the clause the segmenter put it in, so two labels that land in the same clause count once.
 
 | Sample | Mode | Clauses flagged | Labelled clauses found | Precision | Recall | Errors |
 |---|---|---|---|---|---|---|

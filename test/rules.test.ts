@@ -82,3 +82,15 @@ describe('fictional samples (regression)', () => {
     }
   });
 });
+
+describe('data-use negation', () => {
+  const dataRule = (text: string) => one(text, distributor).filter((f) => f.ruleId === 'data-any-purpose');
+  it('does not flag a clause that forbids AI training', () => {
+    expect(dataRule('Customer retains sole ownership of all Customer Data. Provider shall NEVER use, retain, or process Customer Data to train, fine-tune, or evaluate any artificial intelligence or machine learning models.')).toHaveLength(0);
+    expect(dataRule('Provider will not sell Customer Data.')).toHaveLength(0);
+  });
+  it('still flags permissive use and prohibitions with carve-outs', () => {
+    expect(dataRule('Provider may use Customer Data for any purpose, including to train machine learning models.')).toHaveLength(1);
+    expect(dataRule('Provider shall not use Customer Data to train models except in de-identified form.')).toHaveLength(1);
+  });
+});
