@@ -2,8 +2,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
-import { AI_SCHEMA, type AiRequest, type AiResponse } from '../src/engine/ai-contract';
-import { reserveDailyAiCall } from './aiBudget';
+import { AI_SCHEMA, type AiRequest, type AiResponse } from '../src/engine/ai-contract.js';
+import { reserveDailyAiCall } from './aiBudget.js';
 
 export const MODEL = process.env.CLAUSERADAR_MODEL || 'claude-haiku-5-5';
 const MAX_CHARS = 120_000;

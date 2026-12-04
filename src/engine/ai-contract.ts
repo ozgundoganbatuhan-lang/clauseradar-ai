@@ -1,4 +1,4 @@
-import { CATEGORIES } from './types';
+import { CATEGORIES } from './types.js';
 import type { Category, Severity } from './types';
 
 /** Shared request/response contract between the browser and the /api/analyze function. */

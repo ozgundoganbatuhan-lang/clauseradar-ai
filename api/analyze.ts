@@ -1,7 +1,7 @@
 // Vercel serverless function (Node.js runtime, Web-standard Request/Response handlers).
 // Set ANTHROPIC_API_KEY in the project's environment variables. Without it, the app
 // still works: the browser falls back to the offline rule engine.
-import { handleAnalyze, health } from '../server/analyze';
+import { handleAnalyze, health } from '../server/analyze.js';
 
 const json = (r: { status: number; body: unknown }) =>
   new Response(JSON.stringify(r.body), { status: r.status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
