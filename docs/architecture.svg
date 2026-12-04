@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>ClauseRadar AI architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d4a45"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d6b57"/></marker>
+    <style>
+      .lane{fill:#fbfaf6;stroke:#d9d4c7;stroke-width:1.5}
+      .lt{font-size:13px;font-weight:700;letter-spacing:.08em;fill:#6b7570}
+      .box{fill:#fff;stroke:#2b3531;stroke-width:1.5}
+      .hi{fill:#e6f1ec;stroke:#1d6b57;stroke-width:2}
+      .warn{fill:#fdf0ec;stroke:#b5432a;stroke-width:2}
+      .t{font-size:15px;font-weight:650;fill:#1b2420}
+      .s{font-size:12px;fill:#56615c}
+      .e{stroke:#3d4a45;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .eg{stroke:#1d6b57;stroke-width:1.8;fill:none;stroke-dasharray:6 4;marker-end:url(#ag)}
+      .el{font-size:11.5px;fill:#1d6b57;font-weight:600}
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#f4f1ea"/>
+  <text x="40" y="44" font-size="24" font-weight="700" fill="#1b2420">ClauseRadar AI — architecture</text>
+  <text x="40" y="68" font-size="13.5" fill="#56615c">Deterministic rule engine always runs in the browser; Claude is optional and every AI claim must pass the quote firewall.</text>
+
+  <!-- Lanes -->
+  <rect class="lane" x="30" y="92" width="1140" height="300" rx="14"/>
+  <text class="lt" x="50" y="118">BROWSER · src/engine (pure TypeScript, works offline)</text>
+  <rect class="lane" x="30" y="410" width="700" height="200" rx="14"/>
+  <text class="lt" x="50" y="436">SERVER · server/analyze.ts</text>
+  <rect class="lane" x="750" y="410" width="420" height="200" rx="14"/>
+  <text class="lt" x="770" y="436">EXTERNAL · optional</text>
+
+  <!-- Browser row -->
+  <rect class="box" x="50" y="140" width="170" height="78" rx="10"/>
+  <text class="t" x="66" y="170">Upload or sample</text><text class="s" x="66" y="190">PDF · DOCX · TXT</text><text class="s" x="66" y="206">pdf.js · mammoth, local</text>
+
+  <rect class="box" x="250" y="140" width="170" height="78" rx="10"/>
+  <text class="t" x="266" y="170">Clause segmenter</text><text class="s" x="266" y="190">numbered clauses</text><text class="s" x="266" y="206">+ party detection</text>
+
+  <rect class="hi" x="450" y="140" width="190" height="78" rx="10"/>
+  <text class="t" x="466" y="170">Rule engine</text><text class="s" x="466" y="190">25 deterministic checks,</text><text class="s" x="466" y="206">from "your" side</text>
+
+  <rect class="box" x="670" y="140" width="200" height="78" rx="10"/>
+  <text class="t" x="686" y="170">Merge + score</text><text class="s" x="686" y="190">risk index · FX stress test</text><text class="s" x="686" y="206">red / amber / green</text>
+
+  <rect class="box" x="900" y="140" width="250" height="78" rx="10"/>
+  <text class="t" x="916" y="170">Radar UI</text><text class="s" x="916" y="190">findings ↔ highlighted clause</text><text class="s" x="916" y="206">redline download · e-mail draft</text>
+
+  <path class="e" d="M220 179H248"/><path class="e" d="M420 179H448"/><path class="e" d="M640 179H668"/><path class="e" d="M870 179H898"/>
+
+  <!-- AI branch, browser side -->
+  <rect class="box" x="250" y="280" width="190" height="78" rx="10"/>
+  <text class="t" x="266" y="310">Redactor</text><text class="s" x="266" y="330">e-mails, phones, IBANs,</text><text class="s" x="266" y="346">tax IDs removed</text>
+
+  <rect class="warn" x="670" y="280" width="200" height="78" rx="10"/>
+  <text class="t" x="686" y="310">Quote firewall</text><text class="s" x="686" y="330">verbatim match or discard;</text><text class="s" x="686" y="346">discards shown to the user</text>
+
+  <path class="eg" d="M335 218V278"/><text class="el" x="343" y="252">AI on</text>
+  <path class="e" d="M770 280V220"/>
+
+  <!-- Demo button -->
+  <rect x="50" y="280" width="170" height="78" rx="10" fill="#1b2420"/>
+  <text x="66" y="310" font-size="14.5" font-weight="650" fill="#fff">One-click demo</text><text x="66" y="330" font-size="12" fill="#cfd8d3">sample → results ~1 s</text><text x="66" y="346" font-size="12" fill="#cfd8d3">offline, no AI call</text>
+  <path class="e" d="M135 280V220"/>
+
+  <!-- Server -->
+  <rect class="box" x="50" y="456" width="660" height="134" rx="10"/>
+  <text class="t" x="70" y="486">POST /api/analyze <tspan class="s">· Vite dev/preview middleware or Vercel Function</tspan></text>
+  <text class="s" x="70" y="510">• input validation + size limits        • per-IP rate limit</text>
+  <text class="s" x="70" y="530">• daily cost cap (AI_DAILY_CAP, optional KV counter)        • key stays server-side</text>
+  <text class="s" x="70" y="550">• structured-JSON contract, error → offline fallback with the reason shown</text>
+  <text class="s" x="70" y="570">GET /api/analyze → health ({ ai, model }) drives the "AI online / Offline" badge</text>
+
+  <!-- External -->
+  <rect class="hi" x="770" y="456" width="380" height="134" rx="10"/>
+  <text class="t" x="790" y="486">Anthropic Messages API</text>
+  <text class="s" x="790" y="510">Claude Haiku 5.5 · structured JSON</text>
+  <text class="s" x="790" y="530">explains risks, finds what rules missed,</text>
+  <text class="s" x="790" y="550">drafts balanced counter-wording + e-mail</text>
+  <text class="s" x="790" y="570">no key / cap hit / error → rules only</text>
+
+  <path class="eg" d="M345 358V454"/><text class="el" x="353" y="386">redacted clauses</text>
+  <path class="eg" d="M710 523H768"/>
+  <path class="eg" d="M600 456V372H760V360"/><text class="el" x="612" y="390">AI findings</text>
+</svg>

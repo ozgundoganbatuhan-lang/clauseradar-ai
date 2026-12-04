@@ -1,0 +1,36 @@
+FICTIONAL SAMPLE CONTRACT - written for the ClauseRadar demo. Not a real agreement. All parties, names and figures are invented.
+
+INDEPENDENT CONTRACTOR SERVICES AGREEMENT
+
+This Agreement is between Pixel Orchard Studio LLC (the "Client") and the individual designer named below (the "Contractor"). Contractor email: designer@example.com, phone +1 555 010 2233.
+
+1. Services
+1.1 The Contractor will design a mobile app interface and brand kit as described in Schedule A (the "Services").
+1.2 The Contractor shall provide unlimited revisions without additional fees.
+
+2. Fees and Payment
+2.1 The Client shall pay the Contractor USD 9,500 for the Services.
+2.2 Payment is due within ninety (90) days after the Client approves the deliverables, and approval is at the Client's sole discretion.
+2.3 All payments are made in US Dollars, and the Contractor bears all currency conversion costs and transfer fees.
+
+3. Deadlines
+3.1 If any deliverable is late, the Contractor shall pay a penalty of 10% of the total fee per day of delay.
+
+4. Intellectual Property
+4.1 All Work Product and all pre-existing materials, tools, templates and know-how of the Contractor used in the Services are hereby assigned to the Client.
+4.2 The Contractor shall not display or reference the Work Product in any portfolio.
+
+5. Non-Competition
+5.1 The Contractor shall not provide design services to any competitor of the Client worldwide for two (2) years after this Agreement ends.
+
+6. Liability
+6.1 The Contractor's liability under this Agreement is unlimited, and the Contractor shall indemnify the Client against any and all claims.
+
+7. Termination
+7.1 The Client may terminate this Agreement at any time without any payment for work in progress.
+
+8. Confidentiality
+8.1 The Contractor shall keep all Client information confidential in perpetuity.
+
+9. Governing Law
+9.1 This Agreement is governed by the laws of the State of New York, and the courts of New York County shall have exclusive jurisdiction.

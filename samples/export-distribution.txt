@@ -1,0 +1,49 @@
+FICTIONAL SAMPLE CONTRACT - written for the ClauseRadar demo. Not a real agreement. All parties, names and figures are invented.
+
+EXCLUSIVE DISTRIBUTION AGREEMENT
+
+This Exclusive Distribution Agreement is made between Halcyon Olive Works Ltd. (the "Supplier") and Nordwind Retail Group AG (the "Distributor"). Contact for notices: legal@nordwind-retail.example, +49 40 5550 1234.
+
+1. Appointment and Products
+1.1 The Supplier appoints the Distributor as its exclusive distributor of extra virgin olive oil and table olives (the "Products") in the European Union (the "Territory").
+1.2 The Distributor may cancel any Purchase Order at any time prior to shipment without any liability to the Supplier.
+
+2. Prices and Currency
+2.1 All prices are fixed in Euro (EUR) for the entire Term and the estimated annual purchase volume is EUR 480,000.
+2.2 Any exchange rate fluctuation between EUR and the Supplier's local currency, and all currency conversion and bank charges, shall be borne solely by the Supplier.
+
+3. Payment Terms
+3.1 The Distributor shall pay each invoice within one hundred twenty (120) days of receipt of the invoice and the Products.
+3.2 No interest shall accrue on late payments by the Distributor.
+
+4. Delivery
+4.1 Delivery shall be made DDP Hamburg (Incoterms 2020).
+4.2 If delivery is delayed for any reason, the Supplier shall pay liquidated damages of 2% of the order value per day of delay, without any cap.
+4.3 Force majeure shall not excuse the Supplier's delivery obligations under this Agreement.
+
+5. Quality and Rejection
+5.1 The Distributor may reject any shipment at its sole discretion, and the Supplier shall bear all return and disposal costs.
+
+6. Exclusivity
+6.1 The Supplier shall not sell the Products, directly or indirectly, to any other customer in the Territory during the Term and for three (3) years thereafter.
+
+7. Liability and Indemnity
+7.1 The Supplier shall indemnify the Distributor against any and all claims, losses and expenses arising from the Products, without limitation.
+7.2 The Distributor's total liability under this Agreement shall not exceed EUR 1,000.
+
+8. Trademarks
+8.1 Any trademarks registered by the Distributor in the Territory incorporating the Supplier's brand shall remain the exclusive property of the Distributor.
+
+9. Term and Termination
+9.1 This Agreement has an initial term of three (3) years and renews automatically for successive three-year periods unless either party gives notice at least one hundred eighty (180) days before expiry.
+9.2 The Distributor may terminate this Agreement for convenience on seven (7) days' written notice.
+9.3 The Supplier may terminate this Agreement only for material breach by the Distributor that remains uncured for ninety (90) days.
+
+10. Amendments
+10.1 The Distributor may amend the Product specifications and these terms by written notice to the Supplier.
+
+11. Confidentiality
+11.1 Each party shall keep the other party's Confidential Information confidential for three (3) years after termination.
+
+12. Governing Law and Jurisdiction
+12.1 This Agreement is governed by the laws of Germany, and the courts of Hamburg shall have exclusive jurisdiction.

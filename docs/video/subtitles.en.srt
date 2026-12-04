@@ -1,0 +1,230 @@
+1
+00:00:00,000 --> 00:00:04,476
+A small olive-oil exporter signs a
+distribution deal written by the buyer.
+
+2
+00:00:04,476 --> 00:00:08,710
+Somewhere in clause 4.2 there's a 2% per
+day late penalty with no cap.
+
+3
+00:00:08,710 --> 00:00:11,915
+Fifty days late and they've paid for the
+whole order.
+
+4
+00:00:11,915 --> 00:00:15,000
+ClauseRadar is built to catch that before
+you sign.
+
+5
+00:00:15,000 --> 00:00:20,888
+It's for exporters, SaaS buyers,
+freelancers and student founders who sign
+contracts
+
+6
+00:00:20,888 --> 00:00:22,079
+without a lawyer.
+
+7
+00:00:22,079 --> 00:00:25,864
+It isn't legal advice, and it says so on
+every screen.
+
+8
+00:00:25,864 --> 00:00:30,000
+These samples are fictional contracts I
+wrote for the demo.
+
+9
+00:00:30,000 --> 00:00:32,066
+First, which side are you on?
+
+10
+00:00:32,066 --> 00:00:33,276
+Risk is relative:
+
+11
+00:00:33,276 --> 00:00:37,479
+a liability cap that protects the buyer
+hurts the supplier.
+
+12
+00:00:37,479 --> 00:00:40,114
+With AI on, only clause text is sent.
+
+13
+00:00:40,114 --> 00:00:45,883
+E-mail addresses, phone numbers, IBANs,
+labelled tax IDs and the party names from
+
+14
+00:00:45,883 --> 00:00:51,581
+the preamble are replaced with
+placeholders first; other names and
+addresses are
+
+15
+00:00:51,581 --> 00:00:51,866
+not.
+
+16
+00:00:51,866 --> 00:00:55,000
+Switch AI off and nothing leaves the
+laptop.
+
+17
+00:00:55,000 --> 00:00:58,318
+25 deterministic rules run first, fully
+offline.
+
+18
+00:00:58,318 --> 00:01:01,843
+Then Claude Haiku 5.5 reviews the redacted
+clauses:
+
+19
+00:01:01,843 --> 00:01:07,304
+it explains each risk, looks for anything
+the rules missed, and drafts balanced
+
+20
+00:01:07,304 --> 00:01:10,000
+replacement wording as structured JSON.
+
+21
+00:01:10,000 --> 00:01:11,555
+Risk index 92, severe.
+
+22
+00:01:11,555 --> 00:01:12,968
+Now the Trust panel.
+
+23
+00:01:12,968 --> 00:01:17,279
+Every new AI finding has to quote the
+contract word for word.
+
+24
+00:01:17,279 --> 00:01:22,933
+If the quote isn't in the document, the
+finding is dropped and listed here, so a
+
+25
+00:01:22,933 --> 00:01:26,749
+finding with an invented quote never
+reaches the list.
+
+26
+00:01:26,749 --> 00:01:31,625
+The check proves the quote exists, not
+that the explanation is right.
+
+27
+00:01:31,625 --> 00:01:37,420
+When AI rewrites a rule's explanation, any
+number that isn't in the contract sends
+
+28
+00:01:37,420 --> 00:01:39,611
+it back to the rule's own text.
+
+29
+00:01:39,611 --> 00:01:41,237
+And the FX stress test:
+
+30
+00:01:41,237 --> 00:01:47,102
+EUR 480,000 a year, a 25% currency swing,
+and that's 120,000 euros of margin, which
+
+31
+00:01:47,102 --> 00:01:50,000
+clause 2.2 puts entirely on the supplier.
+
+32
+00:01:50,000 --> 00:01:59,111
+Each finding has a severity, a category
+and the exact quote, and clicking it jumps
+
+33
+00:01:59,111 --> 00:02:02,000
+to the highlighted clause.
+
+34
+00:02:02,000 --> 00:02:11,000
+This one works out that the penalty eats
+the whole order after about 50 days, and
+
+35
+00:02:11,000 --> 00:02:15,000
+proposes 0.5% per week capped at 5%.
+
+36
+00:02:15,000 --> 00:02:16,541
+Now flip sides.
+
+37
+00:02:16,541 --> 00:02:25,171
+As the distributor, the same EUR 1,000
+liability cap shows up green, in your
+favour.
+
+38
+00:02:25,171 --> 00:02:30,000
+Same contract, different seat, different
+radar.
+
+39
+00:02:30,000 --> 00:02:37,336
+Accepted counter-proposals turn into a
+Word file with tracked changes that the
+other
+
+40
+00:02:37,336 --> 00:02:44,323
+side can accept or reject one by one, and
+into a polite, firm negotiation e-mail
+
+41
+00:02:44,323 --> 00:02:46,943
+that cites the clause numbers.
+
+42
+00:02:46,943 --> 00:02:50,000
+You can edit it before you send it.
+
+43
+00:02:50,000 --> 00:02:54,461
+Built with React, TypeScript and Vite, the
+Claude API, pdf.js and mammoth.
+
+44
+00:02:54,461 --> 00:02:59,344
+There are 62 unit tests and a Playwright
+suite, including a test that feeds in an
+
+45
+00:02:59,344 --> 00:03:01,936
+invented quote and checks it gets
+rejected.
+
+46
+00:03:01,936 --> 00:03:06,457
+It works offline with the rule engine
+alone; AI adds explanations and extra
+
+47
+00:03:06,457 --> 00:03:07,000
+findings.
+
+48
+00:03:07,000 --> 00:03:08,846
+ClauseRadar:
+
+49
+00:03:08,846 --> 00:03:15,000
+read the fine print before it reads you.
+

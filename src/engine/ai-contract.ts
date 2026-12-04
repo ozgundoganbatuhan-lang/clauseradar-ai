@@ -1,0 +1,61 @@
+import { CATEGORIES } from './types';
+import type { Category, Severity } from './types';
+
+/** Shared request/response contract between the browser and the /api/analyze function. */
+export interface AiRequest {
+  you: { name: string; side: string | null } | null;
+  other: { name: string; side: string | null } | null;
+  clauses: { id: string; heading: string; text: string }[]; // already redacted client-side
+  ruleFindings: { id: string; clauseId: string; category: string; severity: string; title: string }[];
+}
+
+export interface AiFinding {
+  ref: string; // id of the rule finding it refines, or "" for a new finding
+  clauseId: string;
+  category: Category;
+  severity: Severity;
+  favours: 'you' | 'them' | 'neutral';
+  title: string;
+  quote: string;
+  explanation: string;
+  counterProposal: string;
+  confidence: number;
+}
+
+export interface AiResponse {
+  model: string;
+  summary: string;
+  findings: AiFinding[];
+  negotiationEmail: string;
+}
+
+/** JSON schema handed to Claude structured outputs (output_config.format). */
+export const AI_SCHEMA = {
+  type: 'object',
+  additionalProperties: false,
+  required: ['summary', 'findings', 'negotiationEmail'],
+  properties: {
+    summary: { type: 'string' },
+    negotiationEmail: { type: 'string' },
+    findings: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        required: ['ref', 'clauseId', 'category', 'severity', 'favours', 'title', 'quote', 'explanation', 'counterProposal', 'confidence'],
+        properties: {
+          ref: { type: 'string' },
+          clauseId: { type: 'string' },
+          category: { type: 'string', enum: [...CATEGORIES] },
+          severity: { type: 'string', enum: ['red', 'amber', 'green'] },
+          favours: { type: 'string', enum: ['you', 'them', 'neutral'] },
+          title: { type: 'string' },
+          quote: { type: 'string' },
+          explanation: { type: 'string' },
+          counterProposal: { type: 'string' },
+          confidence: { type: 'number' },
+        },
+      },
+    },
+  },
+} as const;

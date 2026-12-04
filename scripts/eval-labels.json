@@ -1,0 +1,240 @@
+{
+  "note": "Hand-labelled clauses that are adverse to the reviewing party in the three FICTIONAL sample contracts. Labels were written by reading the contracts, before running the evaluation, by the same author who wrote the samples and the rules. Clause-level: a clause is either labelled risky for 'you' or not.",
+  "samples": [
+    {
+      "id": "export",
+      "file": "samples/export-distribution.txt",
+      "you": "Supplier",
+      "risky": {
+        "1.2": "Distributor may cancel any order before shipment with no liability",
+        "2.2": "All FX movement and bank charges on the Supplier",
+        "3.1": "120-day payment term",
+        "3.2": "No interest on late payment",
+        "4.1": "DDP Hamburg: Supplier carries all duties, taxes and transport risk",
+        "4.2": "2% per day liquidated damages, uncapped",
+        "4.3": "Force majeure does not excuse the Supplier",
+        "5.1": "Rejection at sole discretion, Supplier pays returns",
+        "6.1": "Exclusivity plus 3 years after the term",
+        "7.1": "Unlimited indemnity by the Supplier",
+        "7.2": "Distributor's liability capped at EUR 1,000",
+        "8.1": "Distributor owns trademarks containing the Supplier's brand",
+        "9.1": "3-year auto-renewal with a 180-day notice window",
+        "9.2": "Distributor may terminate for convenience on 7 days",
+        "9.3": "Supplier may terminate only after a 90-day cure period",
+        "10.1": "Distributor may amend specifications and terms unilaterally",
+        "12.1": "Exclusive jurisdiction in the counterparty's home courts"
+      },
+      "notRisky": [
+        "1.1",
+        "2.1",
+        "11.1"
+      ]
+    },
+    {
+      "id": "saas",
+      "file": "samples/saas-subscription.txt",
+      "you": "Customer",
+      "risky": {
+        "2.2": "Customer bears all FX risk and charges",
+        "2.3": "2% per month late interest",
+        "2.4": "Fees can be raised at any time on 30 days' notice",
+        "3.1": "Auto-renewal with a 90-day opt-out window",
+        "3.2": "Non-refundable fees, even on early termination",
+        "4.2": "Suspension without notice on mere suspicion",
+        "5.2": "Customer Data usable for any purpose incl. ML training",
+        "5.3": "Data deleted 7 days after termination, no export window",
+        "6.1": "Provider's liability capped at 3 months of fees",
+        "6.2": "Unlimited indemnity by the Customer",
+        "7.1": "Unilateral changes by posting on a website",
+        "8.1": "Provider may terminate for convenience (fees are non-refundable)",
+        "10.1": "Exclusive jurisdiction in the counterparty's home courts"
+      },
+      "notRisky": [
+        "1.1",
+        "2.1",
+        "4.1",
+        "5.1",
+        "8.2",
+        "9.1"
+      ]
+    },
+    {
+      "id": "freelance",
+      "file": "samples/freelance-services.txt",
+      "you": "Contractor",
+      "risky": {
+        "1.2": "Unlimited revisions without extra fees",
+        "2.2": "Payment 90 days after approval at the Client's sole discretion",
+        "2.3": "Contractor bears conversion costs and fees",
+        "3.1": "10% of the total fee per day of delay",
+        "4.1": "Pre-existing tools and know-how assigned to the Client",
+        "4.2": "No portfolio use",
+        "5.1": "Worldwide 2-year non-compete",
+        "6.1": "Unlimited liability and indemnity",
+        "7.1": "Termination at any time without paying for work in progress",
+        "8.1": "Confidentiality in perpetuity",
+        "9.1": "Exclusive jurisdiction in the counterparty's home courts"
+      },
+      "notRisky": [
+        "1.1",
+        "2.1"
+      ]
+    }
+  ],
+  "external": {
+    "note": "EXTERNAL set: three real contracts from the CUAD v1 dataset (The Atticus Project, CC BY 4.0), originally public SEC EDGAR exhibits. NOT written by the project author. Labels were written on 2026-12-04 by reading the contracts only, BEFORE the rule engine was ever run on them and without consulting src/engine/rules.ts, and are frozen: they must not be edited after the first evaluation run. Each label is a verbatim text anchor (whitespace-normalised); the evaluator maps it to whichever clause the segmenter put it in. 'consideredNotRisky' records clauses the labeller looked at and judged acceptable or market-standard for the reviewing party; a flag on any unlabelled clause counts as a false positive.",
+    "labelledAt": "2026-12-04",
+    "frozen": true,
+    "samples": [
+      {
+        "id": "cuad-datacall",
+        "file": "samples/external/cuad-datacall-content-license.txt",
+        "you": "Licensor",
+        "risky": [
+          {
+            "anchor": "set by plan_b or to be agreed",
+            "section": "2.2",
+            "why": "Delivery specifications can be set unilaterally by the licensee"
+          },
+          {
+            "anchor": "publicly display the Content in any possible way",
+            "section": "5.3",
+            "why": "Very broad licence ('in any possible way') plus trademark use with no quality control or approval"
+          },
+          {
+            "anchor": "LICENSOR indemnifies and holds harmless plan_b",
+            "section": "5.4",
+            "why": "Uncapped IP warranty and indemnity by the Licensor, no liability cap anywhere"
+          },
+          {
+            "anchor": "there shall be a sell-off period",
+            "section": "7.5",
+            "why": "Licensee keeps selling the content after termination"
+          }
+        ],
+        "consideredNotRisky": [
+          "3.3 reporting within 6 weeks",
+          "3.4 audit right (favours Licensor)",
+          "7.1 mutual 24-month term with a half-year automatic extension and 60 days' notice",
+          "7.2 mutual breach termination with 30-day cure",
+          "7.3 mutual anticipatory-breach cancellation",
+          "8.2 mutual assignment restriction",
+          "10.1 exclusive New York venue (neither party's home)"
+        ]
+      },
+      {
+        "id": "cuad-blackbox",
+        "file": "samples/external/cuad-blackbox-distributor.txt",
+        "you": "Distributor",
+        "risky": [
+          {
+            "anchor": "Distributor agrees not to represent or sell other products",
+            "section": "1.04",
+            "why": "Non-compete on anything 'deemed' competitive, lifted only at the Company's discretion"
+          },
+          {
+            "anchor": "Nor shall the Company at any time be liable for any incidental, special or consequential damages",
+            "section": "3.02",
+            "why": "Risk passes at carrier, one-sided and very broad force majeure, one-sided exclusion of consequential damages"
+          },
+          {
+            "anchor": "Distributor shall indemnify and hold the Company and its affiliates harmless",
+            "section": "4.02",
+            "why": "Uncapped indemnity by the Distributor for trademark use and distribution"
+          },
+          {
+            "anchor": "REMEDIES SHALL BE LIMITED TO REPAIR OR REPLACEMENT",
+            "section": "5.01",
+            "why": "90-day warranty, all other warranties disclaimed, remedy limited to repair or replacement"
+          },
+          {
+            "anchor": "unacceptable change in the control or management of the Distributor",
+            "section": "6.02",
+            "why": "Company-only termination on a subjective change-of-control test; only the Distributor's obligations survive"
+          },
+          {
+            "anchor": "hold the Company free and harmless from any and all claims",
+            "section": "9.03",
+            "why": "Unlimited one-way indemnity, including acts of third parties and consequences of termination"
+          },
+          {
+            "anchor": "Distributor shall not assign this Agreement or any rights or obligations hereunder",
+            "section": "9.07",
+            "why": "One-sided assignment restriction (the Company may assign freely)"
+          }
+        ],
+        "consideredNotRisky": [
+          "1.01 exclusive appointment (favours Distributor)",
+          "1.02 FOB prices, freight on Distributor (market standard)",
+          "1.03 net cash on delivery",
+          "2.01 marketing at own cost",
+          "3.01 order acceptance",
+          "3.03 Distributor may cancel orders (favours Distributor)",
+          "4.01 Company IP indemnity (favours Distributor)",
+          "6.01 fixed term",
+          "8.01 mutual confidentiality",
+          "9.04 entire agreement",
+          "9.05 Texas law (both parties are in Texas)"
+        ]
+      },
+      {
+        "id": "cuad-xacct",
+        "file": "samples/external/cuad-xacct-support-maintenance.txt",
+        "you": "Licensee",
+        "risky": [
+          {
+            "anchor": "XACCT may in its sole discretion charge additional fees",
+            "section": "3.2(f)",
+            "why": "Extra time-and-materials fees at the vendor's sole discretion"
+          },
+          {
+            "anchor": "XACCT shall have no obligation to support",
+            "section": "3.5",
+            "why": "Wide support exclusions, including on the vendor's own 'good faith determination'"
+          },
+          {
+            "anchor": "subject to applicable fee adjustments",
+            "section": "5.1",
+            "why": "Automatic renewal with uncapped fee adjustments"
+          },
+          {
+            "anchor": "XACCT may suspend or terminate Product Maintenance and Support Services",
+            "section": "5.2",
+            "why": "Suspension or termination for late payment with no cure period; vendor-only termination and non-renewal rights"
+          },
+          {
+            "anchor": "at XACCT's sole option",
+            "section": "6",
+            "why": "Reinstatement only at the vendor's option and against reinstatement fees"
+          },
+          {
+            "anchor": "SHALL BE LIMITED TO THE AMOUNT PAID BY LICENSEE FOR THE SUPPORT SERVICES FOR THE PRIOR 12 MONTHS",
+            "section": "7.1",
+            "why": "Vendor liability capped at 12 months of fees, exclusive remedy"
+          },
+          {
+            "anchor": "SHALL XACCT BE LIABLE FOR ANY SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES",
+            "section": "7.2",
+            "why": "One-sided exclusion of consequential damages, including for negligence and loss of data"
+          },
+          {
+            "anchor": "it is explicitly agreed that no other court shall have such jurisdiction",
+            "section": "8",
+            "why": "Exclusive jurisdiction in the vendor's home courts"
+          }
+        ],
+        "consideredNotRisky": [
+          "1.x definitions",
+          "2 fees due in 30 days, taxes on Licensee (market standard)",
+          "3.1 reasonable commercial efforts",
+          "3.2(a)-(e) Licensee cooperation duties",
+          "3.6 custom versions",
+          "4.1 maintenance releases",
+          "4.2 major releases per support level",
+          "4.3 licence-agreement warranty terms apply",
+          "5.3 terminates with the licence"
+        ]
+      }
+    ]
+  }
+}

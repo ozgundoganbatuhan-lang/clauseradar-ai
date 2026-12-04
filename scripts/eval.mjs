@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+/**
+ * Clause-level precision / recall, rules-only vs rules + AI, on two sets reported separately:
+ *   - external: three real third-party contracts from CUAD v1 (CC BY 4.0), see samples/EXTERNAL_SOURCES.md
+ *   - own:      the three fictional samples written by the project author (regression check)
+ *
+ *   node scripts/eval.mjs                 rules-only; rules+AI from the cached AI responses if present
+ *   node scripts/eval.mjs --ai            makes ONE real Claude call per own sample (3 calls) and caches the responses
+ *   node scripts/eval.mjs --ai-external   makes ONE real Claude call per external contract (3 calls) and caches them
+ *   node scripts/eval.mjs --write         also writes docs/EVAL.md
+ *
+ * A clause counts as "flagged" when it has at least one red or amber finding. Labels: scripts/eval-labels.json.
+ * The external labels are frozen (written before the first run). Neither set is large enough to be a benchmark.
+ */
+import { build } from 'esbuild';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const args = new Set(process.argv.slice(2));
+const CACHE = join(root, 'docs/eval/ai-responses.json');
+
+// The engine is TypeScript with extension-less imports, so bundle it once with esbuild (already a Vite dependency).
+const outdir = join(root, 'node_modules/.cache/clauseradar-eval');
+mkdirSync(outdir, { recursive: true });
+await build({
+  stdin: { contents: `export { analyze } from './src/engine/analyze.ts'; export { handleAnalyze } from './server/analyze.ts';`, resolveDir: root, loader: 'ts' },
+  bundle: true, format: 'esm', platform: 'node', outfile: join(outdir, 'engine.mjs'), packages: 'external', logLevel: 'error',
+});
+const { analyze, handleAnalyze } = await import(pathToFileURL(join(outdir, 'engine.mjs')).href);
+
+const labels = JSON.parse(readFileSync(join(root, 'scripts/eval-labels.json'), 'utf8'));
+const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
+let liveCalls = 0;
+
+const pct = (a, b) => (b ? `${((100 * a) / b).toFixed(0)}%` : 'n/a');
+const ws = (t) => t.replace(/\s+/g, ' ').trim();
+
+/** Own samples label clause ids directly. External samples label verbatim text anchors, resolved to clause ids here. */
+function riskyClauseIds(sample, clauses) {
+  if (!Array.isArray(sample.risky)) return { ids: new Set(Object.keys(sample.risky)), anchors: Object.keys(sample.risky).length, where: [] };
+  const ids = new Set();
+  const where = [];
+  for (const l of sample.risky) {
+    const hit = clauses.find((c) => ws(c.text).includes(ws(l.anchor)));
+    if (!hit) throw new Error(`label anchor not found in ${sample.file}: "${l.anchor}"`);
+    ids.add(hit.id);
+    where.push({ section: l.section, clause: hit.id });
+  }
+  return { ids, anchors: sample.risky.length, where };
+}
+
+function metrics(result, sample) {
+  const { ids: risky, anchors, where } = riskyClauseIds(sample, result.clauses);
+  const flagged = new Set(result.findings.filter((f) => f.severity !== 'green' && f.clauseId !== '0').map((f) => f.clauseId));
+  const tp = [...flagged].filter((c) => risky.has(c));
+  const fp = [...flagged].filter((c) => !risky.has(c));
+  const fn = [...risky].filter((c) => !flagged.has(c));
+  return { tp: tp.length, fp, fn, flagged: flagged.size, labelled: risky.size, anchors, where, clauses: result.clauses.length };
+}
+
+async function evalSet(samples, live) {
+  const rows = [];
+  const totals = { rules: { tp: 0, flagged: 0, labelled: 0 }, ai: { tp: 0, flagged: 0, labelled: 0 } };
+  const trust = [];
+  let aiAvailable = true;
+  for (const s of samples) {
+    const text = readFileSync(join(root, s.file), 'utf8');
+    const rules = await analyze(text, { youName: s.you, useAi: false });
+    const mr = metrics(rules, s);
+    rows.push({ sample: s.id, mode: 'rules only', ...mr });
+    for (const k of ['tp', 'flagged', 'labelled']) totals.rules[k] += mr[k];
+
+    const withAi = await analyze(text, {
+      youName: s.you,
+      useAi: true,
+      callAi: async (req) => {
+        if (cache[s.id] && !live) return cache[s.id].response;
+        if (!live) throw new Error('no cached AI response');
+        liveCalls++;
+        const r = await handleAnalyze(req);
+        if (r.status !== 200) throw new Error(r.body?.error || `AI call failed (${r.status})`);
+        cache[s.id] = { at: new Date().toISOString(), model: r.body.model, response: r.body };
+        return r.body;
+      },
+    });
+    if (withAi.meta.mode !== 'ai') {
+      aiAvailable = false;
+      rows.push({ sample: s.id, mode: 'rules + AI', skipped: withAi.meta.offlineReason });
+      continue;
+    }
+    const ma = metrics(withAi, s);
+    rows.push({ sample: s.id, mode: `rules + AI`, ...ma });
+    for (const k of ['tp', 'flagged', 'labelled']) totals.ai[k] += ma[k];
+    trust.push({ sample: s.id, model: withAi.meta.model, proposed: withAi.meta.aiProposed, verified: withAi.meta.aiVerified, rejected: withAi.meta.aiRejected.length, kept: withAi.meta.explanationsKept, reverted: withAi.meta.explanationsReverted.length, aiOnly: withAi.findings.filter((f) => f.source === 'ai').length });
+  }
+  return { rows, totals, trust, aiAvailable };
+}
+
+const own = await evalSet(labels.samples, args.has('--ai'));
+const ext = labels.external ? await evalSet(labels.external.samples, args.has('--ai-external')) : null;
+if (liveCalls) {
+  mkdirSync(dirname(CACHE), { recursive: true });
+  writeFileSync(CACHE, JSON.stringify(cache, null, 1));
+}
+const { rows, totals, trust, aiAvailable } = own;
+
+const line = (r) =>
+  r.skipped
+    ? `| ${r.sample} | ${r.mode} | not run | | | | ${r.skipped} |`
+    : `| ${r.sample} | ${r.mode} | ${r.flagged} | ${r.tp} / ${r.labelled} | ${pct(r.tp, r.flagged)} | ${pct(r.tp, r.labelled)} | ${[r.fp.length ? `flagged but not labelled: ${r.fp.join(', ')}` : '', r.fn.length ? `missed: ${r.fn.join(', ')}` : ''].filter(Boolean).join('; ') || 'none'} |`;
+const total = (label, name, t) => `| **${label}** | **${name}** | ${t.flagged} | ${t.tp} / ${t.labelled} | **${pct(t.tp, t.flagged)}** | **${pct(t.tp, t.labelled)}** | |`;
+const TABLE = ['| Sample | Mode | Clauses flagged | Labelled clauses found | Precision | Recall | Errors |', '|---|---|---|---|---|---|---|'];
+const trustTable = (t) => [
+  '| Sample | Model | AI items returned | Passed the checks | Findings dropped (quote not in contract / too short) | Rule explanations kept | Rule explanations reverted (numbers not in contract) | New AI-only findings shown |',
+  '|---|---|---|---|---|---|---|---|',
+  ...t.map((x) => `| ${x.sample} | ${x.model} | ${x.proposed} | ${x.verified} | ${x.rejected} | ${x.kept} | ${x.reverted} | ${x.aiOnly} |`),
+  '',
+];
+
+const extRules = ext ? ext.rows.filter((r) => r.mode === 'rules only') : [];
+const extMd = ext
+  ? [
+      '## External set: real contracts we did not write',
+      '',
+      'Three real commercial agreements taken unmodified from the [CUAD v1 dataset](https://www.atticusprojectai.org/cuad) (The Atticus Project, CC BY 4.0; originally public SEC EDGAR exhibits). Sources, licence and checksums: [`samples/EXTERNAL_SOURCES.md`](../samples/EXTERNAL_SOURCES.md).',
+      '',
+      '**Protocol.** The labels (the `external` block of `scripts/eval-labels.json`) were written by reading the contracts before the rule engine was run on them and without looking at the rules, and were not changed afterwards. The rules were not changed after the run either. Each label is a verbatim text anchor; the evaluator resolves it to the clause the segmenter put it in, so two labels that land in the same clause count once.',
+      '',
+      ...TABLE,
+      ...ext.rows.map(line),
+      total('external, all three', 'rules only', ext.totals.rules),
+      ...(ext.aiAvailable ? [total('external, all three', 'rules + AI', ext.totals.ai)] : []),
+      '',
+      ...(ext.aiAvailable ? [] : ['Rules + AI was not run on every external contract (no cached response; `node scripts/eval.mjs --ai-external` makes one Claude call per contract).', '']),
+      `Label anchors and the clause each one resolved to: ${extRules.map((r) => `${r.sample}: ${r.anchors} labels in ${r.labelled} clauses of ${r.clauses} (${r.where.map((w) => `${w.section}→${w.clause}`).join(', ')})`).join('; ')}.`,
+      '',
+      ...(ext.trust.length ? ['### What the checks did in the external AI runs', '', ...trustTable(ext.trust)] : []),
+    ]
+  : [];
+
+const md = [
+  '# Evaluation: rules only vs rules + AI',
+  '',
+  `Generated by \`node scripts/eval.mjs\`${liveCalls ? ` (${liveCalls} live Claude calls in this run)` : aiAvailable ? ' (AI columns from the cached responses in `docs/eval/ai-responses.json`)' : ''}.`,
+  '',
+  'A clause is *flagged* when it has at least one red or amber finding. *Labelled* clauses are the ones marked adverse to the reviewing party in `scripts/eval-labels.json`.',
+  '',
+  'There are two sets and they are reported separately: the **external set** (real contracts written by third parties) is the number that says something about contracts in the wild; the **own set** (our fictional samples) is only a regression check.',
+  '',
+  ...extMd,
+  '## Own set: the three fictional samples (regression check)',
+  '',
+  ...TABLE,
+  ...rows.map(line),
+  total('all three', 'rules only', totals.rules),
+  ...(aiAvailable ? [total('all three', 'rules + AI', totals.ai)] : []),
+  '',
+  ...(trust.length ? ['### What the checks did in the AI runs', '', ...trustTable(trust)] : []),
+  '## How to read this',
+  '',
+  '- **External set: three contracts, small.** It is enough to show how far the own-set numbers overstate things, not enough for a benchmark. The contracts were picked for being short and having numbered clauses, which is the layout the segmenter handles best; long or unnumbered contracts will do worse. The labels are one non-lawyer reader\'s judgement.',
+  '- **Own set: three contracts, 41 labelled clauses.** The samples, the labels and the rules were written by the same person, and the samples were written to exercise the rules. High rule recall here is expected and says little about contracts in the wild.',
+  '- **Clause-level only.** A flag on the right clause counts as found even if the explanation is weak. The metric does not grade explanations or counter-proposals. When the segmenter merges several sections into one clause, a flag anywhere in that clause counts for it.',
+  '- **One AI run per sample.** LLM output varies between runs; the AI rows are a single cached run, not an average.',
+  '- "Flagged but not labelled" can be a real false positive or a clause the labeller judged acceptable; each one is listed so it can be checked by hand.',
+  '',
+].join('\n');
+
+console.log(md);
+if (args.has('--write')) writeFileSync(join(root, 'docs/EVAL.md'), md);
