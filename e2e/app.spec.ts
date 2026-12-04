@@ -215,3 +215,141 @@ test('mobile 375 px: no horizontal scroll on any screen, and the flow works by k
   const outline = await page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle);
   expect(outline).not.toBe('none');
 });
+
+test('click-sync: a finding highlights its clause in the sticky contract panel, and a clause highlights its findings', async ({ page }) => {
+  await offline(page);
+  await page.goto('/');
+  await page.getByTestId('demo').click();
+  await expect(page.getByTestId('trust')).toBeVisible({ timeout: 5_000 });
+  const inView = (testId: string, selector: string) =>
+    page.evaluate(
+      ([t, s]) => {
+        const box = document.querySelector(`[data-testid="${t}"]`)!.getBoundingClientRect();
+        const el = document.querySelector(s)!.getBoundingClientRect();
+        return el.top >= Math.max(box.top, 0) - 1 && el.top < Math.min(box.bottom, window.innerHeight);
+      },
+      [testId, selector],
+    );
+
+  // Finding -> clause: pick a finding far down the list, so the contract panel has to scroll to it.
+  const finding = page.getByTestId('finding').nth(12);
+  const clauseId = (await finding.getAttribute('data-clause'))!;
+  await finding.locator('.clause-ref').click();
+  const clause = page.locator(`[id="clause-${clauseId}"]`);
+  await expect(clause).toHaveClass(/active/);
+  await expect(page.locator('.clause.active')).toHaveCount(1);
+  await expect(finding).toHaveClass(/active/);
+  await expect(clause.locator('mark.on')).not.toHaveCount(0);
+  await expect.poll(() => inView('contract-scroll', '.clause.active')).toBe(true);
+  // The contract panel is sticky: it is still on screen although the page is scrolled deep into the findings.
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
+  await expect(page.getByTestId('contract-panel')).toBeInViewport();
+
+  // Clause -> findings: clicking a flagged clause marks every finding of that clause, and only those.
+  const target = page.getByTestId('clause').first();
+  const targetId = (await target.getAttribute('id'))!.replace('clause-', '');
+  await page.getByTestId('contract-scroll').evaluate((el) => el.scrollTo(0, 0));
+  await target.locator('.clause-id').click();
+  await expect(target).toHaveClass(/active/);
+  const expected = await page.locator(`[data-testid="finding"][data-clause="${targetId}"]`).count();
+  expect(expected).toBeGreaterThan(0);
+  await expect(page.locator('.card.active')).toHaveCount(expected);
+  for (const c of await page.locator('.card.active').all()) expect(await c.getAttribute('data-clause')).toBe(targetId);
+  await expect(page.locator('.card.active').first()).toBeInViewport();
+
+  // Same from the keyboard, and from another tab: the clause number is a button that brings the findings back.
+  await page.getByTestId('tab-email').click();
+  const second = page.getByTestId('clause').nth(1);
+  await second.locator('.clause-id').focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByTestId('tab-findings')).toHaveAttribute('aria-selected', 'true');
+  await expect(second).toHaveClass(/active/);
+  await expect(page.locator('.clause.active')).toHaveCount(1);
+  await expect(page.locator('.card.active').first()).toBeInViewport();
+});
+
+test('summary row: four equal cards, and they filter the findings', async ({ page }) => {
+  await offline(page);
+  await page.goto('/');
+  await page.getByTestId('demo').click();
+  await expect(page.getByTestId('trust')).toBeVisible({ timeout: 5_000 });
+  const boxes = () => page.locator('[data-testid="stats"] > *').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => ({ w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.top) })));
+  let b = await boxes();
+  expect(b).toHaveLength(4);
+  expect(new Set(b.map((x) => x.w)).size).toBe(1);
+  expect(new Set(b.map((x) => x.h)).size).toBe(1);
+  expect(new Set(b.map((x) => x.y)).size).toBe(1); // one row at 1440 px
+  const red = Number(await page.getByTestId('count-red').locator('b').innerText());
+  await page.getByTestId('count-red').click();
+  await expect(page.getByTestId('count-red')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('finding')).toHaveCount(red);
+  await page.setViewportSize({ width: 375, height: 740 });
+  b = await boxes();
+  expect(new Set(b.map((x) => x.w)).size).toBe(1);
+  expect(new Set(b.map((x) => x.h)).size).toBe(1);
+  expect(new Set(b.map((x) => x.y)).size).toBe(2); // 2 x 2 on a phone
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test('sticky section bar: tabs have tab semantics and the .docx download is one click, visible without scrolling', async ({ page }) => {
+  await offline(page);
+  await page.goto('/');
+  await page.getByTestId('demo').click();
+  await expect(page.getByTestId('trust')).toBeVisible({ timeout: 5_000 });
+  const dl = page.getByTestId('download-redline-docx');
+  // Visible on arrival (1440 x 900), on the default Findings tab, with no scrolling and no tab switch.
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(dl).toBeInViewport({ ratio: 1 });
+  await expect(dl).toContainText('.docx (tracked changes)');
+  await expect(dl).toBeEnabled();
+
+  // ARIA tabs: roles, selection, panel wiring and arrow-key navigation.
+  const tabs = page.getByRole('tablist', { name: 'Report sections' }).getByRole('tab');
+  await expect(tabs).toHaveCount(3);
+  await expect(page.getByTestId('tab-findings')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'tab-findings');
+  await page.getByTestId('tab-findings').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByTestId('tab-redline')).toBeFocused();
+  await expect(page.getByTestId('tab-redline')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'tab-redline');
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.getByTestId('tab-findings')).toHaveAttribute('aria-selected', 'true');
+
+  // Still pinned under the top bar after scrolling deep into the findings; one click downloads a real .docx.
+  await page.getByTestId('finding').last().scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(800);
+  await expect(dl).toBeInViewport({ ratio: 1 });
+  await expect(page.getByTestId('tab-findings')).toBeInViewport({ ratio: 1 });
+  const bar = await page.getByTestId('side-head').boundingBox();
+  expect(bar!.y).toBeLessThan(90);
+  const download = page.waitForEvent('download');
+  await dl.click();
+  const file = await download;
+  expect(file.suggestedFilename()).toMatch(/^clauseradar-redline-.*\.docx$/);
+  const fs = await import('node:fs');
+  expect(fs.readFileSync((await file.path())!).subarray(0, 2).toString()).toBe('PK');
+
+  // Phone: the bar stays pinned and the button is still reachable with no horizontal scroll.
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.getByTestId('finding').nth(5).scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await expect(dl).toBeInViewport({ ratio: 1 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test('homepage hero: one headline, one primary action, upload as the secondary path', async ({ page }) => {
+  await offline(page);
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.getByTestId('demo')).toContainText('Load realistic sample');
+  await expect(page.locator('.landing .btn.primary')).toHaveCount(1);
+  await expect(page.getByTestId('demo')).toBeInViewport({ ratio: 1 });
+  // Honesty messaging stays: fictional-sample labels, the limits of the quote check, the disclaimer.
+  await expect(page.locator('.hero')).toContainText('Fictional');
+  await expect(page.locator('.how')).toContainText('not that the explanation is right');
+  await expect(page.getByRole('note')).toContainText('Not legal advice');
+  const chooser = page.waitForEvent('filechooser');
+  await page.getByTestId('upload-link').click();
+  await chooser;
+});

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { DISCLAIMER, prettyModel, type Doc } from '../App';
 import { contractValue, fmt, fxImpact } from '../engine/fx';
 import { buildRedline, redlineDocx, redlineHtml } from '../engine/redline';
@@ -7,6 +7,10 @@ import type { Analysis, Clause, Finding, Severity } from '../engine/types';
 
 const SEV_LABEL: Record<Severity, string> = { red: 'High risk', amber: 'Negotiate', green: 'OK' };
 type Tab = 'findings' | 'redline' | 'email';
+const TABS: Tab[] = ['findings', 'redline', 'email'];
+const STAT_SUB: Record<Severity, string> = { red: 'address before signing', amber: 'worth pushing back on', green: 'acceptable or in your favour' };
+/** Click-sync selection: a clause, and optionally one specific finding inside it. */
+type Selection = { clause: string; finding: string | null } | null;
 type Filter = 'all' | Severity;
 
 interface Props {
@@ -19,7 +23,8 @@ interface Props {
 export function Results({ doc, analysis, onRestart, onRerun }: Props) {
   const [tab, setTab] = useState<Tab>('findings');
   const [filter, setFilter] = useState<Filter>('all');
-  const [active, setActive] = useState<string | null>(null);
+  const [sel, setSel] = useState<Selection>(null);
+  const docScroll = useRef<HTMLDivElement>(null);
   const [accepted, setAccepted] = useState<Set<string>>(() => new Set(analysis.findings.filter((f) => f.suggestion && f.severity !== 'green').map((f) => f.id)));
   const [email, setEmail] = useState(analysis.negotiationEmail);
   const [copied, setCopied] = useState<string | null>(null);
@@ -31,15 +36,54 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
   const value = useMemo(() => contractValue(analysis.clauses.map((c) => c.text).join('\n')), [analysis.clauses]);
   const hasFx = analysis.findings.some((f) => f.category === 'FX & Currency');
 
-  const focus = (f: Finding) => {
-    setActive(f.id);
-    document.getElementById(`clause-${f.clauseId}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const behavior = (): ScrollBehavior => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
+  /** Brings a clause into view inside the contract panel without dragging the page along when the panel is already on screen. */
+  const showClause = (clauseId: string) => {
+    const el = document.getElementById(`clause-${clauseId}`);
+    const box = docScroll.current;
+    if (!el || !box) return;
+    const e = el.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    const visTop = Math.max(b.top, 0);
+    const visBottom = Math.min(b.bottom, window.innerHeight);
+    const desiredTop = visTop + Math.max(8, (visBottom - visTop - e.height) / 2);
+    const target = Math.min(Math.max(box.scrollTop + e.top - desiredTop, 0), box.scrollHeight - box.clientHeight);
+    const landsAt = e.top - (target - box.scrollTop);
+    if (landsAt >= visTop && landsAt + Math.min(e.height, 80) <= visBottom) box.scrollTo({ top: target, behavior: behavior() });
+    else el.scrollIntoView({ behavior: behavior(), block: 'center' });
   };
-  const focusCard = (id: string) => {
-    setActive(id);
+  /** Finding → clause. */
+  const focus = (f: Finding) => {
+    setSel({ clause: f.clauseId, finding: f.id });
+    showClause(f.clauseId);
+  };
+  /** Clause (or one highlighted quote in it) → its finding cards. */
+  const focusCards = (clauseId: string, findingId: string | null) => {
+    setSel({ clause: clauseId, finding: findingId });
     setTab('findings');
     setFilter('all');
-    requestAnimationFrame(() => document.getElementById(`card-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    const first = findingId ?? analysis.findings.find((f) => f.clauseId === clauseId)?.id;
+    requestAnimationFrame(() => {
+      const card = first && document.getElementById(`card-${first}`);
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      if (r.top < 150 || r.bottom > window.innerHeight) card.scrollIntoView({ behavior: behavior(), block: 'start' });
+    });
+  };
+  const isActive = (f: Finding) => sel !== null && sel.clause === f.clauseId && (sel.finding === null || sel.finding === f.id);
+
+  const onTabKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = TABS.indexOf(tab);
+    const next = e.key === 'ArrowRight' ? TABS[(i + 1) % TABS.length] : e.key === 'ArrowLeft' ? TABS[(i + TABS.length - 1) % TABS.length] : e.key === 'Home' ? TABS[0] : e.key === 'End' ? TABS[TABS.length - 1] : null;
+    if (!next) return;
+    e.preventDefault();
+    setTab(next);
+    document.getElementById(`tab-${next}`)?.focus();
+  };
+  const pickSeverity = (sev: Severity) => {
+    setTab('findings');
+    setFilter((cur) => (cur === sev ? 'all' : sev));
   };
 
   const copy = async (what: string, text: string) => {
@@ -98,25 +142,35 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
         </p>
       )}
 
-      <div className="dash">
-        <div className="tile gauge-tile">
-          <Gauge value={s.index} label={s.label} />
-          <div className="counts">
-            <span className="count red" data-testid="count-red">
-              <b>{s.red}</b> high
-            </span>
-            <span className="count amber" data-testid="count-amber">
-              <b>{s.amber}</b> negotiate
-            </span>
-            <span className="count green">
-              <b>{s.green}</b> ok
-            </span>
-          </div>
+      <div className="stats" data-testid="stats">
+        <div className="stat risk">
+          <span className="stat-label">Risk index</span>
+          <span className="stat-num">
+            <b data-testid="risk-index">{s.index}</b>
+            <small>/100</small>
+          </span>
+          <span className="stat-sub">{s.label} risk</span>
+          <span className="meter" role="img" aria-label={`Risk index ${s.index} of 100, ${s.label}`}>
+            <i style={{ width: `${s.index}%`, background: s.index >= 75 ? 'var(--red)' : s.index >= 50 ? 'var(--red-soft)' : s.index >= 25 ? 'var(--amber)' : 'var(--green)' }} />
+          </span>
         </div>
+        {(['red', 'amber', 'green'] as Severity[]).map((sev) => (
+          <button key={sev} className={`stat ${sev}`} data-testid={`count-${sev}`} aria-pressed={filter === sev} onClick={() => pickSeverity(sev)} title={`Filter the findings: ${SEV_LABEL[sev]}`}>
+            <span className="stat-label">
+              <i aria-hidden /> {SEV_LABEL[sev]}
+            </span>
+            <span className="stat-num">
+              <b>{s[sev]}</b>
+            </span>
+            <span className="stat-sub">{STAT_SUB[sev]}</span>
+          </button>
+        ))}
+      </div>
 
+      <div className="dash">
         <div className="tile summary-tile">
           <h3>Verdict</h3>
-          <p data-testid="summary" className={`verdict ${more ? 'open' : ''}`}>
+          <p data-testid="summary" className={`verdict ${more || analysis.summary.length <= 260 ? 'open' : ''}`}>
             {analysis.summary}
           </p>
           {analysis.summary.length > 260 && (
@@ -198,19 +252,19 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
       </div>
 
       <div className="workspace">
-        <article className="docpane" aria-label="Contract text">
+        <article className="docpane" aria-label="Contract text" data-testid="contract-panel">
           <div className="pane-head">
             <h2>Contract</h2>
             <span className="legend">
               <i className="red" /> high <i className="amber" /> negotiate <i className="green" /> ok
             </span>
           </div>
-          <div className="doc-scroll">
+          <div className="doc-scroll" ref={docScroll} data-testid="contract-scroll">
             {groupByHeading(analysis.clauses).map(([heading, cs]) => (
               <div key={heading + cs[0].id} className="doc-section">
                 {heading !== 'Preamble' && <h4>{heading}</h4>}
                 {cs.map((c) => (
-                  <ClauseBlock key={c.id} clause={c} findings={analysis.findings.filter((f) => f.clauseId === c.id)} active={active} onPick={focusCard} />
+                  <ClauseBlock key={c.id} clause={c} findings={analysis.findings.filter((f) => f.clauseId === c.id)} sel={sel} onPick={focusCards} />
                 ))}
               </div>
             ))}
@@ -218,19 +272,27 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
         </article>
 
         <aside className="sidepane">
-          <div className="tabs" role="tablist">
-            {(['findings', 'redline', 'email'] as Tab[]).map((t) => (
-              <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)} data-testid={`tab-${t}`}>
-                {t === 'findings' ? `Findings (${analysis.findings.length})` : t === 'redline' ? `Redline (${redline.length})` : 'E-mail draft'}
-              </button>
-            ))}
+          <div className="side-head" data-testid="side-head">
+            <div className="tabs" role="tablist" aria-label="Report sections" onKeyDown={onTabKey}>
+              {TABS.map((t) => (
+                <button key={t} id={`tab-${t}`} role="tab" aria-selected={tab === t} aria-controls={tab === t ? 'report-panel' : undefined} tabIndex={tab === t ? 0 : -1} className={tab === t ? 'on' : ''} onClick={() => setTab(t)} data-testid={`tab-${t}`}>
+                  {t === 'findings' ? `Findings (${analysis.findings.length})` : t === 'redline' ? `Redline (${redline.length})` : 'E-mail draft'}
+                </button>
+              ))}
+            </div>
+            <button className="btn primary dl-docx" onClick={downloadDocx} disabled={!redline.length} data-testid="download-redline-docx" aria-label="Download .docx (tracked changes) redline" title="Download the redline as a Word file with tracked changes">
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+                <path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              .docx <span>(tracked changes)</span>
+            </button>
           </div>
 
           {tab === 'findings' && (
-            <div className="tabpanel">
-              <div className="filters">
+            <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-findings">
+              <div className="filters" role="group" aria-label="Filter findings by severity">
                 {(['all', 'red', 'amber', 'green'] as Filter[]).map((f) => (
-                  <button key={f} className={`filter ${f} ${filter === f ? 'on' : ''}`} onClick={() => setFilter(f)}>
+                  <button key={f} className={`filter ${f} ${filter === f ? 'on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
                     {f === 'all' ? 'All' : SEV_LABEL[f]}
                   </button>
                 ))}
@@ -240,7 +302,7 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
                   <FindingCard
                     key={f.id}
                     f={f}
-                    active={active === f.id}
+                    active={isActive(f)}
                     onFocus={() => focus(f)}
                     included={accepted.has(f.id)}
                     onToggle={() =>
@@ -259,17 +321,12 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
           )}
 
           {tab === 'redline' && (
-            <div className="tabpanel">
+            <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-redline">
               <div className="panel-actions">
-                <p className="muted">Counter-proposals applied to {redline.length} clauses. Untick a finding to drop it from the redline.</p>
-                <div className="dl-buttons">
-                  <button className="btn primary" onClick={downloadDocx} disabled={!redline.length} data-testid="download-redline-docx">
-                    Download .docx (tracked changes)
-                  </button>
-                  <button className="btn ghost" onClick={download} disabled={!redline.length} data-testid="download-redline">
-                    Download .html
-                  </button>
-                </div>
+                <p className="muted">Counter-proposals applied to {redline.length} clauses. Untick a finding to drop it from the redline. The Word file with tracked changes is the .docx button above.</p>
+                <button className="btn ghost" onClick={download} disabled={!redline.length} data-testid="download-redline">
+                  Download .html
+                </button>
               </div>
               {redline.map((r) => (
                 <div key={r.clause.id} className="redline-item">
@@ -286,7 +343,7 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
           )}
 
           {tab === 'email' && (
-            <div className="tabpanel">
+            <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-email">
               <div className="panel-actions">
                 <p className="muted">Edit freely — this is a starting point, not legal advice.</p>
                 <button className="btn primary" onClick={() => copy('email', email)}>
@@ -304,7 +361,7 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
 
 function FindingCard({ f, active, onFocus, included, onToggle }: { f: Finding; active: boolean; onFocus: () => void; included: boolean; onToggle: () => void }) {
   return (
-    <div id={`card-${f.id}`} className={`card ${f.severity} ${active ? 'active' : ''}`} data-testid="finding">
+    <div id={`card-${f.id}`} className={`card ${f.severity} ${active ? 'active' : ''}`} data-testid="finding" data-clause={f.clauseId} aria-current={active ? 'true' : undefined}>
       <div className="card-top">
         <span className={`sev ${f.severity}`}>{SEV_LABEL[f.severity]}</span>
         <span className="cat">{f.category}</span>
@@ -338,22 +395,45 @@ function FindingCard({ f, active, onFocus, included, onToggle }: { f: Finding; a
   );
 }
 
-function ClauseBlock({ clause, findings, active, onPick }: { clause: Clause; findings: Finding[]; active: string | null; onPick: (id: string) => void }) {
+function ClauseBlock({ clause, findings, sel, onPick }: { clause: Clause; findings: Finding[]; sel: Selection; onPick: (clauseId: string, findingId: string | null) => void }) {
   const worst = findings.some((f) => f.severity === 'red') ? 'red' : findings.some((f) => f.severity === 'amber') ? 'amber' : findings.length ? 'green' : '';
   const segments = highlight(clause.text, findings);
+  const active = sel?.clause === clause.id;
+  const linked = findings.length > 0;
+  // Mouse: anywhere on a flagged clause. Keyboard: the clause number button and each highlighted quote.
+  const pickClause = () => {
+    if (linked && !window.getSelection()?.toString()) onPick(clause.id, null);
+  };
   return (
-    <div id={`clause-${clause.id}`} className={`clause ${worst} ${findings.some((f) => f.id === active) ? 'active' : ''}`}>
-      {clause.id !== '0' && <span className="clause-id mono">{clause.id}</span>}
+    <div id={`clause-${clause.id}`} data-testid={linked ? 'clause' : undefined} className={`clause ${worst} ${linked ? 'linked' : ''} ${active ? 'active' : ''}`} onClick={pickClause}>
+      {clause.id !== '0' &&
+        (linked ? (
+          <button className="clause-id mono" aria-label={`Clause ${clause.id}: show its ${findings.length} finding${findings.length === 1 ? '' : 's'}`} aria-pressed={active}>
+            {clause.id}
+          </button>
+        ) : (
+          <span className="clause-id mono">{clause.id}</span>
+        ))}
       <p>
-        {segments.map((seg, i) =>
-          seg.f ? (
-            <mark key={i} className={seg.f.severity} onClick={() => onPick(seg.f!.id)} title={seg.f.title} tabIndex={0} role="button" aria-label={`${seg.f.title}: show finding`} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onPick(seg.f!.id))}>
+        {segments.map((seg, i) => {
+          const f = seg.f;
+          if (!f) return <span key={i}>{seg.text}</span>;
+          const pick = () => onPick(clause.id, f.id);
+          return (
+            <mark
+              key={i}
+              className={`${f.severity} ${active && (sel?.finding === null || sel?.finding === f.id) ? 'on' : ''}`}
+              onClick={(e) => (e.stopPropagation(), pick())}
+              title={f.title}
+              tabIndex={0}
+              role="button"
+              aria-label={`${f.title}: show finding`}
+              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick())}
+            >
               {seg.text}
             </mark>
-          ) : (
-            <span key={i}>{seg.text}</span>
-          ),
-        )}
+          );
+        })}
       </p>
     </div>
   );
@@ -386,24 +466,6 @@ function groupByHeading(clauses: Clause[]): [string, Clause[]][] {
     else out.push([c.heading, [c]]);
   }
   return out;
-}
-
-function Gauge({ value, label }: { value: number; label: string }) {
-  const r = 52;
-  const c = Math.PI * r;
-  const color = value >= 75 ? 'var(--red)' : value >= 50 ? 'var(--red-soft)' : value >= 25 ? 'var(--amber)' : 'var(--green)';
-  return (
-    <div className="gauge" role="img" aria-label={`Risk index ${value} of 100, ${label}`}>
-      <svg viewBox="0 0 130 74" width="170">
-        <path d="M13 66 A52 52 0 0 1 117 66" fill="none" stroke="var(--line)" strokeWidth="10" strokeLinecap="round" />
-        <path d="M13 66 A52 52 0 0 1 117 66" fill="none" stroke={color} strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(c * value) / 100} ${c}`} className="gauge-arc" />
-      </svg>
-      <div className="gauge-num">
-        <b data-testid="risk-index">{value}</b>
-        <span>{label} risk</span>
-      </div>
-    </div>
-  );
 }
 
 function FxTile({ money }: { money: { currency: string; amount: number } }) {

@@ -18,19 +18,20 @@ export function Landing({ samples, onSample, onDemo, onFile, busy, error }: Prop
     <div className="landing">
       <div className="hero-wrap">
       <section className="hero">
-        <p className="eyebrow">Contract risk radar · for exporters, SaaS buyers &amp; freelancers</p>
+        <p className="eyebrow">Contract risk radar</p>
         <h1>
           Read the fine print <em>before it reads you.</em>
         </h1>
-        <p className="lede">
-          Drop in a contract. ClauseRadar flags hidden penalties, currency risk and IP or liability traps as red, amber or green — every flag pinned to a verbatim clause — and drafts the counter-proposal redline and e-mail you can send back.
-        </p>
+        <p className="lede">ClauseRadar flags hidden penalties, currency risk and liability traps, pins every flag to a verbatim clause, and drafts the redline to send back.</p>
         <div className="demo-cta">
           <button className="btn primary demo-btn" onClick={onDemo} data-testid="demo" autoFocus>
-            Load realistic sample demo <span aria-hidden>→</span>
+            Load realistic sample <span aria-hidden>→</span>
           </button>
-          <span className="demo-note">One click · fictional export contract · full results in ~1 s · no upload, no AI call</span>
+          <button className="link upload-link" onClick={() => input.current?.click()} disabled={busy} data-testid="upload-link">
+            or upload your own contract
+          </button>
         </div>
+        <p className="demo-note">Fictional export contract · no upload, no AI call · not legal advice</p>
       </section>
       <figure className="specimen" aria-label="Example finding">
         <p className="spec-clause">
@@ -71,7 +72,7 @@ export function Landing({ samples, onSample, onDemo, onFile, busy, error }: Prop
           </div>
           <p className="drop-title">{busy ? 'Reading your document…' : 'Drop a contract here'}</p>
           <p className="drop-sub">PDF, DOCX or TXT · parsed in your browser · max 10 MB</p>
-          <button className="btn primary" onClick={() => input.current?.click()} disabled={busy}>
+          <button className="btn" onClick={() => input.current?.click()} disabled={busy}>
             Choose file
           </button>
           <input

@@ -17,7 +17,7 @@ Record at 1440×900 with `npm run dev` and AI on. Use the **fictional** export s
 | 3:07–3:15 | Back to the landing hero + logo | "ClauseRadar: read the fine print before it reads you." |
 
 ## Optional 10-second insert (offline, deterministic)
-Before the AI run, click **Load realistic sample demo** and show the box labelled **Demo of the quote check** in the Trust panel: one made-up claim, injected by the demo and rejected with "quote not found in the contract". Say on camera that it is a demonstration and not an AI output.
+Before the AI run, click **Load realistic sample** and show the box labelled **Demo of the quote check** in the Trust panel: one made-up claim, injected by the demo and rejected with "quote not found in the contract". Say on camera that it is a demonstration and not an AI output.
 
 ## Recording checklist
 - [ ] Close other tabs and notifications. Zoom the browser to 100%. Use light mode.
