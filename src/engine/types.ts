@@ -74,6 +74,8 @@ export interface AnalysisMeta {
   languageWarning?: string;
   /** Present only in the one-click demo: a fabricated claim pushed through the real quote check to show it working. */
   guardDemo?: { title: string; quote: string; rejected: boolean; reason: string };
+  /** Present when the AI response was a recorded real run replayed from docs/eval/ai-responses.json (no live call). */
+  recorded?: { at: string; label: string };
   ms: number;
 }
 

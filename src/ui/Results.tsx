@@ -3,6 +3,7 @@ import { DISCLAIMER, prettyModel, type Doc } from '../App';
 import { contractValue, fmt, fxImpact } from '../engine/fx';
 import { buildRedline, redlineDocx, redlineHtml } from '../engine/redline';
 import { score } from '../engine/score';
+import { PRECEDENT_SOURCE, precedentFor } from '../engine/precedent';
 import type { Analysis, Clause, Finding, Severity } from '../engine/types';
 
 const SEV_LABEL: Record<Severity, string> = { red: 'High risk', amber: 'Negotiate', green: 'OK' };
@@ -18,9 +19,11 @@ interface Props {
   analysis: Analysis;
   onRestart: () => void;
   onRerun: () => void;
+  /** Offered on the instant demo: replay the real recorded Claude run for this sample (no API call). */
+  onRecorded?: () => void;
 }
 
-export function Results({ doc, analysis, onRestart, onRerun }: Props) {
+export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props) {
   const [tab, setTab] = useState<Tab>('findings');
   const [filter, setFilter] = useState<Filter>('all');
   const [sel, setSel] = useState<Selection>(null);
@@ -119,7 +122,14 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
       <div className="results-head">
         <div>
           <p className="eyebrow">
-            {doc.sample && <span className="sample-tag">Fictional sample</span>} Scan report
+            {doc.sample && <span className="sample-tag">Fictional sample</span>}
+            {doc.real && <span className="sample-tag real-tag">Real contract · CUAD v1, CC BY 4.0</span>}
+            {m.recorded && (
+              <span className="sample-tag rec-tag" data-testid="recorded-badge">
+                Recorded AI run · {m.recorded.label}
+              </span>
+            )}{' '}
+            Scan report
           </p>
           <h1 className="doc-title">{doc.name}</h1>
           <p className="muted">
@@ -191,6 +201,11 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
 
         <div className="tile trust-tile" data-testid="trust">
           <h3>Trust panel</h3>
+          {m.recorded && (
+            <p className="recorded-note" data-testid="recorded-note">
+              <b>Recorded run.</b> This is a real {prettyModel(m.model)} response recorded on {m.recorded.label} (docs/eval/ai-responses.json). It was replayed just now through the same redaction, quote and number checks as a live call. No API call was made.
+            </p>
+          )}
           {m.mode === 'ai' ? (
             <ul>
               <li>
@@ -211,10 +226,19 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
             <ul>
               <li>
                 <b>Offline mode.</b> {m.offlineReason ?? 'Rule engine only.'}
+                {m.guardDemo && onRecorded && (
+                  <>
+                    {' '}
+                    <button className="link inline-cta" onClick={onRecorded} data-testid="trust-recorded">
+                      See Claude's recorded review of this contract →
+                    </button>
+                  </>
+                )}
               </li>
               <li>All flags come from deterministic, auditable rules — no data left this device.</li>
             </ul>
           )}
+
           {m.guardDemo && (
             <div className="guard-demo" data-testid="guard-demo">
               <p>
@@ -360,6 +384,7 @@ export function Results({ doc, analysis, onRestart, onRerun }: Props) {
 }
 
 function FindingCard({ f, active, onFocus, included, onToggle }: { f: Finding; active: boolean; onFocus: () => void; included: boolean; onToggle: () => void }) {
+  const market = precedentFor(f);
   return (
     <div id={`card-${f.id}`} className={`card ${f.severity} ${active ? 'active' : ''}`} data-testid="finding" data-clause={f.clauseId} aria-current={active ? 'true' : undefined}>
       <div className="card-top">
@@ -374,6 +399,16 @@ function FindingCard({ f, active, onFocus, included, onToggle }: { f: Finding; a
         “{f.quote}”
       </blockquote>
       <p className="why">{f.explanation}</p>
+      {market && (
+        <p className={`market ${market.kind}`} data-testid="market-check">
+          <span className="market-bar" aria-hidden>
+            {market.kind === 'value' && <i style={{ left: `${Math.min(97, Math.max(3, market.below ?? 50))}%` }} />}
+          </span>
+          <span>
+            {market.text} <abbr title={PRECEDENT_SOURCE}>Source: CUAD</abbr>
+          </span>
+        </p>
+      )}
       {f.suggestion && (
         <details className="counter">
           <summary>Counter-proposal</summary>

@@ -47,10 +47,16 @@ export function daysIn(s: string): number[] {
 
 export function monthsIn(s: string): number[] {
   const out: number[] = [];
-  const re = /(?:\((\d{1,2})\)|\b(\d{1,2})\b)\s*months?\b/gi;
+  const re = /(?:\((\d{1,2})\)|\b(\d{1,2})\b|\b(one|two|three|four|five|six|seven|ten)\b)\s*(?:calendar\s+)?months?\b/gi;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(s))) out.push(Number(m[1] ?? m[2]));
+  while ((m = re.exec(s))) out.push(m[3] ? NUM_WORDS[m[3].toLowerCase()] : Number(m[1] ?? m[2]));
   return out;
+}
+
+/** Notice period in days, reading "ninety (90) days", "six months", "3 months". 0 = none stated. */
+export function noticeDays(s: string): number {
+  const days = daysIn(s);
+  return days.length ? Math.max(...days) : Math.max(0, ...monthsIn(s).map((m) => m * 30));
 }
 
 export function yearsIn(s: string): number[] {
@@ -63,6 +69,63 @@ export function yearsIn(s: string): number[] {
 
 const PARTY = String.raw`(?:the\s+)?([A-Z][a-z]+)(?:'s)?`;
 const subj = (re: RegExp, s: string) => s.match(re)?.[1] ?? null;
+/** Looser party name for real-world contracts: also all-caps and CamelCase names ("VOTOCAST", "eBix" excluded). */
+const NAME = String.raw`\b(?:the\s+)?([A-Z][A-Za-z]+)`;
+const NOT_A_PARTY = /^(?:Either|Neither|Each|Any|Both|Party|Parties|This|Such|It|No|Notwithstanding|In|The|If|Upon|All|Nothing|Except|Subject|During|Agreement)$/i;
+/** First capture of `re` if it looks like a party name, else null. */
+function actor(re: RegExp, s: string): string | null {
+  const n = s.match(re)?.[1];
+  if (!n || NOT_A_PARTY.test(n)) return null;
+  return /^[A-Z]{4,}$/.test(n) ? n.charAt(0) + n.slice(1).toLowerCase() : n; // "COMPANY" -> "Company"
+
+}
+const MUTUAL = /\b(?:either|neither|each)\s+party\b|\bboth parties\b|\bthe parties\b/i;
+
+
+const CAUSE = /\b(?:if|in the event|upon the occurrence|breach|default|for cause|insolven|bankrupt|fails?|failure|material|violat|change (?:of|in) control|ceases?|cessation|expir|non-?payment|terminat(?:es|ed) (?:by|for))\b/i;
+const AT_WILL = /for convenience|for any (?:or no )?reason|without cause|for non-cause|with or without cause|in (?:its|their) (?:sole|absolute|sole and absolute) discretion|at any time|for no reason|no further obligation/i;
+
+/** "Licensor reserves the right to terminate ... for any reason", "Licensee can terminate ... with 180 days' notice". */
+function looseConvenience(s: string): [string, string] | null {
+  const m =
+    s.match(new RegExp(`${NAME}\\s+(?:may|can)(?:,[^,]{0,60},)?\\s+(?:voluntarily\\s+)?terminate\\b`)) ??
+    s.match(new RegExp(`${NAME}\\s+(?:may|can|shall have the (?:absolute |sole )?right to|has the (?:absolute |sole )?right to|reserves the right to|is entitled to)\\s+(?:at any time\\s+)?terminate\\b`)) ??
+    s.match(new RegExp(`(?:may|can) be terminated by ${NAME}`));
+  if (!m || NOT_A_PARTY.test(m[1])) return null;
+  const tail = s.slice((m.index ?? 0) + m[0].length);
+  // Only an exit right that needs no reason is "for convenience". Words such as "if", "breach" or "for cause" mean a conditional right.
+  if (!AT_WILL.test(tail) && !/\bnotice\b/i.test(tail)) return null;
+  if ((CAUSE.test(s) || /\bshould\b/i.test(s)) && !/for convenience|for any reason|without cause|with or without cause/i.test(s)) return null;
+  return [m[0], m[1]];
+}
+
+/** Either party may walk away without a reason. */
+function mutualConvenience(s: string): Hit | null {
+  if (!/terminat|cancel/i.test(s)) return null;
+  if (!AT_WILL.test(s) && !/\bnotice\b/i.test(s)) return null;
+  if ((CAUSE.test(s.replace(/wishing to terminate/i, '')) || /\bshould\b/i.test(s)) && !/for convenience|for any (?:or no )?reason|without cause|for non-cause/i.test(s)) return null;
+  const d = Math.min(...[...daysIn(s), ...monthsIn(s).map((x) => x * 30)].filter((x) => x > 0), Infinity);
+  const days = Number.isFinite(d) ? d : 0;
+  return {
+    severity: 'amber',
+    hurts: 'both',
+    title: days ? `Either side can walk away on ${days} days' notice` : 'Either side can walk away at any time',
+    explanation: days >= 90
+      ? `Both parties can exit without a reason on ${days} days' notice. It is mutual, but it means the stated term is not a commitment: plan your investment around a ${days}-day horizon.`
+      : `Both parties can exit without giving a reason${days ? ` on only ${days} days' notice` : ', with no minimum notice'}. If you invest up front (stock, staff, set-up), that investment is not protected.`,
+    suggestion: days >= 90 ? 'Neither party may terminate for convenience during the first twelve (12) months; thereafter either party may do so on ninety (90) days\' written notice.' : 'Either party may terminate this Agreement for convenience on not less than ninety (90) days\' written notice, effective no earlier than the end of the first contract year. On termination, the terminating party shall pay for goods delivered and services performed up to the termination date.',
+  };
+}
+
+/** "Distributor agrees not to represent or sell other products which are deemed to be competitive". */
+function looseNonCompete(s: string): [string, string] | null {
+  if (!/compet|similar|same (?:or|type)|identical|other products|during the term|for a period of/i.test(s)) return null;
+  const m =
+    s.match(new RegExp(`${NAME}\\s+(?:shall|will|agrees?|undertakes?|covenants?)\\s+(?:not|to not|not to)\\s+(?:,?\\s*(?:directly or indirectly|either directly or indirectly),?\\s+)?(?:engage|compete|represent|sell|offer|develop|market|manufacture|distribute|promote|provide|research|discover|commercialize|commercially offer|participate|be involved|own|operate|invest)`)) ??
+    s.match(new RegExp(`neither ${NAME}\\s+nor[^.]*?(?:will|shall)\\s+(?:engage|compete|represent|sell|offer|develop|market|manufacture|distribute|promote|provide|research|discover|participate|commercialize)`, 'i'));
+  if (!m || NOT_A_PARTY.test(m[1])) return null;
+  return [m[0], m[1]];
+}
 
 export const RULES: Rule[] = [
   {
@@ -71,6 +134,10 @@ export const RULES: Rule[] = [
     title: 'Uncapped penalty / liquidated damages',
     test: (s) => {
       if (!/\b(liquidated damages|penalty|penalties)\b/i.test(s)) return null;
+      // "penalties" in an indemnity or tax list ("losses, fines, penalties") is not a delay penalty.
+      if (!/liquidated damages/i.test(s) && !/\b(delay|late|per (?:day|week)|each day|%)/i.test(s)) return null;
+      if (/^\W*(?:specific performance and )?liquidated damages\W*$/i.test(s)) return null; // a bare heading
+      if (/waiver|deemed (?:as )?a waiver/i.test(s)) return null;
       const pct = s.match(/(\d+(?:\.\d+)?)\s*%[^.;]*?\bper\s+(day|week)/i);
       const uncapped = /without (any )?(cap|limit)/i.test(s) || !/\b(cap|capped|maximum|not exceed)/i.test(s);
       if (!pct && !uncapped) return null;
@@ -165,12 +232,18 @@ export const RULES: Rule[] = [
     test: (s) => {
       if (!/\b(liab|indemnif)/i.test(s)) return null;
       if (!/(unlimited|without limit(ation)?|uncapped|any and all)/i.test(s)) return null;
-      const who = subj(new RegExp(`${PARTY}\\s+shall indemnify`), s) ?? subj(new RegExp(`${PARTY}\\s+liability[^.]*unlimited`), s) ?? subj(/The ([A-Z][a-z]+)'s liability/, s);
+      if (!/indemnif/i.test(s) && !/(unlimited|without limit(?!ation\b)|uncapped|, without limitation\.?$)/i.test(s)) return null; // "any and all" or "including without limitation" without an indemnity
+      if (/force majeure|beyond (its|their) reasonable control|survive/i.test(s)) return null;
+      const explicit = /(unlimited|without limit(?!ation\b)|uncapped|, without limitation\.?$)/i.test(s);
+      if (!explicit && /^(?:each|either) party|each of the parties|mutually/i.test(s)) return null;
+      const who = subj(new RegExp(`${PARTY}\\s+shall indemnify`), s) ?? subj(new RegExp(`${PARTY}\\s+liability[^.]*unlimited`), s) ?? subj(/The ([A-Z][a-z]+)'s liability/, s) ?? (MUTUAL.test(s) ? null : actor(new RegExp(`${NAME}\\s+(?:shall|will|agrees to)\\s+(?:defend, )?indemnif`), s));
       return {
-        severity: 'red',
-        hurts: who ?? null,
-        explanation:
-          'An uncapped indemnity for "any and all" claims can exceed the total value of the contract many times over, and is often uninsurable for a small business or freelancer.',
+        severity: explicit ? 'red' : 'amber',
+        hurts: MUTUAL.test(s) && !who ? 'both' : who ?? null,
+        title: explicit ? undefined : 'Broad indemnity: check that a liability cap applies to it',
+        explanation: explicit
+          ? 'An uncapped indemnity for "any and all" claims can exceed the total value of the contract many times over, and is often uninsurable for a small business or freelancer.'
+          : 'An indemnity for "any and all" claims, losses and costs. Unless a liability cap elsewhere in the contract clearly applies to it, it can exceed the value of the contract many times over.',
         suggestion: `Each party's total aggregate liability arising out of or in connection with this Agreement shall not exceed the total fees paid or payable under this Agreement in the twelve (12) months preceding the claim, except for liability for fraud, wilful misconduct or death or personal injury caused by negligence. Indemnities apply only to third-party claims caused by the indemnifying party's breach and are subject to this cap.`,
       };
     },
@@ -201,9 +274,18 @@ export const RULES: Rule[] = [
     category: 'Renewal',
     title: 'Automatic renewal with long notice window',
     test: (s) => {
-      if (!/renews? automatically|automatically renew|auto-?renew/i.test(s)) return null;
-      const days = daysIn(s);
-      const d = days.length ? Math.max(...days) : 0;
+      if (!/renews? automatically|automatically renew|auto-?renew|automatically (?:be )?(?:renewed|extended)|(?:renewed|extended) automatically|shall be (?:renewed|extended) for (?:an? )?(?:additional|successive|further)|for successive (?:renewal )?(?:terms|periods)/i.test(s)) return null;
+      const d = noticeDays(s);
+      if (!d && !/non-?renewal|not to (?:renew|extend)|\bnotice\b|elects? not/i.test(s)) {
+        const multiYear = /three-year|five-year|\b[3-9]-year/i.test(s) || yearsIn(s).some((y) => y >= 3);
+        return {
+          severity: multiYear ? 'red' : 'amber',
+          hurts: 'both',
+          title: 'Automatic renewal with no stated way out',
+          explanation: 'The contract renews by itself and this sentence gives no notice period for opting out, so ending it at term may need the other side\'s agreement or a breach.',
+          suggestion: 'This Agreement renews automatically for successive twelve (12) month periods unless either party gives written notice of non-renewal at least thirty (30) days before the end of the then-current term.',
+        };
+      }
       const yrs = yearsIn(s);
       const longPeriod = /three-year|five-year|\b[3-9]-year/i.test(s) || yrs.some((y) => y >= 3);
       return {
@@ -220,7 +302,7 @@ export const RULES: Rule[] = [
     category: 'Termination',
     title: 'One-sided termination for convenience',
     test: (s) => {
-      if (/^either party/i.test(s.replace(/^\d+(\.\d+)*\s*/, ''))) {
+      if (/^(?:either|any|each) party|^each of (?:the )?[A-Z]\w+ and|^the parties may|by either party/i.test(s.replace(/^\d+(\.\d+)*\s*/, ''))) {
         if (/cure|cured|remedied/i.test(s)) {
           return {
             severity: 'green',
@@ -230,11 +312,13 @@ export const RULES: Rule[] = [
             suggestion: '',
           };
         }
-        return null;
+        return mutualConvenience(s);
       }
-      const m = s.match(new RegExp(`${PARTY}\\s+may terminate[^.]*?(for convenience|at any time|for any reason|without cause)`));
+      const strict = s.match(new RegExp(`${PARTY}\\s+may terminate[^.]*?(for convenience|at any time|for any reason|without cause)`));
+      // "may terminate ... at any time for Cause" is a conditional right, not convenience.
+      const m = (strict && !(CAUSE.test(s) && !/for convenience|for any reason|without cause|without any payment/i.test(s)) ? strict : null) ?? looseConvenience(s);
       if (!m) return null;
-      const days = daysIn(s);
+      const days = [...daysIn(s), ...monthsIn(s).map((x) => x * 30)].filter((x) => x > 0);
       const d = days.length ? Math.min(...days) : 0;
       const noPay = /without (any )?(payment|compensation)/i.test(s);
       return {
@@ -344,12 +428,12 @@ export const RULES: Rule[] = [
     category: 'Exclusivity',
     title: 'Post-term non-compete / exclusivity',
     test: (s) => {
-      const m = s.match(new RegExp(`${PARTY}\\s+shall not (?:sell|provide|offer|work|engage|compete|supply)`));
+      const m = s.match(new RegExp(`${PARTY}\\s+shall not (?:sell|provide|offer|work|engage|compete|supply)`)) ?? looseNonCompete(s);
       if (!m) return null;
       const yrs = yearsIn(s);
       const after = /thereafter|after (this Agreement|termination|the Agreement) ends|after termination|after this Agreement/i.test(s);
       const worldwide = /worldwide|anywhere/i.test(s);
-      if (!after && !worldwide && !yrs.length) return null;
+      if (!after && !worldwide && !yrs.length && !/compet|similar/i.test(s)) return null;
       return {
         severity: (after && (yrs[0] ?? 0) >= 2) || worldwide ? 'red' : 'amber',
         hurts: m[1],
@@ -449,6 +533,7 @@ export const RULES: Rule[] = [
     title: 'Suspension without notice',
     test: (s) => {
       if (!/suspend/i.test(s) || !/without (prior )?notice|immediately/i.test(s)) return null;
+      if (/suspends? its business|ceases? (?:to )?(?:do|conduct)/i.test(s)) return null;
       return {
         severity: 'amber',
         hurts: 'customer',
@@ -505,6 +590,220 @@ export const RULES: Rule[] = [
     },
   },
   {
+    id: 'renewal-option',
+    category: 'Renewal',
+    title: 'One side can extend the contract on its own',
+    test: (s) => {
+      const m = s.match(new RegExp(`${NAME}\\s+(?:shall have|has|will have|may exercise)\\s+(?:the\\s+)?(?:right|option)\\s+to\\s+(?:renew|extend)`)) ?? s.match(new RegExp(`${NAME}\\s+may\\s+(?:renew|extend)\\s+(?:this|the)\\s+(?:Agreement|term)`, ''));
+      if (!m || NOT_A_PARTY.test(m[1])) return null;
+      if (/mutual(?:ly)?|both parties|consent of|agree(?:d|ment of)|by amendment/i.test(s)) return null;
+      const holder = m[1];
+      return {
+        severity: 'amber',
+        hurts: `!${holder}`,
+        explanation: `Only the ${holder} decides whether the contract continues. The other side has to stay available on the same terms without knowing whether it will be renewed.`,
+        suggestion: `Any renewal requires the written agreement of both parties at least sixty (60) days before the end of the then-current term, including any adjustment of prices.`,
+        confidence: 0.75,
+      };
+    },
+  },
+  {
+    id: 'damages-exclusion',
+    category: 'Liability',
+    title: 'Lost profits and indirect losses excluded',
+    test: (s) => {
+      if (!/\b(?:liab|liable|damages)\b/i.test(s)) return null;
+      if (!/(consequential|indirect|incidental|special|punitive)[^.]{0,80}damages|lost profits|loss of (?:profits?|revenues?|business)/i.test(s)) return null;
+      if (!/\b(?:no|not|never|neither|nor|exclud\w*|waive\w*|disclaim\w*)\b/i.test(s)) return null;
+      const mutual = MUTUAL.test(s);
+      const who = mutual ? null : actor(new RegExp(`(?:in no event shall|nor shall|under no circumstances shall)\\s+${NAME}`, 'i'), s) ?? actor(new RegExp(`${NAME}\\s+(?:shall|will)\\s+(?:not|have no|in no event)\\b`), s);
+      return {
+        severity: 'amber',
+        hurts: mutual ? 'both' : who ? `!${who}` : null,
+        title: mutual ? 'Lost profits and indirect losses excluded for both sides' : who ? `${who} excludes lost profits and indirect losses` : undefined,
+        explanation: `${mutual ? 'Neither side' : who ? `The ${who}` : 'One side'} can be made to pay for lost profits, lost business or other indirect losses${mutual ? '' : ' (only the protected side benefits)'}. For a distributor, reseller or anyone who builds a business on the deal, lost profit is often the main loss. Check what is carved out (confidentiality, IP infringement, indemnities, wilful misconduct).`,
+        suggestion: 'Neither party shall be liable for indirect or consequential damages, except that this exclusion does not apply to breaches of confidentiality, infringement of the other party\'s intellectual property, indemnification obligations, or fraud, gross negligence or wilful misconduct.',
+        confidence: 0.8,
+      };
+    },
+  },
+  {
+    id: 'liability-cap',
+    category: 'Liability',
+    title: 'Liability capped',
+    test: (s) => {
+      if (/(?:The\s+)?([A-Z][a-z]+)'s (?:total |aggregate |total aggregate )?liability[^.]*?shall not exceed/.test(s)) return null; // handled by liability-cap-low
+      const m = s.match(/\bliab(?:ility|le)\b[^.]{0,160}?(?:shall not exceed|shall in no event exceed|not to exceed|(?:shall be |is )?limited to|in excess of|greater than|exceed(?:ing)?)\s+([^.;]{3,140})/i);
+      if (!m || /consequential|indirect|incidental/i.test(m[1]) && !/amount|fees|paid|\$|USD|EUR|%/i.test(m[1])) return null;
+      if (!/amount|fees|paid|payable|received|\$|USD|EUR|€|£|%|price|value|insurance/i.test(m[1])) return null;
+      const mutual = MUTUAL.test(s);
+      const who = mutual ? null : actor(new RegExp(`${NAME}(?:'s|s')\\s+(?:total |aggregate |entire |maximum |cumulative )*liability`), s) ?? actor(new RegExp(`(?:in no event shall|nor shall)\\s+${NAME}\\s+be liable`, 'i'), s);
+      const amount = m[1].trim().replace(/\s+/g, ' ').slice(0, 120);
+      return {
+        severity: 'amber',
+        hurts: mutual ? 'both' : who ? `!${who}` : null,
+        title: mutual ? 'Liability capped for both sides' : who ? `${who}'s liability is capped` : undefined,
+        explanation: `${mutual ? 'Each side\'s' : who ? `The ${who}'s` : 'Liability'} liability is limited to ${amount}. Check that the cap is proportionate to what you could lose, and that confidentiality, data, IP and indemnity claims sit outside it. A common middle ground is a mutual cap of 12 months' fees with those carve-outs.`,
+        suggestion: 'Each party\'s total aggregate liability shall not exceed the fees paid or payable in the twelve (12) months preceding the claim; this cap does not apply to breaches of confidentiality or data-protection obligations, indemnities, fraud or wilful misconduct.',
+        confidence: 0.8,
+      };
+    },
+  },
+  {
+    id: 'exclusive-remedy',
+    category: 'Liability',
+    title: 'Your remedies are limited',
+    test: (s) => {
+      if (!/(?:sole|exclusive) (?:and exclusive )?remed(?:y|ies)|remed(?:y|ies) (?:shall be |are |is )?limited to/i.test(s)) return null;
+      if (/injunct|equitable/i.test(s)) return null; // "not an exclusive remedy" for injunctive relief is protective
+      const who = actor(new RegExp(`${NAME}(?:'s|s')\\s+(?:sole and )?(?:sole|exclusive) (?:and exclusive )?remed`), s);
+      return {
+        severity: 'amber',
+        hurts: who ?? null,
+        explanation: `${who ? `The ${who}'s` : 'One side\'s'} remedy is limited to a fixed fix (for example repair, replacement or a refund). If the problem keeps happening or causes knock-on losses, there may be nothing more to claim.`,
+        suggestion: 'If repair or replacement does not remedy the defect within thirty (30) days, the buyer may terminate the affected order and claim a refund and its reasonable direct damages, subject to the agreed liability cap.',
+        confidence: 0.75,
+      };
+    },
+  },
+  {
+    id: 'exclusivity',
+    category: 'Exclusivity',
+    title: 'Exclusivity',
+    test: (s) => {
+      const t = s.replace(/non-?exclusive(?:ly)?/gi, '');
+      if (/not to appoint (?:any )?(?:other|additional) (?:distributors|resellers|agents|licensees)|shall be the only (?:distributor|reseller|supplier|provider|agent|licensee)/i.test(t)) {
+        return {
+          severity: 'amber',
+          hurts: null,
+          explanation: 'One side may not appoint anyone else in this area. Exclusivity without performance conditions can leave a whole market tied to one partner.',
+          suggestion: 'Exclusivity applies only within the Territory and for the initial term, and lapses automatically (the appointment becomes non-exclusive) if the minimum annual targets in Schedule B are not met.',
+          confidence: 0.75,
+        };
+      }
+      if (!/\bexclusive(?:ly)?\b(?!\s+(?:jurisdiction|remed|venue|forum|courts?|property|right,? title|ownership|owner|licensee of the|and sole remedy))/i.test(t)) return null;
+      if (!/(?:grant|appoint)\w*[^.]{0,80}\bexclusive\b|exclusive (?:right to (?:sell|distribute|market|resell|supply|provide|represent)|distributor|reseller|agent|provider|supplier|licen[cs]e\b|basis|partner|marketing|dealer|sponsor|source)|shall be the (?:sole and )?exclusive/i.test(t)) return null;
+      if (/remed|jurisdiction/i.test(s)) return null;
+      const grantor = actor(new RegExp(`${NAME}\\s+(?:hereby\\s+)?(?:grants|appoints)`), s);
+      const holder = grantor ? null : actor(new RegExp(`${NAME}\\s+(?:shall|will)\\s+(?:be|have)\\s+the\\s+(?:sole and )?exclusive`), s);
+      const conditional = /minimum|target|quota|subject to (?:the )?(?:achievement|meeting)/i.test(s);
+      return {
+        severity: 'amber',
+        hurts: grantor ?? (holder ? `!${holder}` : null),
+        explanation: `Exclusivity stops ${grantor ? `the ${grantor}` : holder ? `the other side of the ${holder}` : 'one side'} from working with anyone else in this area${conditional ? '; here it is tied to targets, which is the usual safeguard' : ', and nothing in this sentence makes it depend on performance'}. If the exclusive partner underperforms, the whole market can be stuck with them.`,
+        suggestion: 'Exclusivity applies only within the Territory and for the initial term, and lapses automatically (the appointment becomes non-exclusive) if the minimum annual targets in Schedule B are not met.',
+        confidence: 0.75,
+      };
+    },
+  },
+  {
+    id: 'ip-assignment',
+    category: 'IP',
+    title: 'Intellectual property is assigned to the other side',
+    test: (s) => {
+      if (/(pre-existing|background|know-how|tools|templates)/i.test(s)) return null; // ip-preexisting covers these
+      const assigns = /\b(?:hereby (?:irrevocably )?(?:assigns?|transfers?)|(?:shall|will) (?:promptly )?assigns?|agrees? to assign|does hereby assign|(?:will|shall) be assigned)\b[^.]*\b(?:right,? title and interest|intellectual property|inventions?|work product|copyrights?|patents?|deliverables?|materials)/i.test(s);
+      const hire = /works? (?:made )?for hire/i.test(s);
+      const owns = /\b(?:shall|will) own (?:and retain )?(?:all|the entire) right,? title and interest|(?:fully |exclusively )?vested in\b/i.test(s) && /(intellectual property|inventions?|work product|deliverables?|materials|developments|improvements?|results|data|patents?|copyrights?)/i.test(s) || /\bshall (?:be|become|vest in) (?:and remain )?(?:the )?(?:sole and )?(?:exclusive )?(?:property|owner)/i.test(s) && /(intellectual property|inventions?|work product|deliverables?|materials|developments|results|data)/i.test(s);
+      if (!assigns && !hire && !owns) return null;
+      const assignor = actor(new RegExp(`${NAME}\\s+(?:hereby |does hereby |shall |agrees to |will )?(?:irrevocably )?(?:assigns?|transfers?)`), s);
+      return {
+        severity: 'amber',
+        hurts: assignor ?? null,
+        explanation: `${assignor ? `The ${assignor}` : 'One side'} hands over ownership of what is created${hire ? ' (as "work made for hire")' : ''}. That is normal for paid custom work, but check that it only covers deliverables made for this contract, only takes effect on payment, and leaves general tools and know-how with the creator.`,
+        suggestion: 'On full payment, the client owns the deliverables created specifically for it under this Agreement. Each party keeps its pre-existing materials and general know-how, and grants the other a non-exclusive licence to use them as incorporated in the deliverables.',
+        confidence: 0.8,
+      };
+    },
+  },
+  {
+    id: 'no-challenge',
+    category: 'IP',
+    title: 'You give up the right to challenge their IP',
+    test: (s) => {
+      const challenge = /\b(?:not|never)\b[^.]{0,100}\b(?:contest|challenge|dispute|attack|oppose)\b[^.]{0,140}\b(?:validity|ownership|title|rights?|registration)/i.test(s);
+      const noSue = /covenants? not to sue|not to (?:assert|bring|institute) any (?:claim|action|suit)|undertakes? not to assert/i.test(s);
+      if (!challenge && !noSue) return null;
+      const who = actor(new RegExp(`${NAME}\\s+(?:shall|will|agrees?|covenants?|undertakes?)`), s);
+      return {
+        severity: 'amber',
+        hurts: who ?? null,
+        title: noSue ? 'Promise not to sue' : undefined,
+        explanation: `${who ? `The ${who}` : 'One side'} promises not to ${noSue ? 'bring claims it might otherwise have' : 'question the other side\'s IP, even if it later turns out to be invalid or not theirs'}. That can block a defence you would need if a dispute comes up.`,
+        suggestion: 'Nothing in this Agreement prevents either party from challenging the validity or ownership of any intellectual property in proceedings brought against it, or from asserting any defence available by law.',
+        confidence: 0.75,
+      };
+    },
+  },
+  {
+    id: 'change-of-control',
+    category: 'Termination',
+    title: 'Change of control can end or block the contract',
+    test: (s) => {
+      if (!/change (?:of|in) (?:the )?(?:control|ownership|management)|merger|acquisition|sale of (?:all or )?substantially all/i.test(s)) return null;
+      if (/"change (?:of|in) control"\s+(?:means|shall mean)/i.test(s)) return null; // a definition
+      if (!/terminat|consent|assign|deemed|transfer/i.test(s)) return null;
+      const free = /without (?:the )?(?:need for )?(?:any )?(?:prior )?(?:written )?consent/i.test(s) && !/not/i.test(s.split(/without/i)[0].slice(-40));
+      return {
+        severity: free ? 'green' : 'amber',
+        hurts: 'both',
+        title: free ? 'Contract can follow a merger or sale without consent' : undefined,
+        explanation: free
+          ? 'The contract can be transferred with a merger or sale of the business without the other side\'s consent.'
+          : 'If a party is sold, merges or changes owners, the other side may be able to end the contract or refuse the transfer. That can lower the value of a business whose key customer or supplier contract is at stake.',
+        suggestion: free ? '' : 'Either party may assign this Agreement without consent to a successor in a merger, acquisition or sale of all or substantially all of its assets, provided the successor is not a direct competitor of the other party and assumes this Agreement in writing.',
+        confidence: 0.75,
+      };
+    },
+  },
+  {
+    id: 'minimum-commitment',
+    category: 'Payment',
+    title: 'Minimum purchase or sales commitment',
+    test: (s) => {
+      if (!/\bminimum (?:annual |quarterly |monthly |yearly )?(?:purchase|order|quantit|volume|amount|commitment|sales|fee|revenue|guarantee|payment|royalt|number)|\bminimum (?:performance|purchasing|purchase) (?:goals|requirements|targets)|\b(?:sales?|purchase|revenue) (?:targets?|quotas?)\b|\btarget volume\b|\b(?:purchase|order|sales) volume[^.]{0,60}not (?:be )?less than|\bshall (?:purchase|order|buy) (?:at least|a minimum|no less than)|\bminimum of [\d,$]/i.test(s)) return null;
+      const buyer = actor(new RegExp(`${NAME}\\s+(?:shall|will|agrees? to|must)\\s+(?:purchase|order|buy|pay|satisfy|achieve|meet|sell|provide)`), s);
+      return {
+        severity: 'amber',
+        hurts: buyer ?? null,
+        explanation: `${buyer ? `The ${buyer}` : 'One side'} commits to a minimum that is owed even if demand drops. Check what happens on a shortfall: paying the difference, losing exclusivity or losing the contract.`,
+        suggestion: 'Minimum targets for the first contract year are good-faith forecasts. If a later annual target is missed, the only consequence is that the other party may convert any exclusivity to non-exclusive on sixty (60) days\' written notice.',
+        confidence: 0.75,
+      };
+    },
+  },
+  {
+    id: 'most-favoured',
+    category: 'Payment',
+    title: 'Most-favoured-customer clause',
+    test: (s) => {
+      if (!/most favou?red|no less favou?rable|(?:terms|prices?|pricing|rates?) (?:at least )?as favou?rable as|lowest (?:price|rate)s? (?:offered|charged|given)/i.test(s)) return null;
+      return {
+        severity: 'amber',
+        hurts: 'provider',
+        explanation: 'A most-favoured-customer promise means any better deal you give anyone else must also be given here. It limits your pricing freedom with every other customer.',
+        suggestion: 'This most-favoured-customer commitment applies only to customers buying comparable volumes on comparable terms, and only for twelve (12) months from the Effective Date.',
+        confidence: 0.75,
+      };
+    },
+  },
+  {
+    id: 'no-solicit-customers',
+    category: 'Exclusivity',
+    title: 'No dealing with their customers',
+    test: (s) => {
+      if (!/\b(?:not|never)\b[^.]{0,80}\b(?:solicit|market (?:any )?(?:services|products) to|sell (?:directly )?to|approach|contact)\b[^.]{0,80}\b(?:customers?|clients?|accounts?)\b/i.test(s)) return null;
+      const who = actor(new RegExp(`${NAME}\\s+(?:shall|will|agrees?)`), s);
+      return {
+        severity: 'amber',
+        hurts: who ?? null,
+        explanation: `${who ? `The ${who}` : 'One side'} may not deal with the other side's customers${/thereafter|after/i.test(s) ? ', even after the contract ends' : ''}. Check how "customer" is defined and that you keep the customers you had before.`,
+        suggestion: 'This restriction applies only during the term, only to customers introduced by the other party under this Agreement, and does not cover customers with whom a party had a relationship before the Effective Date or general advertising.',
+        confidence: 0.75,
+      };
+    },
+  },
+  {
     id: 'governing-law',
     category: 'Jurisdiction',
     title: 'Foreign law and exclusive courts',
@@ -537,17 +836,25 @@ function resolveSide(hurts: Hit['hurts'], ctx: RuleContext): Side | 'both' | nul
   return side === 'provider' ? 'customer' : 'provider';
 }
 
+/** "No Consequential Damages." / "(b) Patents Subject to Exclusive Licenses." are section titles, not obligations. */
+export function isHeading(sentence: string): boolean {
+  const words = sentence.replace(/^\(?[a-z0-9]{1,4}[.)]\s*/i, '').match(/[A-Za-z']+/g) ?? [];
+  return words.length <= 6 && !/\b(?:shall|will|may|must|is|are|be|agrees?|pay|terminate)\b/i.test(sentence);
+}
+
 export function runRules(clauses: Clause[], ctx: RuleContext): Finding[] {
   const findings: Finding[] = [];
   for (const clause of clauses) {
     if (clause.id === '0') continue; // preamble
-    const seen = new Set<string>();
     for (const sentence of splitSentences(clause.text)) {
       for (const rule of RULES) {
-        if (seen.has(rule.id)) continue;
+        // The same rule may fire on up to three different sentences of one clause (e.g. a cap and a separate exclusion
+        // in one liability clause); repeated green notes are dropped.
+        const count = findings.filter((f) => f.clauseId === clause.id && f.ruleId === rule.id).length;
+        if (count >= 3) continue;
+        if (isHeading(sentence)) continue;
         const hit = rule.test(sentence, ctx);
-        if (!hit) continue;
-        seen.add(rule.id);
+        if (!hit || (count >= 1 && hit.severity === 'green')) continue;
         const side = resolveSide(hit.hurts, ctx);
         let severity = hit.severity;
         let favours: Finding['favours'] = 'neutral';

@@ -1,0 +1,4 @@
+docs/video
+test-results
+playwright-report
+.env*

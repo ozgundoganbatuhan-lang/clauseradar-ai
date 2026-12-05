@@ -6,45 +6,81 @@ A clause is *flagged* when it has at least one red or amber finding. *Labelled* 
 
 There are two sets and they are reported separately: the **external set** (real contracts written by third parties) is the number that says something about contracts in the wild; the **own set** (our fictional samples) is only a regression check.
 
+## CUAD-80: rules only, 80 real contracts, CUAD expert labels (headline for the rule engine)
+
+80 contracts from [CUAD v1](https://www.atticusprojectai.org/cuad) (CC BY 4.0), chosen by fixed criteria before any tuning (4,000–50,000 characters; not one of the three contracts below) and split **by contract** into 40 *dev* and 40 *test* by SHA-1 of the title (`scripts/cuad-subset.py`, data in `samples/external/cuad-eval-subset.json`).
+
+**Labels are CUAD’s, not ours:** every span that CUAD’s expert annotators highlighted for 14 risk-relevant categories (liability caps and uncapped liability, liquidated damages, termination for convenience, renewal term and renewal notice, non-compete, exclusivity, no-solicit of customers, IP ownership assignment, minimum commitment, change of control, most favoured nation, covenant not to sue). The category list was fixed before tuning.
+
+**Metric (span level).** A labelled span is *found* when a red or amber rule finding quotes a sentence overlapping it. Recall = found spans / labelled spans. Precision = red/amber findings overlapping any labelled span / all red/amber findings (strict). The engine runs side-neutral, so this measures whether the risk is surfaced at all, not whether it is attributed to the right party.
+
+**Protocol.** Rules and the segmenter were changed on 5 Dec looking only at dev errors (`node scripts/eval-cuad.mjs --verbose` refuses to print test errors). The test split was run once before tuning (baseline) and then after tuning; every test run is appended to `docs/eval/cuad-test-runs.jsonl` with a hash of the engine. Runs logged: 4 (baseline-before-tuning 5.4%/11.1%; after-dev-tuning-final 51.6%/49.1%; final 51.6%/49.1%; confirmation only 51.6%/49.1%).
+
+| Split | Rules | Contracts | Labelled spans | Found | Recall | Precision (strict) |
+|---|---|---|---|---|---|---|
+| dev | 4 Dec (before) | 40 | 225 | 24 | 10.7% | 30.9% |
+| dev | 5 Dec (after, tuned on dev) | 40 | 225 | 144 | 64.0% | 69.3% |
+| **test (held out)** | 4 Dec (before) | 40 | 186 | 10 | 5.4% | 11.1% |
+| **test (held out)** | **5 Dec (after)** | 40 | 186 | 96 | **51.6%** | **49.1%** |
+
+Test recall by category after tuning: cap on liability 26/36, minimum commitment 7/22, renewal term 14/21, exclusivity 10/21, termination for convenience 6/16, IP ownership assignment 5/14, renewal notice 8/13, change of control 3/11, non-compete 3/11, covenant not to sue 5/8, uncapped liability 6/7, most favoured nation 1/3, liquidated damages 1/2, no-solicit 1/1.
+
+Dev is higher than test (64% vs 52% recall): the rules fit the dev contracts better than unseen ones, which is what the split is for. On dev (test errors were not inspected), most strict "false positives" are indemnity clauses, which CUAD does not annotate as a category. The two later test runs in the log were a one-regex narrowing prompted by our own sample (not by test data) and a severity-only change; neither moved a number.
+
 ## External set: real contracts we did not write
 
 Three real commercial agreements taken unmodified from the [CUAD v1 dataset](https://www.atticusprojectai.org/cuad) (The Atticus Project, CC BY 4.0; originally public SEC EDGAR exhibits). Sources, licence and checksums: [`samples/EXTERNAL_SOURCES.md`](../samples/EXTERNAL_SOURCES.md).
 
-**Protocol.** The labels (the `external` block of `scripts/eval-labels.json`) were written by reading the contracts before the rule engine was run on them and without looking at the rules, and were not changed afterwards. The rules were not changed after the run either. One later change (4 Dec 2026, after live QA): the data-use rule no longer flags clauses that *forbid* AI training or data sale unless they contain a carve-out ("except", "unless"…). Re-running `node scripts/eval.mjs` after that change gives the same external and own-set numbers shown below. Each label is a verbatim text anchor; the evaluator resolves it to the clause the segmenter put it in, so two labels that land in the same clause count once.
+**Protocol.** The labels (the `external` block of `scripts/eval-labels.json`) were written on 4 Dec by reading the contracts before the rule engine was run on them and without looking at the rules, and were not changed afterwards. Each label is a verbatim text anchor; the evaluator resolves it to the clause the segmenter put it in, so two labels that land in the same clause count once.
+
+**Rules changed on 5 Dec.** The rule engine was rewritten on 5 Dec using a separate *dev* split of 40 other CUAD contracts (see the CUAD-80 section above). These three contracts were not in that split, but they had been read before, so the 5 Dec rules-only rows here are no longer a blind test. The blind number is the CUAD-80 *test* split.
+
+**AI rows.** No new Claude call was made on 5 Dec. The rules + AI rows replay the Claude output recorded on 4 Dec (`docs/eval/ai-responses.json`) through the 5 Dec rules and the same quote/number checks. Claude had seen the 4 Dec rule list when it answered, so this replay is not identical to a fresh run. The original 4 Dec numbers (old rules + the same AI output) are kept in the table below the replay.
 
 | Sample | Mode | Clauses flagged | Labelled clauses found | Precision | Recall | Errors |
 |---|---|---|---|---|---|---|
-| cuad-datacall | rules only | 2 | 0 / 4 | 0% | 0% | flagged but not labelled: 7.4, 10.2; missed: 2.2, 5.3, 5.4, 7.5 |
-| cuad-datacall | rules + AI | 6 | 1 / 4 | 17% | 25% | flagged but not labelled: 7.4, 10.2, 3.4, 8.4, 10.1; missed: 2.2, 5.3, 7.5 |
-| cuad-blackbox | rules only | 1 | 1 / 7 | 100% | 14% | missed: 1.04, 3.02, 5.01, 6.02, 9.03, 9.07 |
-| cuad-blackbox | rules + AI | 8 | 5 / 7 | 63% | 71% | flagged but not labelled: 1.01, 1.03, 6.01; missed: 1.04, 9.07 |
-| cuad-xacct | rules only | 1 | 1 / 8 | 100% | 13% | missed: 3.2, 3.5, 5.1, 5.2, 6, 7.1, 0 |
-| cuad-xacct | rules + AI | 7 | 5 / 8 | 71% | 63% | flagged but not labelled: 3.1, 4.2; missed: 3.5, 5.1, 0 |
-| **external, all three** | **rules only** | 4 | 2 / 19 | **50%** | **11%** | |
-| **external, all three** | **rules + AI** | 21 | 11 / 19 | **52%** | **58%** | |
+| cuad-datacall | rules only | 3 | 0 / 4 | 0% | 0% | flagged but not labelled: 7.4, 10.2-7, 7.1; missed: 2.2, 5.3, 5.4, 7.5 |
+| cuad-datacall | rules + AI | 7 | 1 / 4 | 14% | 25% | flagged but not labelled: 7.4, 10.2-7, 3.4, 7.1, 8.4, 10.1; missed: 2.2, 5.3, 7.5 |
+| cuad-blackbox | rules only | 7 | 6 / 7 | 86% | 86% | flagged but not labelled: 1.01; missed: 9.03 |
+| cuad-blackbox | rules + AI | 10 | 7 / 7 | 70% | 100% | flagged but not labelled: 1.01, 1.03, 6.01 |
+| cuad-xacct | rules only | 2 | 2 / 8 | 100% | 25% | missed: 3.2, 3.5, 5.1, 5.2, 6, P4 |
+| cuad-xacct | rules + AI | 9 | 6 / 8 | 67% | 75% | flagged but not labelled: P3, 3.1, 4.2; missed: 3.5, 5.1 |
+| **external, all three** | **rules only** | 12 | 8 / 19 | **67%** | **42%** | |
+| **external, all three** | **rules + AI** | 26 | 14 / 19 | **54%** | **74%** | |
 
-Label anchors and the clause each one resolved to: cuad-datacall: 4 labels in 4 clauses of 35 (2.2→2.2, 5.3→5.3, 5.4→5.4, 7.5→7.5); cuad-blackbox: 7 labels in 7 clauses of 24 (1.04→1.04, 3.02→3.02, 4.02→4.02, 5.01→5.01, 6.02→6.02, 9.03→9.03, 9.07→9.07); cuad-xacct: 8 labels in 8 clauses of 20 (3.2(f)→3.2, 3.5→3.5, 5.1→5.1, 5.2→5.2, 6→6, 7.1→7.1, 7.2→7.2, 8→0).
+Label anchors and the clause each one resolved to: cuad-datacall: 4 labels in 4 clauses of 41 (2.2→2.2, 5.3→5.3, 5.4→5.4, 7.5→7.5); cuad-blackbox: 7 labels in 7 clauses of 24 (1.04→1.04, 3.02→3.02, 4.02→4.02, 5.01→5.01, 6.02→6.02, 9.03→9.03, 9.07→9.07); cuad-xacct: 8 labels in 8 clauses of 24 (3.2(f)→3.2, 3.5→3.5, 5.1→5.1, 5.2→5.2, 6→6, 7.1→7.1, 7.2→7.2, 8→P4).
 
-### What the checks did in the external AI runs
+### What the checks did in the external AI runs (replayed on 5 Dec)
 
 | Sample | Model | AI items returned | Passed the checks | Findings dropped (quote not in contract / too short) | Rule explanations kept | Rule explanations reverted (numbers not in contract) | New AI-only findings shown |
 |---|---|---|---|---|---|---|---|
-| cuad-datacall | claude-haiku-5-5 | 9 | 9 | 0 | 5 | 0 | 4 |
-| cuad-blackbox | claude-haiku-5-5 | 13 | 13 | 0 | 4 | 0 | 7 |
-| cuad-xacct | claude-haiku-5-5 | 11 | 11 | 0 | 1 | 1 | 9 |
+| cuad-datacall | claude-haiku-5-5 | 9 | 8 | 0 | 4 | 0 | 4 |
+| cuad-blackbox | claude-haiku-5-5 | 13 | 13 | 0 | 4 | 0 | 4 |
+| cuad-xacct | claude-haiku-5-5 | 11 | 10 | 0 | 1 | 0 | 7 |
+
+In the replay, "passed the checks" can be lower than "returned" when an AI item refined a 4 Dec rule finding that the 5 Dec rules no longer produce on that clause; such items are skipped (they have no quote of their own), not rejected.
+
+### Original 4 Dec numbers (4 Dec rules + the same recorded Claude run, n = 3 contracts, 19 labelled clauses)
+
+| Set | Mode | Labelled clauses found | Precision | Recall |
+|---|---|---|---|---|
+| external, all three | rules only (4 Dec rules) | 2 / 19 | 50% | 11% |
+| external, all three | rules + Claude Haiku 5.5 (one live run per contract, 4 Dec) | 11 / 19 | 52% | 58% |
+
+In those 4 Dec runs 0 of 33 AI items failed the verbatim-quote check, and 1 AI explanation was reverted for using a number not in the contract.
 
 ## Own set: the three fictional samples (regression check)
 
 | Sample | Mode | Clauses flagged | Labelled clauses found | Precision | Recall | Errors |
 |---|---|---|---|---|---|---|
-| export | rules only | 16 | 16 / 17 | 100% | 94% | missed: 4.1 |
-| export | rules + AI | 17 | 17 / 17 | 100% | 100% | none |
+| export | rules only | 17 | 16 / 17 | 94% | 94% | flagged but not labelled: 1.1; missed: 4.1 |
+| export | rules + AI | 18 | 17 / 17 | 94% | 100% | flagged but not labelled: 1.1 |
 | saas | rules only | 13 | 13 / 13 | 100% | 100% | none |
 | saas | rules + AI | 14 | 13 / 13 | 93% | 100% | flagged but not labelled: 4.1 |
 | freelance | rules only | 11 | 11 / 11 | 100% | 100% | none |
 | freelance | rules + AI | 11 | 11 / 11 | 100% | 100% | none |
-| **all three** | **rules only** | 40 | 40 / 41 | **100%** | **98%** | |
-| **all three** | **rules + AI** | 42 | 41 / 41 | **98%** | **100%** | |
+| **all three** | **rules only** | 41 | 40 / 41 | **98%** | **98%** | |
+| **all three** | **rules + AI** | 43 | 41 / 41 | **95%** | **100%** | |
 
 ### What the checks did in the AI runs
 
@@ -56,6 +92,7 @@ Label anchors and the clause each one resolved to: cuad-datacall: 4 labels in 4 
 
 ## How to read this
 
+- **CUAD-80 is the headline for the rules.** 80 contracts, labels by CUAD's expert annotators (not us), dev/test split by contract, test split run after tuning was finished. Precision there is strict: flags on topics CUAD does not annotate (indemnities, payment terms, FX, data use) count as wrong even when they are fair flags.
 - **External set: three contracts, small.** It is enough to show how far the own-set numbers overstate things, not enough for a benchmark. The contracts were picked for being short and having numbered clauses, which is the layout the segmenter handles best; long or unnumbered contracts will do worse. The labels are one non-lawyer reader's judgement.
 - **Own set: three contracts, 41 labelled clauses.** The samples, the labels and the rules were written by the same person, and the samples were written to exercise the rules. High rule recall here is expected and says little about contracts in the wild.
 - **Clause-level only.** A flag on the right clause counts as found even if the explanation is weak. The metric does not grade explanations or counter-proposals. When the segmenter merges several sections into one clause, a flag anywhere in that clause counts for it.

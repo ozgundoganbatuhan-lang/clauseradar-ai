@@ -1,22 +1,28 @@
 import { useRef, useState } from 'react';
+import type { CUAD_SAMPLE } from '../recorded';
 import type { Sample } from '../samples';
 
 interface Props {
   samples: Sample[];
+  cuad: typeof CUAD_SAMPLE;
   onSample: (s: Sample) => void;
   onDemo: () => void;
+  /** Replays a real recorded Claude run (no network call). */
+  onRecorded: (which: 'export' | 'cuad') => void;
   onCompareDemo: () => void;
   onCompare: (original: File, revised: File) => void;
   comparing: boolean;
   compareError: string | null;
   onFile: (f: File) => void;
   busy: boolean;
+  /** OCR progress for scanned files ("Reading scanned page 2 of 5…"). */
+  progress?: string | null;
   error: string | null;
 }
 
-const ACCEPT = '.pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';
+const ACCEPT = '.pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/png,image/jpeg,image/webp';
 
-export function Landing({ samples, onSample, onDemo, onCompareDemo, onCompare, comparing, compareError, onFile, busy, error }: Props) {
+export function Landing({ samples, cuad, onSample, onDemo, onRecorded, onCompareDemo, onCompare, comparing, compareError, onFile, busy, progress, error }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [original, setOriginal] = useState<File | null>(null);
   const [revised, setRevised] = useState<File | null>(null);
@@ -30,7 +36,7 @@ export function Landing({ samples, onSample, onDemo, onCompareDemo, onCompare, c
         <h1>
           Read the fine print <em>before it reads you.</em>
         </h1>
-        <p className="lede">ClauseRadar flags hidden penalties, currency risk and liability traps, pins every flag to a verbatim clause, and drafts the redline to send back.</p>
+        <p className="lede">Pick your side of the deal. ClauseRadar flags hidden penalties, currency risk and liability traps from <em>your</em> seat, backs every AI flag with a verbatim quote from the contract, and drafts the redline to send back.</p>
         <div className="demo-cta">
           <button className="btn primary demo-btn" onClick={onDemo} data-testid="demo" autoFocus>
             Load realistic sample <span aria-hidden>→</span>
@@ -40,6 +46,14 @@ export function Landing({ samples, onSample, onDemo, onCompareDemo, onCompare, c
           </button>
         </div>
         <p className="demo-note">Fictional export contract · no upload, no AI call · not legal advice</p>
+        <div className="recorded-cta">
+          <button className="btn recorded-btn" onClick={() => onRecorded('export')} data-testid="demo-recorded">
+            Same sample with a recorded Claude review <span aria-hidden>→</span>
+          </button>
+          <p className="demo-note">
+            <span className="rec-dot" aria-hidden /> Recorded run · Claude Haiku 5.5 · 4 Dec 2026 · replayed through the live quote check, no API call
+          </p>
+        </div>
       </section>
       <figure className="specimen" aria-label="Example finding">
         <p className="spec-clause">
@@ -78,8 +92,10 @@ export function Landing({ samples, onSample, onDemo, onCompareDemo, onCompare, c
               <path d="M11 22h18M11 28h18M11 34h11" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
-          <p className="drop-title">{busy ? 'Reading your document…' : 'Drop a contract here'}</p>
-          <p className="drop-sub">PDF, DOCX or TXT · parsed in your browser · max 10 MB</p>
+          <p className="drop-title" aria-live="polite" data-testid="drop-title">
+            {busy ? progress ?? 'Reading your document…' : 'Drop a contract here'}
+          </p>
+          <p className="drop-sub">PDF, DOCX, TXT or a scan · read in your browser · max 10 MB</p>
           <button className="btn" onClick={() => input.current?.click()} disabled={busy}>
             Choose file
           </button>
@@ -117,6 +133,15 @@ export function Landing({ samples, onSample, onDemo, onCompareDemo, onCompare, c
               </span>
             </button>
           ))}
+          <button className="sample real" onClick={() => onRecorded('cuad')} data-testid="sample-cuad">
+            <span className="sample-tag real-tag">Real contract · CUAD, CC BY 4.0</span>
+            <span className="sample-title">{cuad.title}</span>
+            <span className="sample-who">{cuad.who}</span>
+            <span className="sample-blurb">{cuad.blurb} Uses a recorded Claude run, no API call.</span>
+            <span className="sample-go" aria-hidden>
+              See recorded AI review →
+            </span>
+          </button>
         </div>
       </section>
 
@@ -174,11 +199,11 @@ export function Landing({ samples, onSample, onDemo, onCompareDemo, onCompare, c
         <ol>
           <li>
             <b>Parse locally</b>
-            <span>PDF/DOCX text is extracted in your browser and split into numbered clauses.</span>
+            <span>PDF/DOCX text is extracted in your browser and split into numbered clauses. Scans and photos are read with on-device OCR: the image never leaves your browser.</span>
           </li>
           <li>
             <b>Rule engine</b>
-            <span>25 deterministic checks with numeric thresholds — works fully offline, from the point of view of <em>your</em> party.</span>
+            <span>36 deterministic checks with numeric thresholds, run from the point of view of <em>your</em> party, fully offline. Each flag gets a market check against 510 real contracts (CUAD).</span>
           </li>
           <li>
             <b>Claude reviews</b>

@@ -17,7 +17,11 @@
      "quote": "",
      "explanation": "The Distributor can cancel any Purchase Order before shipment with no liability, so you may have produced or sourced goods that are never paid for. Your planning and working capital are exposed to sudden, unpenalised drops in demand.",
      "counterProposal": "The Distributor may cancel a Purchase Order before shipment by written notice, subject to payment of reasonable documented costs already incurred by the Supplier for that order.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "cancel-no-liability",
+      "clauseId": "1.2"
+     }
     },
     {
      "ref": "f2",
@@ -29,7 +33,11 @@
      "quote": "",
      "explanation": "You bear all exchange-rate fluctuations, currency conversion and bank charges even though prices are fixed in EUR. This can erode your margin without any price adjustment right.",
      "counterProposal": "Currency conversion and bank charges shall be shared equally between the parties, and prices may be reviewed if the EUR exchange rate moves beyond an agreed band during a contract year.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "fx-borne",
+      "clauseId": "2.2"
+     }
     },
     {
      "ref": "f3",
@@ -41,7 +49,11 @@
      "quote": "",
      "explanation": "A 120-day payment period means you finance the Distributor's stock for four months while you have already paid for production and shipping. This materially strains your cash flow.",
      "counterProposal": "The Distributor shall pay each undisputed invoice within thirty (30) days of receipt of the invoice and the Products.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "payment-term",
+      "clauseId": "3.1"
+     }
     },
     {
      "ref": "f4",
@@ -53,7 +65,11 @@
      "quote": "",
      "explanation": "Without interest, late payments carry no financial cost to the Distributor, so there is little incentive to pay on time. You bear the full cost of delayed cash.",
      "counterProposal": "Any amount not paid when due shall bear interest at the statutory late-payment rate from the due date until the date of actual payment.",
-     "confidence": 0.8
+     "confidence": 0.8,
+     "refRule": {
+      "ruleId": "late-interest",
+      "clauseId": "3.2"
+     }
     },
     {
      "ref": "f5",
@@ -65,7 +81,11 @@
      "quote": "",
      "explanation": "Liquidated damages of 2% per day with no cap could quickly exceed the value of the order itself. A short delay could expose you to a loss far greater than your margin on the goods.",
      "counterProposal": "If delivery is delayed for reasons within the Supplier's control, the Supplier shall pay liquidated damages of 0.5% of the value of the delayed goods per week of delay, capped at 5% of that order value, which shall be the Distributor's sole remedy for the delay.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "ld-uncapped",
+      "clauseId": "4.2"
+     }
     },
     {
      "ref": "f6",
@@ -77,7 +97,11 @@
      "quote": "",
      "explanation": "Force majeure does not excuse your delivery obligations, so events beyond your control, such as weather, port closures or government action, still expose you to penalties. The Distributor has no equivalent burden.",
      "counterProposal": "Neither party shall be liable for delay or failure in performance caused by events beyond its reasonable control, provided it notifies the other party promptly and uses reasonable efforts to mitigate.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "force-majeure-excluded",
+      "clauseId": "4.3"
+     }
     },
     {
      "ref": "f7",
@@ -89,7 +113,11 @@
      "quote": "",
      "explanation": "The Distributor can reject any shipment at its sole discretion and you pay all return and disposal costs. This allows rejection of conforming goods and shifts logistics costs entirely onto you.",
      "counterProposal": "The Distributor may reject a shipment only if the Products do not conform to the agreed specifications, by written notice within a set inspection period, with the Supplier to bear return costs only for confirmed non-conforming goods.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "sole-discretion-reject",
+      "clauseId": "5.1"
+     }
     },
     {
      "ref": "f8",
@@ -101,7 +129,11 @@
      "quote": "",
      "explanation": "You are barred from selling to any other customer in the Territory for three years after the agreement ends, which restricts your business long after the relationship has finished. The Distributor gets no matching restriction.",
      "counterProposal": "During the Term, the Supplier shall not appoint another distributor in the Territory for the Products. This obligation shall end on termination, with no post-term restriction.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "non-compete",
+      "clauseId": "6.1"
+     }
     },
     {
      "ref": "f9",
@@ -113,7 +145,11 @@
      "quote": "",
      "explanation": "You indemnify the Distributor against any and all claims, losses and expenses without limit, even where the Distributor is at fault. This could expose you to unlimited financial loss.",
      "counterProposal": "The Supplier shall indemnify the Distributor against third-party claims to the extent caused by the Products being defective or by the Supplier's breach, subject to the liability cap in this Agreement.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "liability-uncapped",
+      "clauseId": "7.1"
+     }
     },
     {
      "ref": "f10",
@@ -125,7 +161,11 @@
      "quote": "",
      "explanation": "The Distributor's liability is capped at EUR 1,000 while yours is unlimited, which leaves you with almost no recovery for losses the Distributor causes, such as unpaid invoices. The cap is one-sided and unrealistically low.",
      "counterProposal": "Each party's total liability under this Agreement shall not exceed the total amounts paid or payable under the Agreement in the twelve months preceding the claim, except for payment obligations and breaches of confidentiality.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "liability-cap-low",
+      "clauseId": "7.2"
+     }
     },
     {
      "ref": "f11",
@@ -137,7 +177,11 @@
      "quote": "",
      "explanation": "Trademarks registered by the Distributor that incorporate your brand would belong to the Distributor, which could let it control your brand in the Territory after the relationship ends. You could lose the right to use or register your own brand there.",
      "counterProposal": "All trademarks incorporating the Supplier's brand, whether registered by the Distributor or not, shall remain the exclusive property of the Supplier, and the Distributor shall assign any such registrations to the Supplier on request or termination.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "ip-preexisting",
+      "clauseId": "8.1"
+     }
     },
     {
      "ref": "f12",
@@ -149,7 +193,11 @@
      "quote": "",
      "explanation": "The 180-day notice period for non-renewal is long and easy to miss, so the contract could roll over for another three years without a fresh decision. This locks you in on terms that may no longer suit your business.",
      "counterProposal": "The Agreement renews automatically for successive one-year periods unless either party gives written notice at least ninety (90) days before expiry.",
-     "confidence": 0.7
+     "confidence": 0.7,
+     "refRule": {
+      "ruleId": "auto-renew",
+      "clauseId": "9.1"
+     }
     },
     {
      "ref": "f13",
@@ -161,7 +209,11 @@
      "quote": "",
      "explanation": "The Distributor can terminate for convenience on seven days' notice, while you are locked in for the term. This leaves you exposed to sudden loss of revenue and stranded investment.",
      "counterProposal": "Either party may terminate this Agreement for convenience on not less than six (6) months' written notice, with no termination right exercisable during the first year.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "termination-convenience",
+      "clauseId": "9.2"
+     }
     },
     {
      "ref": "f14",
@@ -173,7 +225,11 @@
      "quote": "",
      "explanation": "You can only terminate for material breach that remains uncured for ninety days, so you have no exit for non-payment in other circumstances or insolvency. You may be stuck with a distributor that stops performing.",
      "counterProposal": "Either party may terminate this Agreement with immediate effect by written notice if the other party commits a material breach that remains uncured for thirty (30) days after notice, or becomes insolvent.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "breach-only-exit",
+      "clauseId": "9.3"
+     }
     },
     {
      "ref": "f15",
@@ -185,7 +241,11 @@
      "quote": "",
      "explanation": "The Distributor can change product specifications and these terms by notice alone, without your agreement. This could alter your obligations and costs mid-contract.",
      "counterProposal": "The Agreement and the Product specifications may be amended only by written agreement signed by both parties.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "unilateral-change",
+      "clauseId": "10.1"
+     }
     },
     {
      "ref": "",
@@ -232,7 +292,11 @@
      "quote": "",
      "explanation": "You carry all currency conversion costs, exchange rate risk and bank charges, so a weaker local currency could raise your real cost of the USD 36,000 annual fee. The Provider bears none of this exposure.",
      "counterProposal": "Fees are payable in US Dollars. Currency conversion costs and bank charges are shared equally between the parties, and neither party bears exchange-rate risk on the fees except as agreed in writing.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "fx-borne",
+      "clauseId": "2.2"
+     }
     },
     {
      "ref": "f2",
@@ -244,7 +308,11 @@
      "quote": "",
      "explanation": "Interest at 2% per month equals roughly 24% per year, which is a high cost for a late invoice. Even a short processing delay could add significant cost on the USD 36,000 fee.",
      "counterProposal": "Undisputed amounts unpaid for more than 30 days after the due date accrue simple interest at a reasonable commercial rate, and the Customer receives written notice before interest starts.",
-     "confidence": 0.8
+     "confidence": 0.8,
+     "refRule": {
+      "ruleId": "late-interest",
+      "clauseId": "2.3"
+     }
     },
     {
      "ref": "f3",
@@ -256,7 +324,11 @@
      "quote": "",
      "explanation": "The Provider can raise fees at any time on only 30 days' notice, so your budget for the USD 36,000 annual fee is not protected. You would have little time to decide whether to accept the increase.",
      "counterProposal": "The Provider may increase fees only at the start of a renewal term, with at least 60 days' written notice, and any increase may not exceed a stated percentage of the then-current fees.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "price-increase",
+      "clauseId": "2.4"
+     }
     },
     {
      "ref": "f4",
@@ -268,7 +340,11 @@
      "quote": "",
      "explanation": "The contract renews automatically unless you give notice at least 90 days before the term ends, so a missed date locks you in for another year. The long notice window makes the deadline easy to miss.",
      "counterProposal": "The Subscription Term renews automatically unless either party gives written notice of non-renewal at least thirty (30) days before the end of the then-current term, and the Provider sends a reminder at least 60 days before that date.",
-     "confidence": 0.75
+     "confidence": 0.75,
+     "refRule": {
+      "ruleId": "auto-renew",
+      "clauseId": "3.1"
+     }
     },
     {
      "ref": "f5",
@@ -280,7 +356,11 @@
      "quote": "",
      "explanation": "All fees are non-refundable even if you terminate early, so you could lose the prepaid annual fee of USD 36,000 if the service fails to meet your needs. This removes your ability to recover money for services you no longer use.",
      "counterProposal": "Fees are non-refundable except where the Customer terminates for the Provider's material breach or the Provider terminates for convenience, in which case fees paid for the unused period are refunded pro rata.",
-     "confidence": 0.8
+     "confidence": 0.8,
+     "refRule": {
+      "ruleId": "no-refund",
+      "clauseId": "3.2"
+     }
     },
     {
      "ref": "f6",
@@ -292,7 +372,11 @@
      "quote": "",
      "explanation": "Service credits give you a remedy for downtime, which is protective. However, the commitment is only commercially reasonable efforts, so the 99.5% target is not a firm guarantee.",
      "counterProposal": "",
-     "confidence": 0.6
+     "confidence": 0.6,
+     "refRule": {
+      "ruleId": "service-credits",
+      "clauseId": "4.1"
+     }
     },
     {
      "ref": "f7",
@@ -304,7 +388,11 @@
      "quote": "",
      "explanation": "The Provider can suspend the Service immediately without notice if it merely suspects misuse, which could interrupt your operations on a false alarm. Suspicion alone is a low threshold.",
      "counterProposal": "The Provider may suspend the Service only for confirmed material misuse, after giving the Customer at least two business days' written notice and a reasonable opportunity to remedy, except where needed to prevent imminent harm.",
-     "confidence": 0.8
+     "confidence": 0.8,
+     "refRule": {
+      "ruleId": "suspend-no-notice",
+      "clauseId": "4.2"
+     }
     },
     {
      "ref": "f8",
@@ -316,7 +404,11 @@
      "quote": "",
      "explanation": "The Provider may use your Customer Data for any purpose, including training machine learning models, even in de-identified form. Your confidential business information could be reused beyond the service you pay for.",
      "counterProposal": "The Provider may use Customer Data solely to provide the Service to the Customer. Any use for training machine learning models requires the Customer's separate, explicit written opt-in.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "data-any-purpose",
+      "clauseId": "5.2"
+     }
     },
     {
      "ref": "f9",
@@ -328,7 +420,11 @@
      "quote": "",
      "explanation": "All Customer Data is deleted within seven days of termination, with no stated period to export it first. You could permanently lose records you need for your business or legal obligations.",
      "counterProposal": "Upon termination, the Customer may export its Customer Data for thirty (30) days. The Provider will then delete all Customer Data within thirty (30) days and confirm deletion in writing.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "data-deletion",
+      "clauseId": "5.3"
+     }
     },
     {
      "ref": "f10",
@@ -340,7 +436,11 @@
      "quote": "",
      "explanation": "The Provider's total liability is capped at fees paid in the three months before the claim, which for an annual USD 36,000 fee could be far below your actual losses from a serious service failure or data loss. You have little recourse for significant harm.",
      "counterProposal": "The Provider's aggregate liability is capped at the greater of the total fees paid or payable in the twelve (12) months preceding the claim and a stated fixed sum, with an exception for breach of confidentiality and data protection obligations.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "liability-cap-low",
+      "clauseId": "6.1"
+     }
     },
     {
      "ref": "f11",
@@ -352,7 +452,11 @@
      "quote": "",
      "explanation": "You must indemnify the Provider against all third-party claims arising from your use of the Service, with no cap. Your exposure could exceed the annual fee many times over, while the Provider's own liability is capped.",
      "counterProposal": "The Customer indemnifies the Provider only against third-party claims caused by the Customer's breach of this Agreement or unlawful use, subject to the same liability cap that applies to the Provider under clause 6.1.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "liability-uncapped",
+      "clauseId": "6.2"
+     }
     },
     {
      "ref": "f12",
@@ -364,7 +468,11 @@
      "quote": "",
      "explanation": "The Provider can modify the Agreement at any time by posting a revised version online, and your continued use is treated as acceptance. You may be bound by terms you never agreed to and may not notice the change.",
      "counterProposal": "The Provider may modify this Agreement only by written amendment signed by both parties. Material changes are notified to the Customer at least 30 days in advance, and the Customer may terminate without penalty if it does not accept them.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "unilateral-change",
+      "clauseId": "7.1"
+     }
     },
     {
      "ref": "f13",
@@ -376,7 +484,11 @@
      "quote": "",
      "explanation": "The Provider may terminate for convenience on 30 days' notice, while you have no equivalent right. You could lose the service and your data access with little warning, while the prepaid fee is non-refundable.",
      "counterProposal": "Either party may terminate for convenience on ninety (90) days' written notice. If the Provider terminates for convenience, it refunds fees paid for the unused portion of the term and provides the data export period in clause 5.3.",
-     "confidence": 0.75
+     "confidence": 0.75,
+     "refRule": {
+      "ruleId": "termination-convenience",
+      "clauseId": "8.1"
+     }
     },
     {
      "ref": "f14",
@@ -388,7 +500,11 @@
      "quote": "",
      "explanation": "Either party may terminate for uncured material breach after a 30-day cure period, which is balanced and protects both sides. It gives you a clear exit route if the Provider fails materially.",
      "counterProposal": "",
-     "confidence": 0.6
+     "confidence": 0.6,
+     "refRule": {
+      "ruleId": "termination-convenience",
+      "clauseId": "8.2"
+     }
     },
     {
      "ref": "f15",
@@ -400,7 +516,11 @@
      "quote": "",
      "explanation": "Confidentiality obligations apply to both parties, which is balanced. The standard of reasonable care is modest, so you may want to specify security measures for Customer Data.",
      "counterProposal": "",
-     "confidence": 0.5
+     "confidence": 0.5,
+     "refRule": {
+      "ruleId": "confidential-perpetual",
+      "clauseId": "9.1"
+     }
     },
     {
      "ref": "f16",
@@ -412,7 +532,11 @@
      "quote": "",
      "explanation": "Disputes must be heard exclusively in Delaware courts under Delaware law, which may be costly and inconvenient if you are based elsewhere. This favours the Provider's home forum.",
      "counterProposal": "This Agreement is governed by the laws of the Customer's home jurisdiction, and disputes are resolved in the courts of the defendant's home jurisdiction or by mutually agreed arbitration.",
-     "confidence": 0.7
+     "confidence": 0.7,
+     "refRule": {
+      "ruleId": "governing-law",
+      "clauseId": "10.1"
+     }
     },
     {
      "ref": "",
@@ -459,7 +583,11 @@
      "quote": "",
      "explanation": "Unlimited revisions mean you could keep reworking the design without being paid for the extra time. This makes the fixed fee of USD 9,500 effectively open-ended.",
      "counterProposal": "The Contractor shall provide up to two (2) rounds of revisions per deliverable included in the fee. Additional revisions will be charged at the Contractor's agreed hourly rate.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "unlimited-revisions",
+      "clauseId": "1.2"
+     }
     },
     {
      "ref": "f2",
@@ -471,7 +599,11 @@
      "quote": "",
      "explanation": "The Client can withhold approval indefinitely, and payment only falls due 90 days after that approval. You could complete the work and still wait a long time without being paid.",
      "counterProposal": "Payment is due within thirty (30) days after the Contractor delivers the deliverables. The Client shall approve or give written reasons for rejection within five (5) business days; approval is deemed given if no objection is received within that period.",
-     "confidence": 0.92
+     "confidence": 0.92,
+     "refRule": {
+      "ruleId": "payment-term",
+      "clauseId": "2.2"
+     }
     },
     {
      "ref": "f3",
@@ -483,7 +615,11 @@
      "quote": "",
      "explanation": "You receive USD 9,500 but must absorb all conversion and transfer fees, which reduce what you actually keep. If you are paid from outside the US, this cost can be significant.",
      "counterProposal": "All payments are made in US Dollars. The Client shall bear all bank transfer and currency conversion fees charged by its own bank, and the parties shall share any intermediary fees equally.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "fx-borne",
+      "clauseId": "2.3"
+     }
     },
     {
      "ref": "f4",
@@ -495,7 +631,11 @@
      "quote": "",
      "explanation": "A penalty of 10% of the total fee for each day of delay has no cap, so it could quickly exceed the USD 9,500 you earn. This creates a serious financial exposure from any delay.",
      "counterProposal": "If the Contractor delivers later than the agreed date, the parties will agree a revised timetable in good faith. The Contractor's total liability for delay shall not exceed ten percent (10%) of the total fee.",
-     "confidence": 0.93
+     "confidence": 0.93,
+     "refRule": {
+      "ruleId": "ld-uncapped",
+      "clauseId": "3.1"
+     }
     },
     {
      "ref": "f5",
@@ -507,7 +647,11 @@
      "quote": "",
      "explanation": "This assigns your reusable tools, templates and know-how to the Client, so you may lose the right to use your own methods in future work. It applies even to materials you created before this project.",
      "counterProposal": "The Contractor assigns to the Client ownership of the Work Product created specifically for the Client, upon receipt of full payment. The Contractor retains ownership of all pre-existing materials, tools and know-how and grants the Client a non-exclusive licence to use any such materials incorporated into the Work Product.",
-     "confidence": 0.93
+     "confidence": 0.93,
+     "refRule": {
+      "ruleId": "ip-preexisting",
+      "clauseId": "4.1"
+     }
     },
     {
      "ref": "f6",
@@ -519,7 +663,11 @@
      "quote": "",
      "explanation": "You cannot show the work in your portfolio, which limits your ability to win future clients. This restriction has no time limit as written.",
      "counterProposal": "The Contractor may display the Work Product in its portfolio and marketing materials after the Client's public launch, provided no Client confidential information is disclosed.",
-     "confidence": 0.8
+     "confidence": 0.8,
+     "refRule": {
+      "ruleId": "portfolio-ban",
+      "clauseId": "4.2"
+     }
     },
     {
      "ref": "f7",
@@ -531,7 +679,11 @@
      "quote": "",
      "explanation": "After the contract ends you could be barred from serving any competitor of the Client anywhere in the world for two years. This could block your income from much of your field.",
      "counterProposal": "For six (6) months after this Agreement ends, the Contractor shall not provide design services for the Client's direct named competitors in the same mobile app category, provided the Client pays fair compensation for that restriction.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "non-compete",
+      "clauseId": "5.1"
+     }
     },
     {
      "ref": "f8",
@@ -543,7 +695,11 @@
      "quote": "",
      "explanation": "Your liability has no upper limit, and you must cover any and all claims against the Client. A single claim could far exceed the USD 9,500 fee.",
      "counterProposal": "The Contractor's total liability under this Agreement shall not exceed the total fees paid under it. The Contractor shall indemnify the Client only for third-party claims finally determined to result from the Contractor's negligence or wilful misconduct.",
-     "confidence": 0.93
+     "confidence": 0.93,
+     "refRule": {
+      "ruleId": "liability-uncapped",
+      "clauseId": "6.1"
+     }
     },
     {
      "ref": "f9",
@@ -555,7 +711,11 @@
      "quote": "",
      "explanation": "The Client can end the contract at any time and owe nothing for work already completed. You could lose the full value of your effort on the project.",
      "counterProposal": "Either party may terminate this Agreement on written notice. On termination, the Client shall pay for all work completed up to the termination date, plus any non-cancellable costs incurred.",
-     "confidence": 0.92
+     "confidence": 0.92,
+     "refRule": {
+      "ruleId": "termination-convenience",
+      "clauseId": "7.1"
+     }
     },
     {
      "ref": "f10",
@@ -567,7 +727,11 @@
      "quote": "",
      "explanation": "The obligation binds you forever while the Client receives no reciprocal protection. This restricts you indefinitely even though the Client gives you nothing in return.",
      "counterProposal": "The Contractor shall keep confidential the Client's non-public information disclosed for the Services, for three (3) years after this Agreement ends. Each party shall protect the other's confidential information on the same terms.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "confidential-perpetual",
+      "clauseId": "8.1"
+     }
     },
     {
      "ref": "f11",
@@ -579,7 +743,11 @@
      "quote": "",
      "explanation": "Disputes must be heard in New York courts under New York law, which may be costly and inconvenient if you live elsewhere. This can make enforcing your payment rights harder.",
      "counterProposal": "This Agreement is governed by the laws of the Contractor's place of residence. Disputes shall first be attempted by good-faith negotiation, and any proceedings shall be brought in the courts of the Contractor's or Client's jurisdiction, at the claimant's choice.",
-     "confidence": 0.75
+     "confidence": 0.75,
+     "refRule": {
+      "ruleId": "governing-law",
+      "clauseId": "9.1"
+     }
     },
     {
      "ref": "",
@@ -614,7 +782,11 @@
      "quote": "",
      "explanation": "The confidentiality obligation is mutual and includes standard exceptions for public, third-party, prior, and independently developed information. This is balanced and protective for both sides.",
      "counterProposal": "",
-     "confidence": 0.7
+     "confidence": 0.7,
+     "refRule": {
+      "ruleId": "confidential-perpetual",
+      "clauseId": "6.1"
+     }
     },
     {
      "ref": "f2",
@@ -626,7 +798,11 @@
      "quote": "",
      "explanation": "Both parties must return or cease using confidential material on termination, which is balanced. Ensure the return obligation does not block records you need for compliance.",
      "counterProposal": "",
-     "confidence": 0.6
+     "confidence": 0.6,
+     "refRule": {
+      "ruleId": "confidential-perpetual",
+      "clauseId": "6.2"
+     }
     },
     {
      "ref": "f3",
@@ -638,7 +814,11 @@
      "quote": "",
      "explanation": "The clause requires you to stop using Content and delete it on termination, but it does not address how End User data or reports you hold are used. This could leave your own data exposed to unclear reuse.",
      "counterProposal": "Each Party shall retain ownership of its own data, and neither Party shall use the other Party's data for any purpose other than performing this Agreement, including AI model training, without prior written consent.",
-     "confidence": 0.6
+     "confidence": 0.6,
+     "refRule": {
+      "ruleId": "data-any-purpose",
+      "clauseId": "7.4"
+     }
     },
     {
      "ref": "f4",
@@ -650,7 +830,11 @@
      "quote": "",
      "explanation": "On termination you must delete all Content and stop use immediately, with no time to export records. You could lose End User download reports you need for accounting and disputes.",
      "counterProposal": "Upon termination, plan_b shall cease to use Content after the sell-off period and shall delete Content within 30 days, after first exporting its own sales and reporting records.",
-     "confidence": 0.7
+     "confidence": 0.7,
+     "refRule": {
+      "ruleId": "data-deletion",
+      "clauseId": "7.4"
+     }
     },
     {
      "ref": "f5",
@@ -662,7 +846,11 @@
      "quote": "",
      "explanation": "The signature block does not set any data-use limits, so the agreement is silent on whether your data may be reused. Silence here leaves room for unrestricted use.",
      "counterProposal": "Add a data clause: each Party's data remains its property, is used only to perform this Agreement, and may not be used for AI training without written consent.",
-     "confidence": 0.5
+     "confidence": 0.5,
+     "refRule": {
+      "ruleId": "data-any-purpose",
+      "clauseId": "10.2"
+     }
     },
     {
      "ref": "",
@@ -733,7 +921,11 @@
      "quote": "",
      "explanation": "You must indemnify the Company for any claims arising from your fault or negligence in using the mark and in marketing the Products, with no cap on the amount. A single claim in the Territory could therefore create a large, uncapped financial exposure.",
      "counterProposal": "Distributor shall indemnify the Company against third-party claims to the extent caused by Distributor's negligence or wilful misconduct in its use of the Snotarator mark or in marketing the Products, provided the Company promptly notifies Distributor of such claims. Distributor's aggregate liability under this Section shall not exceed the amounts paid by Distributor under this Agreement in the twelve months before the claim.",
-     "confidence": 0.9
+     "confidence": 0.9,
+     "refRule": {
+      "ruleId": "liability-uncapped",
+      "clauseId": "4.02"
+     }
     },
     {
      "ref": "f2",
@@ -745,7 +937,11 @@
      "quote": "",
      "explanation": "Payment is due on terms that are clear and standard for this type of supply. No additional action is needed on this point.",
      "counterProposal": "",
-     "confidence": 0.6
+     "confidence": 0.6,
+     "refRule": {
+      "ruleId": "payment-term",
+      "clauseId": "6.02"
+     }
     },
     {
      "ref": "f3",
@@ -757,7 +953,11 @@
      "quote": "",
      "explanation": "Confidentiality obligations apply to both parties and include standard exceptions. This protects your business information as well as the Company's.",
      "counterProposal": "",
-     "confidence": 0.7
+     "confidence": 0.7,
+     "refRule": {
+      "ruleId": "confidential-perpetual",
+      "clauseId": "8.01"
+     }
     },
     {
      "ref": "f4",
@@ -769,7 +969,11 @@
      "quote": "",
      "explanation": "Texas law governs the agreement, which is clear and predictable. You may want advice on how Texas law applies to a South American distributor.",
      "counterProposal": "",
-     "confidence": 0.6
+     "confidence": 0.6,
+     "refRule": {
+      "ruleId": "governing-law",
+      "clauseId": "9.05"
+     }
     },
     {
      "ref": "",
@@ -900,7 +1104,11 @@
      "quote": "",
      "explanation": "The agreement renews automatically for one (1) year terms, with fee adjustments, unless you give written notice thirty (30) days before the anniversary of the Effective Date. You need a diary reminder for that deadline, or the renewal and fees will apply.",
      "counterProposal": "",
-     "confidence": 0.8
+     "confidence": 0.8,
+     "refRule": {
+      "ruleId": "auto-renew",
+      "clauseId": "5.1"
+     }
     },
     {
      "ref": "f2",
@@ -912,7 +1120,11 @@
      "quote": "",
      "explanation": "XACCT is excluded from liability for lost profits, loss of data and procurement costs even where it is negligent. If a support failure corrupts your data or stops your operations, you may have no practical recovery, and the 7.1 cap only applies to direct damages.",
      "counterProposal": "Except for loss of data caused by XACCT's breach of its support obligations, neither party shall be liable for special, incidental or consequential damages, including lost profits, arising out of this Agreement, even if advised of the possibility of such damages.",
-     "confidence": 0.85
+     "confidence": 0.85,
+     "refRule": {
+      "ruleId": "liability-uncapped",
+      "clauseId": "7.2"
+     }
     },
     {
      "ref": "",

@@ -23,14 +23,13 @@ export function segment(text: string): Clause[] {
   const lines = text.split('\n');
   const clauses: Clause[] = [];
   let heading = 'Preamble';
-  let cur: Clause | null = null;
+  let cur: Draft | null = null;
   let offset = 0;
-  let preamble = '';
-  let preambleStart = 0;
+  let preamble: Draft | null = null;
   let lastTop = 0;
 
   const push = () => {
-    if (cur && cur.text.trim()) clauses.push({ ...cur, text: cur.text.trim() });
+    if (cur && cur.text.trim()) clauses.push(...splitLong({ ...cur, text: cur.text.trim() }));
     cur = null;
   };
 
@@ -53,12 +52,15 @@ export function segment(text: string): Clause[] {
         continue;
       }
       push();
-      cur = { id: num, heading, text: rest, start: lineStart + line.indexOf(rest) };
-    } else if (cur) {
-      if (line.trim()) cur.text += ' ' + line.trim();
-    } else if (line.trim()) {
-      if (!preamble) preambleStart = lineStart;
-      preamble += (preamble ? ' ' : '') + line.trim();
+      const start = lineStart + line.indexOf(rest);
+      cur = { id: num, heading, text: rest, start, parts: [{ start, text: rest, gap: false }] };
+    } else {
+      const target: Draft | null = cur ?? (line.trim() ? (preamble ??= { id: '0', heading: 'Preamble', text: '', start: lineStart, parts: [] }) : preamble);
+      if (!target) continue;
+      if (line.trim()) {
+        target.text += (target.text ? ' ' : '') + line.trim();
+        target.parts.push({ start: lineStart + line.indexOf(line.trim()), text: line.trim(), gap: false });
+      } else if (target.parts.length) target.parts[target.parts.length - 1].gap = true;
     }
   }
   push();
@@ -73,8 +75,47 @@ export function segment(text: string): Clause[] {
       return { id: `P${i + 1}`, heading: 'Paragraph', text: p, start: Math.max(0, start) };
     });
   }
-  if (preamble) clauses.unshift({ id: '0', heading: 'Preamble', text: preamble, start: preambleStart });
+  if (preamble) {
+    // A very long "preamble" means the numbering was not recognised for most of the document: split it into
+    // paragraphs so that the rules (which skip the preamble) still read the body. Only the first part stays the preamble.
+    const pre = splitLong({ ...(preamble as Draft), text: (preamble as Draft).text.trim() }, (k) => `P${k}`);
+    clauses.unshift(...pre);
+  }
   return clauses;
+}
+
+interface Draft extends Clause {
+  /** Source lines; `gap` = a blank line follows. Used only to split over-long clauses at paragraph breaks. */
+  parts: { start: number; text: string; gap: boolean }[];
+}
+
+/** Clauses longer than this are split at paragraph breaks (real contracts often hold a whole article in one block). */
+const LONG = 2500;
+
+/**
+ * Split an over-long clause into parts of roughly 300-1500 characters at blank lines (or, if there are none, at
+ * line ends). The first part keeps the clause id; later parts get "4.1-2", "4.1-3"... Short clauses are untouched.
+ */
+function splitLong(c: Draft, idOf: (k: number) => string = (k) => `${c.id}-${k}`): Clause[] {
+  const plain = ({ parts: _p, ...rest }: Draft): Clause => rest;
+  if (c.text.length <= LONG || c.parts.length < 2) return [plain(c)];
+  const useGaps = c.parts.some((p) => p.gap);
+  const chunks: { start: number; text: string }[] = [];
+  let buf: { start: number; text: string } | null = null;
+  for (const p of c.parts) {
+    buf = buf ? { start: buf.start, text: `${buf.text} ${p.text}` } : { start: p.start, text: p.text };
+    const boundary = useGaps ? p.gap : true;
+    if ((boundary && buf.text.length >= 300) || buf.text.length >= 1500) {
+      chunks.push(buf);
+      buf = null;
+    }
+  }
+  if (buf) {
+    if (chunks.length && buf.text.length < 300) chunks[chunks.length - 1].text += ` ${buf.text}`;
+    else chunks.push(buf);
+  }
+  if (chunks.length < 2) return [plain(c)];
+  return chunks.map((ch, i) => ({ id: i === 0 ? c.id : idOf(i + 1), heading: c.heading, text: ch.text, start: ch.start }));
 }
 
 const PROVIDER_WORDS = ['supplier', 'seller', 'vendor', 'provider', 'licensor', 'contractor', 'consultant', 'freelancer', 'manufacturer', 'exporter', 'service provider', 'agency', 'developer'];

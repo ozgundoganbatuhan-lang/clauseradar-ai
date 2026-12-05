@@ -28,6 +28,12 @@ export function Setup({ doc, prepared, you, setYou, useAi, setUseAi, aiAvailable
           <strong>Language not supported.</strong> {langWarning}
         </p>
       )}
+      {doc.ocr && (
+        <p className="ocr-note" role="note" data-testid="ocr-note">
+          <strong>Read from a scan on your device.</strong> {doc.ocr.pages} page{doc.ocr.pages === 1 ? '' : 's'} recognised with in-browser OCR (mean confidence {doc.ocr.confidence}%); the image was not uploaded.
+          {doc.ocr.skipped > 0 && ` Only the first ${doc.ocr.pages} pages were read; ${doc.ocr.skipped} more were skipped.`} OCR can misread numbers: check amounts, days and percentages against the original.
+        </p>
+      )}
       <div className="setup-card">
         <div className="setup-doc">
           {doc.sample && <span className="sample-tag">Fictional sample</span>}

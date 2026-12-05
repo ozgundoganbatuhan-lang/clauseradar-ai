@@ -1,149 +1,83 @@
-> **Judge 60-second test** (offline, no AI key or login needed)
-> 1. Open https://clauseradar-ai.vercel.app (or run `npm install && npm run dev` and open http://localhost:5173), click **Load realistic sample** → in about 1 s you see "Export distribution deal · Reviewed as the Supplier · 20 clauses", risk index **92 Severe risk**, **14 high · 2 negotiate · 1 ok**, and a Trust panel that starts with "Offline mode. Instant demo".
-> 2. Drag the **FX stress test** slider from 15% to 25% → "Contract value detected: EUR 480,000" and the margin at risk goes from **−EUR 72,000** to **−EUR 120,000** per year. The **§4.2** card "Uncapped penalty / liquidated damages" quotes the 2%-per-day clause with "✓ verbatim quote" and says it consumes the whole order after ~50 days.
-> 3. Click **Change party / AI**, choose **Distributor**, switch the **AI review** toggle off if it is on, click **Scan contract** → the same contract drops to **12 Low risk** (1 high · 1 negotiate · 15 ok), and clause 7.2's EUR 1,000 cap now reads "In your favour: very low liability cap for the other side".
-
 # ClauseRadar AI
 
 **Read the fine print before it reads you.**
 
-Upload a B2B contract (PDF, DOCX or TXT). ClauseRadar flags hidden penalties, currency (FX) risk and IP or liability traps as **red / amber / green**, pins every flag to a **verbatim clause quote**, and drafts a **counter-proposal redline** and a **negotiation e-mail** you can send back.
+Upload a B2B contract (PDF, DOCX, TXT, or a scan or photo) and say which side of the deal you are on. ClauseRadar flags hidden penalties, currency (FX) risk and IP or liability traps as **red / amber / green**, pins every flag to a **verbatim clause quote**, compares it with **510 real contracts**, and drafts a **tracked-changes redline** and a **negotiation e-mail** you can send back.
 
 > ⚠️ **Not legal advice.** ClauseRadar highlights common risk patterns and drafts wording for discussion. It can miss issues or be wrong. Have a qualified lawyer review important contracts before you sign. The sample contracts in `samples/` are **fictional** and were written for this demo.
 
-![Results](docs/screenshots/04-results.png)
+![Results with a recorded Claude review: every AI claim verified against the contract text](docs/screenshots/11-recorded-ai.png)
 
-## Who it is for
+**Who it is for:** small exporters, SaaS buyers, freelancers and student founders who sign the other side's contract without a lawyer, and find the 2%-per-day penalty, the 120-day payment term or the "we own your know-how" clause only after it has cost them money.
 
-Small exporters, SaaS buyers, freelancers and student founders who sign contracts written by the other side, usually without a lawyer. They tend to find the 2%-per-day penalty, the 120-day payment term or the "we own your know-how" clause only after it has cost them money.
+## Try it in 60 seconds
 
-## What it does
+Offline, no AI key, no login. Open https://clauseradar-ai.vercel.app, or run `npm install && npm run dev` and open http://localhost:5173 (Node 20+).
 
-| | |
-|---|---|
-| **Perspective-aware radar** | Pick which party you are (Supplier, Distributor, Customer, Contractor…). The same liability cap is red for one side and "in your favour" for the other. |
-| **25 deterministic rules** | Numeric thresholds: penalty rate per day, how many days until the penalty eats the whole order, payment days, monthly interest compounding, auto-renewal windows, post-term non-competes and more. These run fully offline. |
-| **Claude review** | Claude Haiku 5.5 explains each risk in plain English, finds risks the rules missed and drafts balanced replacement wording. It returns JSON through structured outputs. |
-| **Quote check** | Every new AI finding has to quote the contract word for word (at least 25 characters and 4 words), so a finding with an invented quote never reaches the list. The check proves the quote exists, not that the explanation is right. Findings whose quote is not in the contract are counted and listed in the Trust panel. AI cannot downgrade a rule's severity. |
-| **Explanation check** | When AI rewrites the explanation of a rule finding, every number in it must appear in the contract or in the rule's own calculation. If not, the rule's explanation is kept, and the Trust panel shows "explanations kept / reverted". |
-| **Privacy by default** | Files are parsed in the browser. Before the AI call, e-mail addresses, phone numbers (international format plus common Turkish and US local formats), IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders; other names and addresses are not. Placeholders are restored only on your device. You can switch AI off and nothing leaves your machine. |
-| **Language guard** | English only. A contract in another language gets a clear warning on the setup and results screens instead of a silent, falsely reassuring empty result. |
-| **Compare versions** | Upload two versions of the same contract (or press **Compare with revised draft** for a fictional v2 of the export sample). Clauses are aligned by number and heading, with a wording-similarity fallback for renumbered clauses. Each changed clause gets a side-by-side word diff, the rule engine runs on both versions and reports risk deltas ("new red flag", "risk removed", "payment term shortened from 120 days to 90 days"), and every change gets a verdict from your side: better, worse or neutral. A summary line ("Their revision made 7 changes: 3 worse for you…; risk index 92 → 93"), and the change list goes into the e-mail draft and a tracked-changes `.docx`. Fully offline; AI is optional and only explains the deltas, with the same masking, quote check and number check, and it cannot change a verdict. |
-| **Redline + e-mail** | A word-level redline that you can download as a `.docx` with real tracked changes (accept or reject each one in Word, LibreOffice or Google Docs) or as HTML, plus an editable negotiation e-mail. |
-| **FX stress test** | Detects the contract value and shows the margin at risk for an adverse currency move. |
-| **Graceful degradation** | No key, rate limit, timeout, refusal or malformed output: the app falls back to the rule engine and says why. |
+1. Click **Load realistic sample** → in about 1 s: "Export distribution deal · Reviewed as the Supplier · 20 clauses", risk index **92 Severe risk**, **14 high · 3 negotiate · 1 ok**, and a Trust panel that starts with "Offline mode. Instant demo".
+2. Drag the **FX stress test** slider from 15% to 25% → "Contract value detected: EUR 480,000", margin at risk **−EUR 72,000 → −EUR 120,000** per year. The **§4.2** "Uncapped penalty / liquidated damages" card quotes the 2%-per-day clause ("✓ verbatim quote") and says it consumes the whole order after ~50 days. The **§9.1** renewal card ends with a **market check**: "97 CUAD contracts state a notice period to stop a renewal; this one (180 days) is longer than in 74% of them (median 90 days)".
+3. Click **Change party / AI**, choose **Distributor**, switch **AI review** off if it is on, click **Scan contract** → the same contract drops to **12 Low risk** (1 high · 1 negotiate · 16 ok), and clause 7.2's EUR 1,000 cap now reads "In your favour: very low liability cap for the other side".
+4. Back on the home page, click **Same sample with a recorded Claude review** (or the green **Real contract · CUAD** card) → a real Claude Haiku 5.5 response recorded on 4 Dec 2026 is replayed through the live quote and number checks: "Recorded AI run · 4 Dec 2026", risk index **93**, **17 of 17 AI claims verified** (export) or **13 of 13** (a real CUAD distributor agreement). The header says "Recorded run · no API call", and none is made.
+5. Back on the home page, click **Compare with revised draft** → "Their revision made 7 changes: 3 worse for you, 3 better, 1 neutral; risk index 92 → 94".
+6. Optional: drop `samples/scanned/export-distribution-photo.png` (a photographed page) on the upload box → it is read with **on-device OCR** ("the image was not uploaded"), and the scan finds the same penalty and payment-term flags as the text version.
 
-## Run it locally (one command)
+## Proof: numbers you can re-run
 
-Fastest look: open the app and press **Load realistic sample**. It runs the fictional export contract through the offline rule engine and shows full results in about a second, with no upload and no AI call.
-
-Requires Node 20+.
-
-```bash
-npm install
-npm run dev          # http://localhost:5173 (UI + /api/analyze in one process)
-```
-
-AI is optional. To turn it on, set `ANTHROPIC_API_KEY`, or put the key in `~/.config/anthropic/key` or the file named by `ANTHROPIC_API_KEY_FILE`. The key is read **server-side only**. It is never bundled into the browser code. Without a key, the status pill shows "Offline rules engine" and everything else still works.
-
-To compare versions, press **Compare with revised draft** on the landing page (fictional, offline, no AI call), or upload an original and a revised file in the compare card.
-
-Production build + local preview (the same API middleware runs): `npm start`.
-
-## Tests
-
-```bash
-npm test             # 91 unit tests (Vitest): rules, version alignment + compare diff/verdicts, perspective, quote check, explanation check, redaction + party masking, language guard, redline + docx tracked changes, scoring, FX, API handler, cost cap
-npm run e2e          # Playwright (27 tests): one-click demo, compare-versions flow (demo, upload, .docx/e-mail export, AI explanation checks, AI failure, 375 px) + quote-check demo, offline flow, AI flow with an invented quote, reverted AI explanation, party masking, AI failure fallback, cost cap, PDF + DOCX upload, file errors, non-English warning, 375 px mobile + keyboard
-node scripts/eval.mjs # precision / recall, external set (3 real CUAD contracts) and own set (3 samples) reported separately; cached AI responses, --ai / --ai-external make 3 live calls each
-npm run screenshots  # regenerates docs/screenshots (offline/deterministic, no AI call)
-npm run test:live    # optional: one real Claude Haiku 5.5 call on the freelance sample (fractions of a cent)
-npm run samples      # regenerate samples/*.pdf and *.docx from the .txt sources
-```
-
-## Architecture
-
-![Architecture](docs/architecture.png)
-
-Diagram: [docs/architecture.svg](docs/architecture.svg) (vector) · [docs/architecture.png](docs/architecture.png) (PNG). The mermaid version below is the same flow.
-
-```mermaid
-flowchart LR
-  A[PDF / DOCX / TXT] -->|pdf.js · mammoth, in browser| B[Clause segmenter]
-  B --> C[Party detection + 'which side are you?']
-  C --> D[Rule engine · 25 checks]
-  D --> E{AI on?}
-  E -- no --> H[Merge + score]
-  E -- yes --> F[Redact identifiers] --> G["/api/analyze → Claude Haiku 5.5 (structured JSON)"]
-  G --> V[Quote check: verbatim match or discard · explanation number check]
-  V --> H
-  H --> R[Radar UI · Redline · E-mail · FX stress test]
-```
-
-- `src/engine/`: pure TypeScript, no DOM. Covers segmentation, rules, redaction and party masking, quote and explanation checks, the language guard, merge, diff/redline, scoring and FX.
-- `server/analyze.ts`: the single server-side handler (key handling, validation, per-IP limit, daily cost cap, Claude call, error mapping).
-- `api/analyze.ts`: a Vercel Function wrapper around that handler. `vite.config.ts` mounts the same handler for `dev` and `preview`.
-
-## Deploying (not done; needs the owner's approval)
-
-The app is a static Vite build plus one serverless function, so it fits a free host. Exact commands: [DEPLOY.md](DEPLOY.md).
-
-- **Vercel:** import the repo (framework preset *Vite*) and add `ANTHROPIC_API_KEY` as an environment variable. `api/analyze.ts` deploys automatically. Also set a spend limit in the Anthropic Console.
-- **Static only** (GitHub Pages / Netlify, no function): `npm run build` and serve `dist/`. The app detects that `/api/analyze` is missing and runs in offline mode.
-
-### Cost shield
-
-Two limits sit in front of every Anthropic call (`server/analyze.ts`, `server/aiBudget.ts`). When either one trips, the server answers 429 with a reason, the browser runs the deterministic offline rule engine, and the reason is printed in the *Offline mode* note next to the results.
-
-| Limit | Default | Env var |
+| Claim | Number | Re-run with |
 |---|---|---|
-| Per IP | 8 AI scans per 10 minutes | `CLAUSERADAR_RATE_LIMIT` |
-| Global, all visitors | 40 Anthropic calls per UTC day (`0` = AI off) | `AI_DAILY_CAP` |
+| Rules on **40 held-out real contracts**, scored against CUAD's expert labels (not ours) | recall **5.4% → 51.6%**, precision **11.1% → 49.1%** (4 Dec rules → 5 Dec rules) | `npm run eval:cuad -- --split test` |
+| Same rules on the 40 dev contracts they were tuned on | 64.0% recall / 69.3% precision (the gap to test is the overfitting the split exposes) | `npm run eval:cuad` |
+| Rules + Claude Haiku 5.5 on 3 real contracts we labelled (19 clauses) | 11 of 19 found vs 2 of 19 for the 4 Dec rules alone; **0 of 33 AI quotes failed the verbatim check** | `node scripts/eval.mjs` (cached responses) |
+| Unit tests | **107 passed**, 1 live-API test skipped unless `LIVE=1` | `npm test` |
+| End-to-end tests | **33 passed** (incl. OCR with no request leaving the origin, an invented AI quote being rejected, the recorded review making zero API calls, 375 px mobile + keyboard) | `npm run e2e` |
 
-A slot is reserved before the call, so failed calls count too, and invalid requests never use one. **Honest limits:** Vercel functions share no memory. Without an external store, each warm instance keeps its own counter, so the daily cap is best-effort: the worst case is roughly 40 × the number of instances alive that day, and a cold start resets that instance's count. To make the cap truly global, connect an Upstash Redis / Vercel KV store. When `KV_REST_API_URL` + `KV_REST_API_TOKEN` (or `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`) are set, the counter lives there (atomic `INCR`). Any other store can be plugged in with `setCounterStore()`. If the store is down, the call is still counted in memory. The per-IP limit is always per instance. The Anthropic Console spend limit stays the hard backstop.
+The AI-layer number is small (3 contracts, one non-lawyer labeller, one run each): evidence, not a benchmark. Full tables and every miss: [docs/EVAL.md](docs/EVAL.md).
 
-## Evaluation
+## How it works
 
-`node scripts/eval.mjs` scores clause-level detection against hand-written labels (`scripts/eval-labels.json`) on two sets that are reported separately. Full tables and every miss: [docs/EVAL.md](docs/EVAL.md).
+![Architecture: in-browser parsing and rules, optional redacted Claude call, quote check, market check](docs/architecture.png)
 
-**External set: three real contracts we did not write.** A content licence, a distributor agreement and a support and maintenance agreement, taken unmodified from the CUAD v1 dataset (The Atticus Project, CC BY 4.0; originally public SEC EDGAR exhibits; sources and checksums in [samples/EXTERNAL_SOURCES.md](samples/EXTERNAL_SOURCES.md)). The 19 risky clauses were labelled by reading the contracts before the engine was run on them, and neither the labels nor the rules were changed afterwards.
+- **Perspective-aware rules.** 36 deterministic checks with numeric thresholds (penalty rate per day and days until it eats the order, payment days, compounding interest, renewal windows, liability caps and exclusions, termination for convenience, exclusivity, IP assignment, change of control, minimum commitments…). Each rule records *who* a clause burdens, so the same cap is red for one side and green for the other. They run fully offline.
+- **Claude review (optional).** Claude Haiku 5.5 explains each risk in plain English, finds risks the rules missed and drafts balanced replacement wording, returned as typed JSON through structured outputs. The key stays server-side in one function, `/api/analyze`.
+- **Quote check.** Every new AI finding must quote the contract word for word (at least 25 characters and 4 words) or it is dropped and listed in the Trust panel. AI cannot downgrade a rule's severity, and an AI explanation that uses a number not found in the contract is reverted to the rule's own text.
+- **Market check.** Each flag is compared with 510 real commercial contracts (CUAD v1, public SEC filings), with the sample size on screen; series with fewer than 50 contracts are not quoted.
+- **Privacy by default.** Files and scans are read in the browser. Before an AI call, e-mails, phone numbers, IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders that are restored only on your device. Switch AI off and nothing leaves the machine.
+- **Compare versions.** Clauses are aligned even when renumbered; each change gets a word diff and a verdict from your seat.
+- **Outputs.** Risk index, findings linked to the highlighted clause, FX stress test, a `.docx` with real tracked changes, and an editable negotiation e-mail.
+- **Recorded runs.** The "recorded Claude review" buttons replay stored evaluation responses through the same checks as a live call: no key, no spend.
+- **Cost shield.** Per-IP and daily caps on AI calls; on any failure the app falls back to the rule engine and says why.
 
-| Mode (external set) | Clauses flagged | Labelled clauses found | Precision | Recall |
-|---|---|---|---|---|
-| Rules only | 4 | 2 / 19 | 50% | 11% |
-| Rules + AI (Claude Haiku 5.5, one cached run per contract) | 21 | 11 / 19 | 52% | 58% |
+Code map: `src/engine/` (pure TypeScript rules and checks), `src/parse/` (PDF/DOCX/OCR), `server/analyze.ts` (the one AI handler).
 
-This is the number to trust, and it is low. On real contract language the offline rules find about one risky clause in nine: they were written around the wording of our own samples. With AI, recall rises to 58% and about half of the flags fall on clauses the labeller judged acceptable. So on a contract in the wild, ClauseRadar is a first-pass reading aid that misses things, and the AI mode is doing most of the work. In these runs the quote check dropped 0 of 33 AI items and the explanation check reverted 1.
+**How it differs from what people use today.** Pasting a contract into a general chatbot gives a fluent summary, but no guarantee the quoted clause exists, no fixed notion of which side you are on, and the full unredacted text goes to the provider. Contract-review products such as Spellbook and Harvey are built for lawyers and law firms, on paid plans. ClauseRadar is aimed at the person signing without a lawyer: it works offline for free, scores from your side, refuses any AI claim it cannot pin to the contract's own words, and shows how the clause compares with real contracts.
 
-**Own set: the three fictional samples (regression check).** 41 labelled clauses.
+## Honest limits
 
-| Mode (own set) | Clauses flagged | Labelled clauses found | Precision | Recall |
-|---|---|---|---|---|
-| Rules only | 40 | 40 / 41 | 100% | 98% |
-| Rules + AI (Claude Haiku 5.5, one cached run per sample) | 42 | 41 / 41 | 98% | 100% |
+- A screening tool, not a lawyer: rules can miss unusual wording and know no jurisdiction's mandatory law.
+- English contracts only. Other languages are detected and get a clear warning instead of a falsely reassuring empty result.
+- On unseen real contracts the rules surface about half of the expert-highlighted risk clauses. Strict precision counts flags on topics CUAD does not annotate (indemnities, payment terms, FX) as wrong.
+- The quote check proves a quote exists, not that the explanation is right. Paraphrased but valid AI findings are dropped, which costs recall.
+- Masking is pattern-based: people's names and addresses are sent as written when AI is on.
+- OCR uses an English model, reads up to 12 pages and can misread digits; the setup screen asks you to check amounts.
+- The market check describes CUAD (US public-company filings): what is common there, not what is fair or legal for you.
+- The daily AI cap is per instance unless a KV store is configured; the Anthropic spend limit is the backstop.
 
-Read this one as a regression check, not a benchmark: the samples, the labels and the rules were written by the same person, and the samples were written to exercise the rules. On these three contracts AI added one labelled clause the rules missed (DDP delivery terms, export §4.1) and one flag on a clause the labels treat as acceptable (SaaS §4.1). In the same runs the quote check dropped 0 of 47 AI items and the explanation check reverted 1 (a "24% per year" figure the AI calculated itself).
+## Details
 
-## Limits of the quote check
+- Every feature, all commands, architecture diagram, cost shield, deployment: [docs/DETAILS.md](docs/DETAILS.md)
+- Evaluation protocol, tables and every miss: [docs/EVAL.md](docs/EVAL.md)
+- Deployment steps: [DEPLOY.md](DEPLOY.md)
+- Demo video script: [docs/DEMO-VIDEO-SCRIPT.md](docs/DEMO-VIDEO-SCRIPT.md)
 
-The quote check is a narrow guarantee. It is worth knowing exactly what it covers.
+```bash
+npm install && npm run dev   # http://localhost:5173 (UI + /api/analyze)
+npm test                     # 107 unit tests
+npm run e2e                  # 33 Playwright tests
+npm run screenshots          # regenerate docs/screenshots (offline, no AI call)
+```
 
-- **What it proves:** the quoted words are in the contract (ignoring case, whitespace and quote-mark style), in the clause the finding points to or in another clause, in which case the finding is moved there.
-- **What it does not prove:** that the explanation, the severity or the counter-proposal is right. An AI finding can quote a real sentence and still misread it.
-- **Short quotes are refused.** A quote needs at least 25 characters and 4 words. Shorter fragments ("shall not exceed") match too easily to mean anything.
-- **Paraphrases are dropped, even when the point is valid.** If the model rewrites the sentence instead of copying it, the finding is discarded and listed in the Trust panel. That costs some recall.
-- **Rule findings have no AI quote to check.** Their quote comes from the rule engine. For the AI's rewrite of their explanation there is a weaker check: every number in it must appear in the contract or in the rule's own calculation, otherwise the rule's explanation is kept. Number words ("three months") and reasoning without numbers are not checked.
-- **Extraction errors pass through.** If a PDF is extracted badly, a quote can match the bad text.
-- **The one-click demo shows the check on a made-up claim.** The demo injects one fabricated sentence, labelled as a demo, and runs it through the same code path; it is not an AI output.
-
-## Responsible AI notes and limitations
-
-- ClauseRadar is a screening tool, not a lawyer. Rules are pattern-based and can miss unusual wording. Neither the rules nor the AI know your jurisdiction's mandatory law.
-- English-language contracts only for now. Other languages are detected (function-word and script heuristics) and get a warning; the detection is simple and can be wrong on very short or mixed-language documents. Scanned (image-only) PDFs are rejected with a clear message, because OCR is not included.
-- Masking is pattern-based. Party names are found only when the preamble defines them as `Name (the "Role")`; people's names, addresses and unlabelled numbers are sent as written.
-- AI findings carry a confidence value and a source badge (Rule / AI / Rule + AI). Rule thresholds stay authoritative.
-- With AI on, redacted clause text is sent to Anthropic's API. With AI off, nothing leaves the device.
+AI is optional: set `ANTHROPIC_API_KEY` (server-side only, never bundled). Without it the status pill shows "Offline rules engine" and everything else still works.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). CUAD v1 data © The Atticus Project, CC BY 4.0.

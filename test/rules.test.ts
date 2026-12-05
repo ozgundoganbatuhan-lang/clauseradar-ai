@@ -94,3 +94,51 @@ describe('data-use negation', () => {
     expect(dataRule('Provider shall not use Customer Data to train models except in de-identified form.')).toHaveLength(1);
   });
 });
+
+/** Phrasings from real third-party contracts (CUAD style). Sentences are paraphrased, not copied from the test split. */
+describe('real-world phrasings (added after the CUAD dev-split tuning)', () => {
+  const rule = (text: string, id: string) => one(text, null).find((f) => f.ruleId === id);
+  it('reads all-caps and "neither party" damages exclusions', () => {
+    expect(rule('IN NO EVENT SHALL EITHER PARTY BE LIABLE FOR ANY INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES, INCLUDING LOST PROFITS.', 'damages-exclusion')?.title).toMatch(/both sides/);
+    expect(rule('In no event shall the Company be liable for consequential damages.', 'damages-exclusion')?.title).toBe('Company excludes lost profits and indirect losses');
+  });
+  it('finds liability caps written without a possessive', () => {
+    expect(rule("Acme's aggregate liability shall be limited to the amount of fees actually received by Acme.", 'liability-cap')?.title).toBe("Acme's liability is capped");
+    expect(rule("ACME'S AGGREGATE LIABILITY SHALL BE LIMITED TO THE AMOUNT OF FEES ACTUALLY RECEIVED BY ACME.", 'liability-cap')?.severity).toBe('amber');
+    expect(rule('The weather shall not exceed thirty degrees.', 'liability-cap')).toBeUndefined();
+  });
+  it('treats "including without limitation" as a list, not as unlimited liability', () => {
+    const f = rule('The Reseller shall indemnify the Company against any and all claims, including without limitation legal fees.', 'liability-uncapped');
+    expect(f?.severity).toBe('amber');
+    expect(rule('Each party shall indemnify the other against any and all third-party claims.', 'liability-uncapped')).toBeUndefined();
+  });
+  it('separates termination for convenience from termination for cause', () => {
+    expect(rule('The Licensor reserves the right to terminate this Agreement upon written notice for any reason.', 'termination-convenience')).toBeDefined();
+    expect(rule('This Agreement may be terminated at any time without cause by either party upon ninety (90) days written notice.', 'termination-convenience')?.title).toBe("Either side can walk away on 90 days' notice");
+    expect(rule('The Company may terminate the engagement at any time for Cause on written notice.', 'termination-convenience')).toBeUndefined();
+  });
+  it('reads renewal wording beyond "renews automatically"', () => {
+    expect(rule('This Agreement shall be renewed automatically for another five (5) years upon expiration.', 'auto-renew')?.severity).toBe('red');
+    expect(rule('The Agreement will automatically renew for successive one-year terms unless terminated as provided herein.', 'auto-renew')?.severity).toBe('amber');
+    expect(rule('The Agreement renews automatically unless either party gives notice at least six months before expiry.', 'auto-renew')?.title).toBe('Auto-renewal with 180-day opt-out window');
+    expect(rule('The Reseller shall have the right to renew this Agreement for one additional year.', 'renewal-option')?.title).toBe('One side can extend the contract on its own');
+    expect(rule('The term may be extended by mutual written agreement of both parties.', 'renewal-option')).toBeUndefined();
+  });
+  it('flags exclusivity, but not "non-exclusive" or exclusive jurisdiction', () => {
+    expect(rule('The Company hereby grants Distributor the exclusive right to sell the Products in the Territory.', 'exclusivity')).toBeDefined();
+    expect(rule('The Provider grants the Customer a non-exclusive licence to use the Service.', 'exclusivity')).toBeUndefined();
+    expect(rule('The courts of Paris shall have exclusive jurisdiction.', 'exclusivity')).toBeUndefined();
+  });
+  it('flags IP assignment, no-challenge, change of control, minimums and MFN', () => {
+    expect(rule('The Consultant hereby assigns to the Company all right, title and interest in the Inventions.', 'ip-assignment')).toBeDefined();
+    expect(rule('Licensee shall not at any time contest or challenge the validity or ownership of the Marks.', 'no-challenge')).toBeDefined();
+    expect(rule('The Licensor may terminate this Agreement upon a change of control of the Licensee.', 'change-of-control')?.severity).toBe('amber');
+    expect(rule('The Distributor shall purchase a minimum annual quantity of 10,000 units.', 'minimum-commitment')).toBeDefined();
+    expect(rule('The estimated annual purchase volume is EUR 480,000.', 'minimum-commitment')).toBeUndefined();
+    expect(rule('Prices charged to the Buyer shall be no less favourable than those offered to any other customer.', 'most-favoured')).toBeDefined();
+  });
+  it('ignores short section titles', () => {
+    expect(one('No Consequential Damages.', null)).toHaveLength(0);
+    expect(one('Most Favoured Treatment.', null)).toHaveLength(0);
+  });
+});

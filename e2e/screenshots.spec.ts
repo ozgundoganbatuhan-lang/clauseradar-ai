@@ -57,3 +57,33 @@ test('mobile + dark', async ({ browser }) => {
   expect(overflow).toBeLessThanOrEqual(0);
   await ctx.close();
 });
+
+test('recorded Claude review + real CUAD contract', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.route('**/api/analyze', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ai: true, model: 'claude-haiku-5-5' }) }));
+  await page.goto('/');
+  await page.getByTestId('demo-recorded').click();
+  await expect(page.getByTestId('recorded-badge')).toBeVisible({ timeout: 10_000 });
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${dir}/11-recorded-ai.png` });
+  await page.getByRole('button', { name: 'New contract' }).click();
+  await page.getByTestId('sample-cuad').click();
+  await expect(page.getByTestId('recorded-badge')).toBeVisible({ timeout: 10_000 });
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${dir}/12-cuad-real.png` });
+});
+
+test('market check + OCR', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.route('**/api/analyze', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ai: false }) }));
+  await page.goto('/');
+  await page.getByTestId('demo').click();
+  const card = page.locator('[data-testid="finding"][data-clause="9.1"]');
+  await card.locator('.clause-ref').click();
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${dir}/13-market-check.png` });
+  await page.goto('/');
+  await page.getByTestId('file-input').setInputFiles('samples/scanned/export-distribution-photo.png');
+  await expect(page.getByTestId('ocr-note')).toBeVisible({ timeout: 180_000 });
+  await page.screenshot({ path: `${dir}/14-ocr-setup.png` });
+});

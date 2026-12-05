@@ -6,7 +6,7 @@ Everything goes out under your personal GitHub and Vercel accounts (individual s
 ## 0. Pre-flight (local, safe)
 
 ```bash
-cd ~/Projects/hackathon/clauseradar-ai
+cd clauseradar-ai                    # repo root
 gh auth status                       # must show your PERSONAL GitHub account
 npx vercel whoami                    # must show your PERSONAL Vercel account
 npm ci
@@ -36,6 +36,14 @@ npx vercel --prod
 ```
 
 After the deploy, paste the production URL into `SUBMISSION.md` and the Devpost form.
+
+Then check the judge test on the live site (no AI call: the script aborts every POST to `/api/analyze`):
+
+```bash
+node scripts/judge-check.mjs https://clauseradar-ai.vercel.app   # expect "All 22 checks passed"
+```
+
+A local production build (`npm run build && npx vite preview --port 4179`) passes all 22 on 5 Dec. The production deploy from 4 Dec fails 6 of them (`/og.png` and `/ocr/` 404, no market check, older counts), so redeploy before submitting.
 
 ## 3. Cost shield on the live deployment
 

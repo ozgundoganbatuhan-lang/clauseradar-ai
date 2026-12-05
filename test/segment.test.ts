@@ -45,3 +45,19 @@ describe('detectParties', () => {
     expect(ps.map((p) => p.name).sort()).toEqual(['Client', 'Contractor']);
   });
 });
+
+describe('segment: long real-world blocks', () => {
+  it('splits an over-long clause at paragraph breaks and keeps short clauses whole', () => {
+    const para = (n: number) => `Paragraph ${n} says the parties shall cooperate. `.repeat(12).trim();
+    const text = `1. Terms\n1.1 Short clause that stays whole.\n1.2 ${para(1)}\n\n${para(2)}\n\n${para(3)}\n\n${para(4)}\n\n${para(5)}\n\n${para(6)}\n1.3 Another short clause.`;
+    const cs = segment(text);
+    expect(cs.map((c) => c.id)).toEqual(['1.1', '1.2', '1.2-2', '1.2-3', '1.2-4', '1.2-5', '1.2-6', '1.3']);
+    for (const c of cs) expect(text.slice(c.start, c.start + 20)).toBe(c.text.slice(0, 20));
+  });
+  it('splits a giant "preamble" (numbering not recognised) so its body is still analysed', () => {
+    const body = Array.from({ length: 12 }, (_, i) => `Section text ${i} where the Distributor shall pay within ninety days and so on and so forth.`.repeat(3)).join('\n\n');
+    const cs = segment(`AGREEMENT between A and B\n\n${body}\n\n1.1 First numbered clause.\n1.2 Second numbered clause.`);
+    expect(cs[0].id).toBe('0');
+    expect(cs.filter((c) => /^P\d+$/.test(c.id)).length).toBeGreaterThan(1);
+  });
+});

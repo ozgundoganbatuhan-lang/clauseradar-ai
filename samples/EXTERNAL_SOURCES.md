@@ -1,6 +1,6 @@
 # External evaluation contracts: sources and licence
 
-The three files in `samples/external/` are real commercial agreements. **We did not write them.** They are used only by `node scripts/eval.mjs` to measure the engine on contracts it was not built around; they are not shown in the app's sample picker.
+The three files in `samples/external/` are real commercial agreements. **We did not write them.** They are used by `node scripts/eval.mjs` to measure the engine on contracts it was not built around. One of them, the distributor agreement, is also shown unmodified in the app as the **Real contract · CUAD** card, together with the recorded Claude run for it from `docs/eval/ai-responses.json` (no live API call).
 
 ## Source
 
@@ -32,3 +32,10 @@ From the 510 CUAD contracts, by three criteria fixed before any of them was run 
 Our own labels of the clauses adverse to the reviewing party are in the `external` block of `scripts/eval-labels.json`. They were written by reading the contracts before the engine was run on them, and are frozen. CUAD's own expert annotations (41 clause categories) were not used: they mark clause types, not whether a clause is adverse to one side. Results: [`docs/EVAL.md`](../docs/EVAL.md).
 
 These contracts are evaluation data. Nothing here is legal advice about them.
+
+## CUAD-80 evaluation subset and the market-check data (added 5 Dec 2026)
+
+- `external/cuad-eval-subset.json`: 80 further CUAD v1 contracts (text unmodified, with CUAD's own expert annotations for 14 categories), selected and split into 40 dev / 40 test by `scripts/cuad-subset.py` (fixed criteria: 4,000-50,000 characters, not one of the three files above; ordered by SHA-1 of the CUAD title). Used by `scripts/eval-cuad.mjs`. Here, unlike for the three files above, CUAD's expert annotations ARE the labels. Each entry records the SHA-256 of its text.
+- `src/engine/precedents.json`: counts and number distributions computed from all 510 CUAD contracts by `scripts/build-precedents.mjs`, shown in the app as the "market check". Only aggregate numbers are shipped, no contract text.
+
+Same source, licence (CC BY 4.0) and citation as above.

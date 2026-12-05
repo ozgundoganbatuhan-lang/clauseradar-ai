@@ -112,7 +112,7 @@ test('a file that cannot be read gives a clear message and stays on the landing 
   await offline(page);
   await page.goto('/');
   await page.getByTestId('compare-original').setInputFiles('samples/export-distribution.txt');
-  await page.getByTestId('compare-revised').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('not a contract') });
+  await page.getByTestId('compare-revised').setInputFiles({ name: 'notes.zip', mimeType: 'application/zip', buffer: Buffer.from('not a contract') });
   await page.getByTestId('compare-run').click();
   await expect(page.getByTestId('compare-error')).toContainText('Unsupported file type');
   await expect(page.getByTestId('compare')).toHaveCount(0);

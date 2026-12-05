@@ -15,3 +15,8 @@ test/.live-result.json
 *.log
 .DS_Store
 .vercel
+# large local video drafts (upload the final cut to YouTube instead)
+docs/video/draft/*.mp4
+# OCR engine copied from node_modules by scripts/copy-ocr.mjs
+public/ocr/
+docs/video/draft/

@@ -126,7 +126,7 @@ for (const ext of ['pdf', 'docx']) {
 test('rejects unsupported files with a clear message', async ({ page }) => {
   await offline(page);
   await page.goto('/');
-  await page.getByTestId('file-input').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: Buffer.from('x') });
+  await page.getByTestId('file-input').setInputFiles({ name: 'archive.zip', mimeType: 'application/zip', buffer: Buffer.from('x') });
   await expect(page.getByRole('alert')).toContainText('Unsupported file type');
 });
 
@@ -352,4 +352,93 @@ test('homepage hero: one headline, one primary action, upload as the secondary p
   const chooser = page.waitForEvent('filechooser');
   await page.getByTestId('upload-link').click();
   await chooser;
+});
+
+test('instant demo scan screen is honest: no "Claude is reviewing", clause count matches the report', async ({ page }) => {
+  await page.route('**/api/analyze', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ai: true, model: 'claude-haiku-5-5' }) }));
+  await page.goto('/');
+  await expect(page.getByTestId('ai-status')).toContainText('AI online');
+  await page.getByTestId('demo').click();
+  const scan = page.getByTestId('scanning');
+  await expect(scan).toHaveAttribute('data-mode', 'offline');
+  await expect(scan).not.toContainText('Claude');
+  await expect(scan).not.toContainText('10–25');
+  const n = (await scan.locator('h2').innerText()).match(/\d+/)![0];
+  await expect(page.getByTestId('trust')).toContainText('Instant demo', { timeout: 5_000 });
+  await expect(page.locator('.results-head')).toContainText(`${n} clauses`);
+  // From the instant demo, one more click shows the AI layer: the recorded Claude run, still without an API call.
+  await page.getByTestId('trust-recorded').click();
+  await expect(page.getByTestId('recorded-badge')).toContainText('4 Dec 2026', { timeout: 8_000 });
+});
+
+test('recorded Claude review: real cached AI output, labelled with its date, zero API calls', async ({ page }) => {
+  let posts = 0;
+  await page.route('**/api/analyze', (r) => {
+    if (r.request().method() === 'POST') posts++;
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ai: true, model: 'claude-haiku-5-5' }) });
+  });
+  await page.goto('/');
+  await page.getByTestId('demo-recorded').click();
+  await expect(page.getByTestId('scanning')).toHaveAttribute('data-mode', 'recorded');
+  await expect(page.getByTestId('scanning')).not.toContainText('10–25');
+  await expect(page.getByTestId('recorded-badge')).toContainText('4 Dec 2026', { timeout: 8_000 });
+  await expect(page.getByTestId('recorded-note')).toContainText('No API call was made');
+  await expect(page.getByTestId('trust')).toContainText('AI claims verified against the contract text');
+  await expect(page.locator('.results-head')).toContainText('Claude Haiku 5.5 + rule engine');
+  // The header must not claim a live model while a stored response is replayed.
+  await expect(page.getByTestId('ai-status')).toHaveText(/Recorded run/);
+  await expect(page.getByTestId('ai-status')).not.toContainText('AI online');
+  expect(posts).toBe(0);
+});
+
+test('real CUAD contract card: unmodified third-party contract with the recorded Claude review', async ({ page }) => {
+  let posts = 0;
+  await page.route('**/api/analyze', (r) => {
+    if (r.request().method() === 'POST') posts++;
+    return r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ai: false }) });
+  });
+  await page.goto('/');
+  await page.getByTestId('sample-cuad').click();
+  await expect(page.getByTestId('recorded-badge')).toBeVisible({ timeout: 8_000 });
+  await expect(page.locator('.results-head')).toContainText('Real contract');
+  await expect(page.locator('.results-head')).toContainText('as the Distributor');
+  await expect(page.getByTestId('trust')).toContainText('0 discarded');
+  expect(posts).toBe(0);
+});
+
+test('scanned contract: a photo is read with on-device OCR (no upload) and then scanned by the rules', async ({ page }) => {
+  test.setTimeout(240_000);
+  await offline(page);
+  const external: string[] = [];
+  page.on('request', (r) => {
+    const u = new URL(r.url());
+    if (u.hostname !== 'localhost') external.push(r.url());
+  });
+  await page.goto('/');
+  await page.getByTestId('file-input').setInputFiles('samples/scanned/export-distribution-photo.png');
+  await expect(page.getByTestId('ocr-note')).toBeVisible({ timeout: 180_000 });
+  await expect(page.getByTestId('ocr-note')).toContainText('the image was not uploaded');
+  await page.getByTestId('party-Supplier').click();
+  await page.getByTestId('analyze').click();
+  await expect(page.getByText('Uncapped penalty / liquidated damages')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('Payment term of 120 days')).toBeVisible();
+  expect(external).toEqual([]); // engine, model and image all stay on this origin
+});
+
+test('scanned PDF without a text layer is OCR-ed page by page instead of being rejected', async ({ page }) => {
+  test.setTimeout(300_000);
+  await offline(page);
+  await page.goto('/');
+  await page.getByTestId('file-input').setInputFiles('samples/scanned/export-distribution-scan.pdf');
+  await expect(page.getByTestId('ocr-note')).toContainText('2 pages recognised', { timeout: 240_000 });
+  await expect(page.locator('.setup-doc .mono')).toContainText(/\b(1[5-9]|2\d) clauses/);
+});
+
+test('market check: flagged clauses are compared with real CUAD contracts, with the sample size shown', async ({ page }) => {
+  await offline(page);
+  await page.goto('/');
+  await page.getByTestId('demo').click();
+  const renewal = page.locator('[data-testid="finding"][data-clause="9.1"]').getByTestId('market-check');
+  await expect(renewal).toHaveText(/^Market check: \d{2,} CUAD contracts state a notice period to stop a renewal; this one \(180 days\) is longer than in \d+% of them \(median \d+ days\)\. Source: CUAD$/);
+  await expect(page.getByTestId('market-check').first()).toContainText('of 510 CUAD contracts');
 });

@@ -54,7 +54,14 @@ export function mergeAi(base: Finding[], ai: AiResponse, clauses: Analysis['clau
   for (const a of ai.findings) {
     const suggestion = restore(a.counterProposal ?? '', map).trim();
     const explanation = restore(a.explanation ?? '', map).trim();
-    const ref = a.ref ? findings.find((f) => f.id === a.ref) : undefined;
+    // Recorded runs carry the rule id they refined, so they still attach correctly after the rule set changed;
+    // an item whose rule no longer fires on that clause is skipped (it has no quote of its own to check).
+    const ref = a.refRule
+      ? findings.find((f) => f.ruleId === a.refRule!.ruleId && f.clauseId === a.refRule!.clauseId)
+      : a.ref
+        ? findings.find((f) => f.id === a.ref)
+        : undefined;
+    if (a.refRule && !ref) continue;
     if (ref) {
       verified++;
       ref.source = 'rule+ai';

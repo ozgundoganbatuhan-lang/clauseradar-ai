@@ -11,6 +11,9 @@ export interface AiRequest {
 
 export interface AiFinding {
   ref: string; // id of the rule finding it refines, or "" for a new finding
+  /** Recorded runs only (docs/eval/ai-responses.json): which rule finding `ref` meant when it was recorded, so a replay
+   *  still attaches to the right finding after the rule set changed. Never sent by the model. */
+  refRule?: { ruleId: string; clauseId: string };
   clauseId: string;
   category: Category;
   severity: Severity;
