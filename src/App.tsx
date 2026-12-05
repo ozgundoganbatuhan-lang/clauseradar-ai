@@ -1,16 +1,19 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import type { AiRequest, AiResponse, CompareAiRequest, CompareAiResponse } from './engine/ai-contract';
 import { analyze, prepare } from './engine/analyze';
 import type { Analysis } from './engine/types';
 import { extractText } from './parse/extract';
+import { SHARE_PREFIX } from './engine/share-prefix';
 import { CUAD_SAMPLE, loadRecorded, recordedLabel } from './recorded';
-import { REVISED_SAMPLE, SAMPLES } from './samples';
-import { Compare } from './ui/Compare';
+import { LIBRARY, REVISED_SAMPLE, SAMPLES } from './samples';
 import { Landing } from './ui/Landing';
-import { Results } from './ui/Results';
 import { Setup } from './ui/Setup';
 import { Scanning } from './ui/Scanning';
 import { Logo } from './ui/Logo';
+
+// Report screens are split out of the first-load bundle: the landing page does not need them.
+const Results = lazy(() => import('./ui/Results').then((m) => ({ default: m.Results })));
+const Compare = lazy(() => import('./ui/Compare').then((m) => ({ default: m.Compare })));
 
 export const DISCLAIMER =
   'Not legal advice. ClauseRadar flags common risk patterns and drafts wording for discussion. It can miss issues or be wrong — have a qualified lawyer review important contracts before you sign.';
@@ -26,6 +29,10 @@ export interface Doc {
   suggestedYou?: string;
   /** Text read from a scan with on-device OCR: mean confidence (0-100) and pages read. */
   ocr?: { confidence: number; pages: number; skipped: number };
+  /** Opened from a shareable link (#r=...): the report came from the URL fragment, not from a scan here. */
+  shared?: boolean;
+  /** Open-licence template from the sample library: its attribution line. */
+  template?: string;
 }
 
 type Health = { ai: boolean; model?: string } | null;
@@ -68,12 +75,46 @@ export default function App() {
   const [scan, setScan] = useState<{ mode: ScanMode; clauses: number }>({ mode: 'offline', clauses: 0 });
   const topRef = useRef<HTMLDivElement>(null);
 
+  // Warm the report chunk once the landing page is idle, so the one-click demo still opens instantly.
+  useEffect(() => {
+    const t = setTimeout(() => void import('./ui/Results'), 1200);
+    return () => clearTimeout(t);
+  }, []);
+
   useEffect(() => {
     fetch('/api/analyze')
       .then((r) => (r.ok ? r.json() : { ai: false }))
       .then((h) => setHealth(h))
       .catch(() => setHealth({ ai: false }));
   }, []);
+
+  // Shareable link: the whole report lives in the URL fragment, which the browser never sends to a server.
+  useEffect(() => {
+    const open = async () => {
+      if (!location.hash.startsWith(SHARE_PREFIX)) return;
+      const { decodeShare } = await import('./engine/share');
+      const got = await decodeShare(location.hash);
+      if (!got) {
+        setError('This shared report link is damaged or incomplete, so it could not be opened.');
+        setStage('landing');
+        return;
+      }
+      setDoc({ name: got.doc.name, text: got.text, sample: got.doc.sample, real: got.doc.real, template: got.doc.template, shared: true });
+      setYou(got.analysis.you?.name ?? null);
+      setResult(got.analysis);
+      setStage('results');
+      window.scrollTo({ top: 0 });
+    };
+    void open();
+    const onHash = () => void open();
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Leaving a shared report (new scan, demo, compare) drops the old fragment so a reload does not reopen it.
+  useEffect(() => {
+    if (doc && !doc.shared && location.hash.startsWith(SHARE_PREFIX)) history.replaceState(null, '', location.pathname + location.search);
+  }, [doc]);
 
   const prepared = useMemo(() => (doc ? prepare(doc.text) : null), [doc]);
 
@@ -188,6 +229,7 @@ export default function App() {
   };
 
   const reset = () => {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     setStage('landing');
     setDoc(null);
     setResult(null);
@@ -223,7 +265,8 @@ export default function App() {
       </div>
 
       <main>
-        {stage === 'landing' && <Landing samples={SAMPLES} cuad={CUAD_SAMPLE} onDemo={runDemo} onRecorded={(w) => void runRecorded(w)} onCompareDemo={runCompareDemo} onCompare={onCompareFiles} comparing={comparing} compareError={compareError} onSample={(s) => openDoc({ name: s.title, text: s.text, sample: true, suggestedYou: s.you })} onFile={onFile} busy={busy} progress={progress} error={error} />}
+        <Suspense fallback={<p className="muted" role="status" style={{ padding: 32 }}>Loading the report…</p>}>
+        {stage === 'landing' && <Landing samples={SAMPLES} cuad={CUAD_SAMPLE} onDemo={runDemo} onRecorded={(w) => void runRecorded(w)} onCompareDemo={runCompareDemo} onCompare={onCompareFiles} comparing={comparing} compareError={compareError} library={LIBRARY} onTemplate={(s) => void s.load().then((text) => openDoc({ name: s.title, text, template: s.attribution, suggestedYou: s.you || undefined }))} onSample={(s) => openDoc({ name: s.title, text: s.text, sample: true, suggestedYou: s.you })} onFile={onFile} busy={busy} progress={progress} error={error} />}
         {stage === 'setup' && doc && prepared && (
           <Setup
             doc={doc}
@@ -242,12 +285,13 @@ export default function App() {
           <Compare key={`${pair.before.name}|${pair.after.name}`} before={pair.before} after={pair.after} initialYou={pair.you} aiAvailable={Boolean(health?.ai)} callAi={callCompareAi} onRestart={reset} onScanRevised={() => openDoc(pair.after)} />
         )}
         {stage === 'results' && result && doc && <Results key={`${doc.name}|${result.meta.mode}|${result.meta.recorded?.at ?? ''}`} doc={doc} analysis={result} onRestart={reset} onRerun={() => setStage('setup')} onRecorded={doc.sample && doc.name === SAMPLES[0].title ? () => void runRecorded('export') : undefined} />}
+        </Suspense>
       </main>
 
       <footer className="foot">
         <p>{DISCLAIMER}</p>
         <p>
-          Sample contracts, including the revised draft used by the compare demo, are fictional and written for this demo. The one real contract is an unmodified distributor agreement from the CUAD v1 dataset (The Atticus Project, CC BY 4.0), originally a public SEC filing. Documents are parsed in your browser; with AI on, only the clause text is sent to Anthropic's API, after e-mail addresses, phone numbers, IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders. Other names and addresses are not replaced. MIT licensed.
+          Sample contracts, including the revised draft used by the compare demo, are fictional and written for this demo. The open-licence templates are Common Paper standard terms (CC BY 4.0; markup removed, wording unchanged). The one real contract is an unmodified distributor agreement from the CUAD v1 dataset (The Atticus Project, CC BY 4.0), originally a public SEC filing. Documents are parsed in your browser; with AI on, only the clause text is sent to Anthropic's API, after e-mail addresses, phone numbers, IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders. Other names and addresses are not replaced. MIT licensed.
         </p>
       </footer>
     </div>

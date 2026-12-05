@@ -1,6 +1,7 @@
 // Runs the README / SUBMISSION "Try it in 60 seconds" steps against a running site and checks the exact numbers.
 // Usage: node scripts/judge-check.mjs https://clauseradar-ai.vercel.app   (default http://localhost:5173)
 // Safe on production: every POST to /api/analyze is aborted in the browser, so no AI call (and no spend) can happen.
+import { readFileSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const base = (process.argv[2] || 'http://localhost:5173').replace(/\/$/, '');
@@ -96,6 +97,51 @@ try {
   await page.getByTestId('analyze').click();
   await page.getByText('Uncapped penalty / liquidated damages').first().waitFor({ timeout: 30_000 });
   check('6 OCR scan: penalty + 120-day payment flags', await page.getByText('Payment term of 120 days').first().isVisible());
+
+  // 7. Deadline calendar (.ics).
+  await page.goto(base + '/');
+  await page.getByTestId('demo').click();
+  await page.getByTestId('trust').waitFor({ timeout: t });
+  await page.getByTestId('tab-dates').click();
+  await page.getByTestId('deadline-start').fill('2027-01-01');
+  const opt = await page.locator('[data-testid="deadline"][data-kind="renewal-optout"]').innerText();
+  check('7 deadlines: §9.1 renewal opt-out 5 Jul 2029', /5 Jul 2029/.test(opt) && /180/.test(opt));
+  const icsDl = page.waitForEvent('download');
+  await page.getByTestId('download-ics').click();
+  const ics = readFileSync(await (await icsDl).path(), 'utf8');
+  check('7 deadlines: .ics with 20290705 and the verbatim clause', /DTSTART;VALUE=DATE:20290705/.test(ics) && /successive three-year periods/.test(ics.replace(/\r\n /g, '')));
+
+  // 8. What-if live redline.
+  await page.getByTestId('tab-findings').click();
+  const c91w = page.locator('[data-testid="finding"][data-clause="9.1"]').first();
+  await c91w.getByTestId('whatif-open').click();
+  await c91w.getByTestId('whatif-apply').click();
+  check('8 what-if: §9.1 counter-proposal → 0 high, index 92 → 91', /0 high/.test(await c91w.getByTestId('whatif-after').innerText()) && /92 → 91/.test(await c91w.getByTestId('whatif-index').innerText()));
+
+  // 9. Plain English + checklist.
+  await page.getByTestId('plain-toggle').click();
+  check('9 plain English: §4.2 "no top limit"', /no top limit/.test(await page.locator('[data-testid="finding"][data-clause="4.2"]').first().innerText()));
+  await page.evaluate(() => (window.print = () => {})); // no print dialog in the check
+  await page.getByTestId('print-checklist').click();
+  check('9 checklist: 14 fix / 3 push back', /Fix before signing \(14\)/.test(await page.getByTestId('checklist').textContent()) && /Push back if you can \(3\)/.test(await page.getByTestId('checklist').textContent()));
+
+  // 10. Share link round trip.
+  await page.getByTestId('share').click();
+  const link = await page.getByTestId('share-url').inputValue();
+  const p2 = await browser.newPage();
+  await p2.route('**/api/analyze', (r) => (r.request().method() === 'POST' ? (posts++, r.abort()) : r.continue()));
+  await p2.goto(link);
+  await p2.getByTestId('shared-badge').waitFor({ timeout: t });
+  check('10 share link: reopens with risk 92, 18 of 18 quotes', /92/.test(await p2.getByTestId('risk-index').innerText()) && /18 of 18 quotes/.test(await p2.getByTestId('shared-note').innerText()), `${link.length} chars`);
+  await p2.close();
+
+  // 11. Open-licence template library.
+  await page.goto(base + '/');
+  await page.getByTestId('sample-cp-psa').click();
+  await aiOff();
+  await page.getByTestId('analyze').click();
+  await page.getByTestId('template-badge').waitFor({ timeout: t });
+  check('11 library: Common Paper PSA as Customer → 40, CC BY 4.0', /40/.test(await page.getByTestId('risk-index').innerText()) && /CC BY 4\.0/.test(await page.getByTestId('template-badge').innerText()));
 } catch (e) {
   check('run', false, String(e).split('\n')[0]);
 } finally {

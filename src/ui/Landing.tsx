@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react';
 import type { CUAD_SAMPLE } from '../recorded';
-import type { Sample } from '../samples';
+import type { LIBRARY, Sample } from '../samples';
 
 interface Props {
   samples: Sample[];
+  /** Real open-licence standard agreements (Common Paper, CC BY 4.0). */
+  library: typeof LIBRARY;
+  onTemplate: (s: (typeof LIBRARY)[number]) => void;
   cuad: typeof CUAD_SAMPLE;
   onSample: (s: Sample) => void;
   onDemo: () => void;
@@ -22,7 +25,7 @@ interface Props {
 
 const ACCEPT = '.pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/png,image/jpeg,image/webp';
 
-export function Landing({ samples, cuad, onSample, onDemo, onRecorded, onCompareDemo, onCompare, comparing, compareError, onFile, busy, progress, error }: Props) {
+export function Landing({ samples, library, onTemplate, cuad, onSample, onDemo, onRecorded, onCompareDemo, onCompare, comparing, compareError, onFile, busy, progress, error }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const [original, setOriginal] = useState<File | null>(null);
   const [revised, setRevised] = useState<File | null>(null);
@@ -61,7 +64,7 @@ export function Landing({ samples, cuad, onSample, onDemo, onRecorded, onCompare
         </p>
         <div className="spec-card">
           <span className="sev red">High risk</span> <span className="cat">Penalties · ✓ verbatim quote</span>
-          <h3>Uncapped penalty</h3>
+          <p className="spec-h">Uncapped penalty</p>
           <p>After ~50 days of delay the penalty eats 100% of the order value.</p>
         </div>
         <p className="spec-redline">
@@ -142,6 +145,23 @@ export function Landing({ samples, cuad, onSample, onDemo, onRecorded, onCompare
               See recorded AI review →
             </span>
           </button>
+          <p className="samples-label lib-label">
+            Or a <strong>real open-licence template</strong> (lawyer-drafted standard terms):
+          </p>
+          {library.map((s) => (
+            <button key={s.id} className="sample real" onClick={() => onTemplate(s)} data-testid={`sample-${s.id}`}>
+              <span className="sample-tag real-tag">Open licence · Common Paper · CC BY 4.0</span>
+              <span className="sample-title">{s.title}</span>
+              <span className="sample-who">{s.who}</span>
+              <span className="sample-blurb">{s.blurb}</span>
+              <span className="sample-go" aria-hidden>
+                Analyse →
+              </span>
+            </button>
+          ))}
+          <p className="hint lib-credit">
+            Templates © Common Paper, Inc., <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>; markup removed, wording unchanged (<a href="https://github.com/CommonPaper" target="_blank" rel="noopener noreferrer">source</a>). Not affiliated with Common Paper.
+          </p>
         </div>
       </section>
 

@@ -1,14 +1,21 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { DISCLAIMER, prettyModel, type Doc } from '../App';
 import { contractValue, fmt, fxImpact } from '../engine/fx';
 import { buildRedline, redlineDocx, redlineHtml } from '../engine/redline';
 import { score } from '../engine/score';
 import { PRECEDENT_SOURCE, precedentFor } from '../engine/precedent';
 import type { Analysis, Clause, Finding, Severity } from '../engine/types';
+import { extractDeadlines } from '../engine/deadlines';
+import { Deadlines } from './Deadlines';
+import { WhatIf } from './WhatIf';
+import { Share } from './Share';
+import { Checklist } from './Checklist';
+import { plainFor, readingGrade } from '../engine/plain';
 
 const SEV_LABEL: Record<Severity, string> = { red: 'High risk', amber: 'Negotiate', green: 'OK' };
-type Tab = 'findings' | 'redline' | 'email';
-const TABS: Tab[] = ['findings', 'redline', 'email'];
+type Tab = 'findings' | 'redline' | 'dates' | 'email';
+const TABS: Tab[] = ['findings', 'redline', 'dates', 'email'];
 const STAT_SUB: Record<Severity, string> = { red: 'address before signing', amber: 'worth pushing back on', green: 'acceptable or in your favour' };
 /** Click-sync selection: a clause, and optionally one specific finding inside it. */
 type Selection = { clause: string; finding: string | null } | null;
@@ -32,6 +39,13 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
   const [email, setEmail] = useState(analysis.negotiationEmail);
   const [copied, setCopied] = useState<string | null>(null);
   const [more, setMore] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [plain, setPlain] = useState(false);
+  const grades = useMemo(() => {
+    const withPlain = analysis.findings.filter((f) => plainFor(f));
+    return { before: readingGrade(withPlain.map((f) => f.explanation).join(' ')), after: readingGrade(withPlain.map((f) => plainFor(f)!).join(' ')), n: withPlain.length };
+  }, [analysis.findings]);
+  const dateCount = useMemo(() => extractDeadlines(analysis.clauses, '2000-01-01').length, [analysis.clauses]);
 
   const s = useMemo(() => score(analysis.findings), [analysis.findings]);
   const redline = useMemo(() => buildRedline(analysis.clauses, analysis.findings, accepted), [analysis, accepted]);
@@ -116,13 +130,28 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
   };
 
   const m = analysis.meta;
+  const [checklist, setChecklist] = useState(false);
+  // The print view is mounted on first use only, so its (hidden) text never duplicates the report on screen.
+  const printChecklist = () => {
+    flushSync(() => setChecklist(true));
+    document.body.classList.add('printing-checklist');
+    const done = () => {
+      document.body.classList.remove('printing-checklist');
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    window.print();
+  };
 
   return (
     <section className="results">
+      {checklist && <Checklist analysis={analysis} docName={doc.name} disclaimer={DISCLAIMER} />}
       <div className="results-head">
         <div>
           <p className="eyebrow">
             {doc.sample && <span className="sample-tag">Fictional sample</span>}
+            {doc.template && <span className="sample-tag real-tag" data-testid="template-badge">Open-licence template · {doc.template}</span>}
+            {doc.shared && <span className="sample-tag shared-tag" data-testid="shared-badge">Opened from a shared link</span>}
             {doc.real && <span className="sample-tag real-tag">Real contract · CUAD v1, CC BY 4.0</span>}
             {m.recorded && (
               <span className="sample-tag rec-tag" data-testid="recorded-badge">
@@ -137,6 +166,10 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
           </p>
         </div>
         <div className="head-actions">
+          <Share doc={doc} analysis={analysis} />
+          <button className="btn ghost" onClick={printChecklist} data-testid="print-checklist" title="Print or save as PDF: what to fix, what to push back on, and the dates to diarise">
+            Before-you-sign checklist
+          </button>
           <button className="btn ghost" onClick={onRerun}>
             Change party / AI
           </button>
@@ -145,6 +178,13 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
           </button>
         </div>
       </div>
+
+      {doc.shared && (
+        <p className="shared-note" data-testid="shared-note">
+          <b>Shared report.</b> It was rebuilt from the link itself; nothing was fetched from a server. {analysis.findings.filter((f) => f.verified).length} of {analysis.findings.length} quotes were found verbatim in the contract text carried by the link
+          {analysis.findings.some((f) => !f.verified) ? '; the others are marked unverified.' : '.'}
+        </p>
+      )}
 
       {m.languageWarning && (
         <p className="lang-warning" role="alert" data-testid="language-warning">
@@ -300,7 +340,7 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
             <div className="tabs" role="tablist" aria-label="Report sections" onKeyDown={onTabKey}>
               {TABS.map((t) => (
                 <button key={t} id={`tab-${t}`} role="tab" aria-selected={tab === t} aria-controls={tab === t ? 'report-panel' : undefined} tabIndex={tab === t ? 0 : -1} className={tab === t ? 'on' : ''} onClick={() => setTab(t)} data-testid={`tab-${t}`}>
-                  {t === 'findings' ? `Findings (${analysis.findings.length})` : t === 'redline' ? `Redline (${redline.length})` : 'E-mail draft'}
+                  {t === 'findings' ? `Findings (${analysis.findings.length})` : t === 'redline' ? `Redline (${redline.length})` : t === 'dates' ? `Deadlines (${dateCount})` : 'E-mail'}
                 </button>
               ))}
             </div>
@@ -314,6 +354,16 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
 
           {tab === 'findings' && (
             <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-findings">
+              <div className="plain-bar">
+                <button className={`plain-toggle ${plain ? 'on' : ''}`} aria-pressed={plain} onClick={() => setPlain((v) => !v)} data-testid="plain-toggle">
+                  <i aria-hidden /> Plain English
+                </button>
+                {plain && (
+                  <span className="hint" data-testid="plain-grade">
+                    Reading level ≈ grade {Math.round(grades.before)} → {Math.round(grades.after)} (Flesch-Kincaid) · hand-written per rule, no AI
+                  </span>
+                )}
+              </div>
               <div className="filters" role="group" aria-label="Filter findings by severity">
                 {(['all', 'red', 'amber', 'green'] as Filter[]).map((f) => (
                   <button key={f} className={`filter ${f} ${filter === f ? 'on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -329,6 +379,9 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
                     active={isActive(f)}
                     onFocus={() => focus(f)}
                     included={accepted.has(f.id)}
+                    plain={plain}
+                    whatIf={editing === f.id ? <WhatIf analysis={analysis} finding={f} onClose={() => setEditing(null)} /> : null}
+                    onWhatIf={f.severity !== 'green' ? () => setEditing((cur) => (cur === f.id ? null : f.id)) : undefined}
                     onToggle={() =>
                       setAccepted((prev) => {
                         const n = new Set(prev);
@@ -366,6 +419,12 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
             </div>
           )}
 
+          {tab === 'dates' && (
+            <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-dates">
+              <Deadlines clauses={analysis.clauses} docName={doc.name} disclaimer={DISCLAIMER} onClause={(id) => (setSel({ clause: id, finding: null }), showClause(id))} />
+            </div>
+          )}
+
           {tab === 'email' && (
             <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-email">
               <div className="panel-actions">
@@ -383,8 +442,9 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
   );
 }
 
-function FindingCard({ f, active, onFocus, included, onToggle }: { f: Finding; active: boolean; onFocus: () => void; included: boolean; onToggle: () => void }) {
+function FindingCard({ f, active, onFocus, included, onToggle, whatIf, onWhatIf, plain }: { f: Finding; active: boolean; onFocus: () => void; included: boolean; onToggle: () => void; whatIf?: ReactNode; onWhatIf?: () => void; plain?: boolean }) {
   const market = precedentFor(f);
+  const simple = plain ? plainFor(f) : null;
   return (
     <div id={`card-${f.id}`} className={`card ${f.severity} ${active ? 'active' : ''}`} data-testid="finding" data-clause={f.clauseId} aria-current={active ? 'true' : undefined}>
       <div className="card-top">
@@ -398,7 +458,16 @@ function FindingCard({ f, active, onFocus, included, onToggle }: { f: Finding; a
       <blockquote onClick={onFocus} tabIndex={0} role="button" aria-label={`Quote from clause ${f.clauseId}; press Enter to show it in the contract`} onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onFocus())}>
         “{f.quote}”
       </blockquote>
-      <p className="why">{f.explanation}</p>
+      {simple ? (
+        <p className="why plain" data-testid="plain-text">
+          {simple}
+        </p>
+      ) : (
+        <p className="why">
+          {f.explanation}
+          {plain && <span className="hint plain-none"> (No plain version: this finding came from the AI review.)</span>}
+        </p>
+      )}
       {market && (
         <p className={`market ${market.kind}`} data-testid="market-check">
           <span className="market-bar" aria-hidden>
@@ -420,12 +489,24 @@ function FindingCard({ f, active, onFocus, included, onToggle }: { f: Finding; a
       )}
       <div className="card-foot">
         <span className={`src ${f.source.replace('+', '-')}`}>{f.source === 'rule' ? 'Rule' : f.source === 'ai' ? 'AI' : 'Rule + AI'}</span>
-        <span className="verified" title="The quote was found verbatim in the contract">
-          ✓ verbatim quote
-        </span>
+        {f.verified ? (
+          <span className="verified" title="The quote was found verbatim in the contract">
+            ✓ verbatim quote
+          </span>
+        ) : (
+          <span className="unverified" title="This quote is not in the contract text" data-testid="unverified">
+            ✗ quote not found
+          </span>
+        )}
         {f.favours === 'you' && <span className="fav">favours you</span>}
         {f.source === 'ai' && <span className="conf">confidence {Math.round(f.confidence * 100)}%</span>}
+        {onWhatIf && (
+          <button className="link small whatif-open" onClick={onWhatIf} aria-expanded={Boolean(whatIf)} data-testid="whatif-open">
+            What if we rewrite it?
+          </button>
+        )}
       </div>
+      {whatIf}
     </div>
   );
 }

@@ -4,11 +4,12 @@
 > 3. Click **Change party / AI**, choose **Distributor**, switch the **AI review** toggle off if it is on, click **Scan contract** → the same contract drops to **12 Low risk** (1 high · 1 negotiate · 16 ok), and clause 7.2's EUR 1,000 cap now reads "In your favour: very low liability cap for the other side".
 > 4. Back on the home page, click **Same sample with a recorded Claude review** (or the green **Real contract · CUAD** card) → a real Claude Haiku 5.5 response recorded on 4 Dec 2026 is replayed through the live quote and number checks: "Recorded AI run · 4 Dec 2026", risk index **93**, **17 of 17 AI claims verified** (export) or **13 of 13** (real CUAD distributor agreement). The header reads "Recorded run · no API call", and none is made.
 > 5. Back on the home page, click **Compare with revised draft** → "Their revision made 7 changes: 3 worse for you, 3 better, 1 neutral; risk index 92 → 94".
-> 6. Optional: drop `samples/scanned/export-distribution-photo.png` on the upload box → it is read with **on-device OCR** (the image is not uploaded) and gives the same penalty and payment-term flags.
+> 6. On the report, open **Deadlines**, set the start date to 1 Jan 2027 → "5 Jul 2029 · §9.1 Last day to stop the automatic renewal", quoted verbatim, with an **.ics** export. On the §9.1 card click **What if we rewrite it?** → **Apply counter-proposal** → "§9.1: 1 high → 0 high", risk index **92 → 91** (rule engine only).
+> 7. Optional: drop `samples/scanned/export-distribution-photo.png` on the upload box → it is read with **on-device OCR** (the image is not uploaded) and gives the same penalty and payment-term flags.
 
 # SLAY HACKS 2026: Devpost submission text
 
-Paste-ready. Numbers checked on 5 Dec 2026: `npm test` → 107 passed (1 live-API test skipped), `npm run e2e` → 33 passed, `npm run eval:cuad` (80 CUAD contracts, dev/test) and `node scripts/eval.mjs` → [docs/EVAL.md](https://github.com/ozgundoganbatuhan-lang/clauseradar-ai/blob/main/docs/EVAL.md). Entry: individual student, no company involved. Best Beginner Hack is not claimed.
+Paste-ready. Numbers checked on 6 Dec 2026: `npm test` → 132 passed (1 live-API test skipped), `npm run e2e` → 40 passed, `node scripts/judge-check.mjs` → 29 of 29, `npm run eval:cuad` (80 CUAD contracts, dev/test) and `node scripts/eval.mjs` → [docs/EVAL.md](https://github.com/ozgundoganbatuhan-lang/clauseradar-ai/blob/main/docs/EVAL.md). Entry: individual student, no company involved. Best Beginner Hack is not claimed.
 
 ## Title
 ClauseRadar AI: a contract risk radar that shows its work
@@ -30,6 +31,11 @@ I also didn't want another AI tool that sounds confident and can't show where it
 - **Every new AI finding must quote the contract word for word**, or it is dropped and listed in a Trust panel. AI cannot downgrade a rule's severity, and an AI explanation whose numbers don't appear in the contract is reverted to the rule's own text.
 - **Outputs:** a risk index, red/amber/green findings linked to the highlighted clause, an FX stress test (margin at risk for a currency move), a word-level redline you can download as a **.docx with real tracked changes**, and an editable negotiation e-mail.
 - **Compare versions:** when the other side sends back a revised draft, ClauseRadar aligns the clauses (also when they are renumbered), shows a side-by-side word diff, runs the rules on both versions and gives every change a verdict from your seat: better, worse or neutral. Example: "Their revision made 7 changes: 3 worse for you, 3 better, 1 neutral; risk index 92 → 94."
+- **Deadline calendar:** the dates that matter (initial term end, the last day to stop an automatic renewal, notice, cure and payment periods, obligations that survive the end) are read from the contract on your device, dated from a start date you set, and exported as an `.ics` file. Every reminder quotes its clause word for word. Example: "5 Jul 2029 · §9.1 Last day to stop the automatic renewal (180 days notice)" for a start on 1 Jan 2027. Periods with no fixed date (per invoice, per notice) are listed, not invented.
+- **"What if we rewrite it?"** Edit a flagged clause, or apply its counter-proposal in one click, and the rule engine re-scores that clause and the risk index instantly (for §9.1: 1 high → 0 high, risk index 92 → 91). Labelled "rule engine only · no AI call · not saved to the report".
+- **Share link:** the whole report, contract text included, is compressed into the URL fragment (about 8 kB for the sample; limit 60 kB). Browsers never send the fragment to a server, so there is no upload and no account; the panel warns that anyone with the link can read the contract. When a link is opened, every quote is checked again against the text it carries.
+- **Plain English + "Before you sign" checklist:** a hand-written plain version of every rule (reading level about grade 10 → 4, no AI) and a printable checklist: what to fix, what to push back on, which dates to diarise.
+- **Open-licence sample library:** two real, lawyer-drafted standard agreements from Common Paper (Mutual NDA v1.0 and Professional Services Agreement, CC BY 4.0, markup removed, wording unchanged). A balanced standard scores far lower than the one-sided fictional sample (PSA as the Customer: 40 vs 92), a useful check against false alarms.
 - "Not legal advice" is shown on every screen.
 
 **Try it in 60 seconds (no login, no API key, no AI spend):** open https://clauseradar-ai.vercel.app and
@@ -37,6 +43,7 @@ I also didn't want another AI tool that sounds confident and can't show where it
 2. **Same sample with a recorded Claude review** → a real Claude Haiku 5.5 response recorded on 4 Dec 2026, replayed through the live quote and number checks: "17 of 17 AI claims verified". It is labelled "Recorded AI run" with its date, and no API call is made.
 3. **Real contract · CUAD** card → an unmodified third-party distributor agreement (CUAD v1, CC BY 4.0) with its recorded Claude review: 13 of 13 AI quotes verified.
 4. **Compare with revised draft** → what changed and who it favours.
+5. **Deadlines** tab and **What if we rewrite it?** on any report → the renewal opt-out date as a calendar reminder, and a clause re-scored as you rewrite it. **Professional Services Agreement (Common Paper)** on the home page → a real open-licence template.
 
 ## How it compares
 Pasting a contract into a general chatbot gives a fluent summary, but no guarantee that a quoted clause really exists, no fixed notion of which side you are on, and the full unredacted text goes to the provider. Contract-review products such as Spellbook and Harvey are built for lawyers and law firms, on paid plans. ClauseRadar is for the person who signs without a lawyer: the rule engine works offline for free, scores the contract from your seat, refuses any AI claim it cannot pin to the contract's own words, and shows how each clause compares with 510 real contracts.
@@ -48,7 +55,7 @@ Pasting a contract into a general chatbot gives a fluent summary, but no guarant
 - **Recorded runs:** the responses from the evaluation runs are stored in `docs/eval/ai-responses.json`. The "recorded Claude review" buttons feed one of them into the same merge and verification code as a live call, so judges can see the AI layer without a key and without cost.
 - **Privacy:** before any AI call, e-mail addresses, phone numbers, IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders and restored only in the browser. Switch AI off and nothing leaves the device.
 - **Cost shield:** a per-IP limit and a daily cap on AI calls. When either trips, or the key is missing, or the model times out or returns malformed JSON, the app falls back to the rule engine and says why.
-- **Tests:** 107 unit tests (Vitest) and 33 end-to-end tests (Playwright). They include OCR of a photographed page and of an image-only PDF with a check that no request leaves the origin, one that feeds in an invented quote and checks that it is rejected, one that checks the instant demo never claims an AI call, one that checks the recorded review makes zero API requests, and a 375 px mobile and keyboard pass.
+- **Tests:** 132 unit tests (Vitest) and 40 end-to-end tests (Playwright). They include the .ics export, the what-if re-score, a share link reopened in a fresh tab, the template library, OCR of a photographed page and of an image-only PDF with a check that no request leaves the origin, one that feeds in an invented quote and checks that it is rejected, one that checks the instant demo never claims an AI call, one that checks the recorded review makes zero API requests, and a 375 px mobile and keyboard pass.
 - Deployed on Vercel. Code is MIT-licensed. AI assistance: development used an AI coding assistant (Claude Code); the demo video's narration is a synthetic voice (Google Cloud Text-to-Speech).
 
 ## How well does it work? (honest numbers)
@@ -103,14 +110,17 @@ Not legal advice. English contracts only (other languages get a warning). OCR ru
 
 ## Gallery order (upload in this order)
 1. `docs/screenshots/11-recorded-ai.png`: results with the recorded Claude review (17 of 17 AI claims verified). Also use it as the project thumbnail (crop to 3:2).
-2. `docs/screenshots/13-market-check.png`: a finding card with its CUAD market check
-3. `docs/screenshots/10-compare.png`: compare versions, what changed and who it favours
-4. `docs/screenshots/12-cuad-real.png`: a real third-party contract (CUAD) with its recorded Claude review
-5. `docs/screenshots/05-finding-focus.png`: verbatim quote ↔ highlighted clause, counter-proposal
-6. `docs/screenshots/06-redline.png`: word-level redline + .docx with tracked changes
-7. `docs/screenshots/02-setup.png`: "Which party are you?" + privacy-aware AI toggle
-8. `docs/architecture.png`: architecture diagram
-9. `docs/screenshots/09-mobile-results-dark.png`: mobile, dark mode
+2. `docs/screenshots/14-deadlines.png`: deadline calendar, renewal opt-out date with the verbatim clause and the .ics export
+3. `docs/screenshots/15-what-if.png`: "What if we rewrite it?", the counter-proposal applied and re-scored live (92 → 91)
+4. `docs/screenshots/13-market-check.png`: a finding card with its CUAD market check
+5. `docs/screenshots/10-compare.png`: compare versions, what changed and who it favours
+6. `docs/screenshots/16-template-library.png`: one-click real open-licence templates (Common Paper, CC BY 4.0)
+7. `docs/screenshots/12-cuad-real.png`: a real third-party contract (CUAD) with its recorded Claude review
+8. `docs/screenshots/05-finding-focus.png`: verbatim quote ↔ highlighted clause, counter-proposal
+9. `docs/screenshots/06-redline.png`: word-level redline + .docx with tracked changes
+10. `docs/screenshots/02-setup.png`: "Which party are you?" + privacy-aware AI toggle
+11. `docs/architecture.png`: architecture diagram
+12. `docs/screenshots/09-mobile-results-dark.png`: mobile, dark mode
 
 ## YouTube description (paste as is)
 ClauseRadar AI: a contract risk radar that shows its work. Pick your side of the deal; every AI flag is backed by a verbatim quote from the contract. Not legal advice. Sample contracts are fictional; the real contract is from CUAD (CC BY 4.0). Narration: synthetic voice (Google Cloud TTS).
@@ -119,19 +129,20 @@ Live demo: https://clauseradar-ai.vercel.app
 Code: https://github.com/ozgundoganbatuhan-lang/clauseradar-ai
 
 0:00 Result first: the uncapped penalty
-0:16 Pick your side
-0:24 Rules + a recorded Claude review (no API call)
-0:47 Trust panel: verified quotes · FX stress test
-1:20 Finding ↔ clause · counter-proposal
-1:36 Market check vs 510 real contracts (CUAD)
-1:54 Flip sides: same contract, different radar
-2:06 Tracked-changes .docx · negotiation e-mail
-2:17 Compare versions: who does the revision favour?
-2:25 Honest evaluation: 80 real contracts, held-out test
-2:41 On-device OCR · 107 unit + 33 e2e tests
-2:53 End
+0:15 Pick your side
+0:23 Rules + a recorded Claude review (no API call)
+0:46 Trust panel: verified quotes · FX stress test
+1:18 Finding ↔ clause · counter-proposal
+1:33 Market check vs 510 real contracts (CUAD)
+1:51 Flip sides: same contract, different radar
+2:01 Tracked-changes .docx · negotiation e-mail
+2:12 Compare versions: who does the revision favour?
+2:20 New: deadline calendar (.ics) · what-if live redline
+2:28 Honest evaluation: 80 real contracts, held-out test
+2:43 On-device OCR · 132 unit + 40 e2e tests
+2:54 End
 
 ---
 
 ## Founder fills before submit
-- [ ] YouTube Unlisted link of the final cut (`docs/video/draft/clauseradar-v4-cut.mp4`, local only) → paste into the Devpost video field and the Links section above.
+- [ ] YouTube Unlisted link of the final cut (`docs/video/draft/clauseradar-v5-cut.mp4`, local only) → paste into the Devpost video field and the Links section above.

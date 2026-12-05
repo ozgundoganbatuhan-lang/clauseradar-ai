@@ -305,7 +305,7 @@ test('sticky section bar: tabs have tab semantics and the .docx download is one 
 
   // ARIA tabs: roles, selection, panel wiring and arrow-key navigation.
   const tabs = page.getByRole('tablist', { name: 'Report sections' }).getByRole('tab');
-  await expect(tabs).toHaveCount(3);
+  await expect(tabs).toHaveCount(4); // Findings, Redline, Deadlines, E-mail
   await expect(page.getByTestId('tab-findings')).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'tab-findings');
   await page.getByTestId('tab-findings').focus();

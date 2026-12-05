@@ -116,7 +116,7 @@ main { flex: 1; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 24px;
 .specimen .spec-clause { font: 400 14.5px/1.6 var(--serif); margin: 0 0 12px; color: var(--ink-2); }
 .specimen .spec-clause b { font: 500 11px var(--mono); color: var(--ink-3); margin-right: 8px; }
 .specimen .spec-card { border-left: 4px solid var(--red); padding: 10px 12px; border-radius: 8px; background: var(--paper); }
-.specimen .spec-card h3 { font: 550 15px/1.3 var(--serif); margin: 6px 0 4px; }
+.specimen .spec-card .spec-h { font: 550 15px/1.3 var(--serif); margin: 6px 0 4px; color: var(--ink); }
 .specimen .spec-card p { font-size: 12.5px; color: var(--ink-2); margin: 0; }
 .specimen .spec-redline { margin: 12px 0 0; font: 400 13.5px/1.55 var(--serif); }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 11.5px; font-weight: 600; color: var(--accent-ink); margin: 0 0 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -544,3 +544,75 @@ button.clause-id { min-width: 24px; min-height: 24px; }
   .market { flex-direction: column; gap: 6px; }
   .market-bar { flex-basis: auto; width: 64px; }
 }
+
+/* ---------- Deadline calendar ---------- */
+.dl-start { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.dl-start input { font: 500 14px var(--sans); padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); min-height: 40px; }
+.dl-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.dl-item { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.dl-item.renewal-optout .dl-when b { color: var(--red-ink); }
+.dl-when { font-size: 13.5px; padding-top: 6px; }
+.dl-title { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+.dl-body blockquote { margin: 0 0 4px; padding: 8px 12px; border-radius: 8px; background: var(--paper-2); font: italic 400 13.5px/1.5 var(--serif); color: var(--ink-2); }
+@media (max-width: 520px) { .dl-item { grid-template-columns: 1fr; gap: 4px; } .dl-when { padding-top: 0; } }
+
+/* ---------- What-if live redline ---------- */
+.card-foot .whatif-open { margin: 0 0 0 auto; min-height: 32px; font-size: 12.5px; }
+.whatif { margin-top: 10px; padding: 12px; border: 1px dashed var(--accent); border-radius: 10px; background: color-mix(in srgb, var(--accent) 6%, var(--card)); }
+.whatif-label { margin: 0 0 8px; font-size: 13.5px; }
+.whatif-label .muted { display: block; font-size: 12px; margin-top: 2px; }
+.whatif textarea { width: 100%; font: 400 14px/1.5 var(--serif); padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); resize: vertical; }
+.whatif-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.whatif-actions .btn { padding: 8px 12px; font-size: 13.5px; min-height: 40px; }
+.whatif-result p { margin: 4px 0; font-size: 14px; }
+.whatif-result .down { color: var(--green-ink); font-weight: 600; }
+.whatif-result .up { color: var(--red-ink); font-weight: 600; }
+.whatif-flags { list-style: none; padding: 0; margin: 6px 0; font-size: 13.5px; }
+.whatif-flags li { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+.whatif-flags i { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--line); }
+.whatif-flags .red i { background: var(--red); }
+.whatif-flags .amber i { background: var(--amber); }
+.whatif-flags .green i { background: var(--green); }
+.dl-title .clause-ref { margin-left: 0; }
+
+/* ---------- Share link ---------- */
+.head-actions { position: relative; flex-wrap: wrap; }
+.share-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: min(440px, calc(100vw - 32px)); padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); box-shadow: var(--shadow); font-size: 13.5px; }
+.share-pop p { margin: 0 0 8px; }
+.share-url { width: 100%; font-size: 12px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper-2); color: var(--ink); margin-bottom: 8px; }
+.shared-note { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--paper-2); font-size: 13.5px; }
+.card-foot .unverified { color: var(--red-ink); font-weight: 600; }
+.lib-label { margin-top: 10px; }
+
+/* ---------- Plain-language toggle ---------- */
+.plain-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.plain-bar .hint { margin: 0; font-size: 12.5px; }
+.plain-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; min-height: 36px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 13px; color: var(--ink-2); }
+.plain-toggle i { width: 30px; height: 18px; border-radius: 999px; background: var(--line); position: relative; transition: background .15s ease; }
+.plain-toggle i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--card); transition: transform .15s ease; }
+.plain-toggle.on { color: var(--ink); border-color: var(--accent); }
+.plain-toggle.on i { background: var(--accent-ink); }
+.plain-toggle.on i::after { transform: translateX(12px); }
+.why.plain { font-size: 15px; line-height: 1.55; color: var(--ink); }
+.plain-none { display: inline; }
+
+/* ---------- "Before you sign" checklist (print view) ---------- */
+.checklist-print { display: none; }
+@media print {
+  body.printing-checklist .app > *:not(main), body.printing-checklist main > * > *:not(.checklist-print) { display: none !important; }
+  body.printing-checklist .checklist-print { display: block; color: #000; background: #fff; font: 11pt/1.45 var(--sans); }
+  body.printing-checklist { background: #fff; }
+  .checklist-print h1 { font: 600 20pt/1.2 var(--serif); margin: 0 0 4pt; }
+  .checklist-print h2 { font: 600 13pt var(--serif); margin: 14pt 0 6pt; border-bottom: 1px solid #999; padding-bottom: 3pt; }
+  .checklist-print ul { list-style: none; padding: 0; margin: 0; }
+  .checklist-print li { display: grid; grid-template-columns: 18pt 1fr; gap: 4pt; margin: 0 0 7pt; break-inside: avoid; }
+  .checklist-print .cl-box { font-size: 14pt; line-height: 1; }
+  .checklist-print q { display: block; font: italic 9.5pt/1.4 var(--serif); color: #333; margin-top: 2pt; }
+  .checklist-print .cl-meta, .checklist-print .cl-foot { font-size: 9pt; color: #333; }
+}
+
+/* Four report tabs + the .docx button: keep one row on desktop by dropping the button's sub-label when narrow. */
+.side-head { container-type: inline-size; }
+.tabs button { padding-left: 10px; padding-right: 10px; }
+@container (max-width: 660px) { .btn.dl-docx span { display: none; } }
+.lib-credit a { color: var(--accent-ink); }

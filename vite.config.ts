@@ -41,8 +41,28 @@ function apiPlugin(): Plugin {
   };
 }
 
+/**
+ * Preloads the above-the-fold web fonts (Latin subsets only) so the first paint uses them: without this the
+ * font swap moved the hero by ~0.2 CLS on a mobile Lighthouse run.
+ */
+function preloadFonts(): Plugin {
+  const WANT = /(?:fraunces-latin-wght-normal|inter-latin-wght-normal|ibm-plex-mono-latin-500-normal)-[\w-]+\.woff2$/;
+  return {
+    name: 'clauseradar-preload-fonts',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        return Object.keys(ctx.bundle ?? {})
+          .filter((f) => WANT.test(f))
+          .map((f) => ({ tag: 'link', attrs: { rel: 'preload', href: `/${f}`, as: 'font', type: 'font/woff2', crossorigin: '' }, injectTo: 'head-prepend' as const }));
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), apiPlugin()],
+  plugins: [react(), apiPlugin(), preloadFonts()],
   server: { port: 5173 },
   preview: { port: 5173 },
   build: { chunkSizeWarningLimit: 1500 },
