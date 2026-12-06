@@ -142,6 +142,29 @@ try {
   await page.getByTestId('analyze').click();
   await page.getByTestId('template-badge').waitFor({ timeout: t });
   check('11 library: Common Paper PSA as Customer → 40, CC BY 4.0', /40/.test(await page.getByTestId('risk-index').innerText()) && /CC BY 4\.0/.test(await page.getByTestId('template-badge').innerText()));
+
+  // 12. Coverage map on the PSA: clause spotter (CUAD-measured), experimental tax checks, blind spots.
+  await page.getByTestId('tab-coverage').click();
+  const cov = await page.getByTestId('coverage').innerText();
+  const cuads = await page.getByTestId('spot').evaluateAll((els) => els.map((e) => e.getAttribute('data-cuad')));
+  check('12 coverage: PSA review points (assignment, licence, insurance, warranty)', ['Anti-Assignment', 'License Grant', 'Insurance', 'Warranty Duration'].every((c) => cuads.includes(c)), `${cuads.length} spots`);
+  check('12 coverage: §12.6 anti-assignment scored on CUAD test (74% / 87%)', /recall 74% · precision 87%/.test(cov));
+  const taxRules = await page.getByTestId('tax-note').evaluateAll((els) => els.map((e) => e.getAttribute('data-rule')));
+  check('12 tax: experimental label + withholding and VAT on §4.3', /experimental — not evaluated/i.test(await page.getByTestId('tax-head').innerText()) && taxRules.includes('tax-withholding') && taxRules.includes('tax-indirect'));
+  check('12 blind spots: 13 topics, indemnities mentioned in the PSA', (await page.getByTestId('blind-spot').count()) === 13 && /Indemnities[\s\S]{0,200}touch on it in/.test(cov));
+  check('12 law scope: no governing law detected → EU/US note', /No governing law detected/.test(await page.getByTestId('law-scope').innerText()));
+
+  // 13. Relevant law on the demo (German law chosen): §3.2 late-payment interest.
+  await page.goto(base + '/');
+  await page.getByTestId('demo').click();
+  await page.getByTestId('trust').waitFor({ timeout: t });
+  check('13 law scope: German law detected, CISG not excluded', /German law chosen/.test(await page.getByTestId('law-scope').innerText()) && /does not exclude the CISG/.test(await page.getByTestId('law-scope').innerText()));
+  const law32 = await page.locator('[data-testid="finding"][data-clause="3.2"]').first().getByTestId('law').innerText();
+  check('13 §3.2 relevant law: BGB § 288 + Directive 2011/7/EU Art. 7(2), dated, with disclaimer', /BGB/.test(law32) && /2011\/7\/EU[^\n]*Art\. 7\(2\)/.test(law32) && /Checked 6 Dec 2026/.test(law32) && /qualified lawyer/.test(law32));
+  const hrefs = await page.getByTestId('law').locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+  check('13 every law line links to an https source', hrefs.length > 0 && hrefs.every((h) => /^https:\/\//.test(h)), `${hrefs.length} links`);
+  const all = (await page.locator('.sidepane').innerText()) + (await (async () => { await page.getByTestId('tab-coverage').click(); return page.getByTestId('coverage').innerText(); })());
+  check('13 neutral wording: no "invalid / illegal / unenforceable / unlawful" in findings or coverage', !/\b(?:invalid|illegal|unenforceable|unlawful)\b/i.test(all));
 } catch (e) {
   check('run', false, String(e).split('\n')[0]);
 } finally {

@@ -1,0 +1,2332 @@
+{
+"source": "CUAD v1 (The Atticus Project), CC BY 4.0, https://www.atticusprojectai.org/cuad",
+"note": "Expert spans for the 13 clause types added in round 7 (\"clause spotter\"), on the SAME 80 contracts and the SAME\ndev/test split as samples/external/cuad-eval-subset.json (selection and split do not depend on categories).\n\nUsage: python3 -I scripts/cuad-subset-new.py /path/to/CUADv1.json\nWrites samples/external/cuad-eval-spans-new.json (spans only, keyed by contract sha256; texts stay in the v1 file).\nThe category list below was fixed on 2026-12-06 BEFORE any rule for these categories was written.",
+"newCategories": [
+"License Grant",
+"Anti-Assignment",
+"Audit Rights",
+"No-Solicit Of Employees",
+"Insurance",
+"Warranty Duration",
+"Post-Termination Services",
+"Volume Restriction",
+"Rofr/Rofo/Rofn",
+"Joint Ip Ownership",
+"Source Code Escrow",
+"Third Party Beneficiary",
+"Non-Disparagement"
+],
+"contracts": [
+{
+"sha256": "2a5599674f4e11b15ba23a0a967adf5a0e9a8209f0882d5c7cc01d27a9eb1212",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 4016,
+"text": "Society membership rights and privileges cannot be transferred or assigned."
+}
+]
+},
+{
+"sha256": "2f6b37b85a74830fdfa7d9aaa4aee2b4806242404fbd8baa5730d15f20fd4933",
+"split": "dev",
+"spans": [
+{
+"category": "License Grant",
+"start": 3234,
+"text": "Client further agrees that Company may use and display the graphics and other web design elements of Client's website as examples of Company website design and development work."
+},
+{
+"category": "License Grant",
+"start": 2839,
+"text": "Client hereby grants to Company a non-exclusive and limited license to use Client's trade names, logos and other trademarks in connection with Company advertising, marketing and promotion of its products and services."
+}
+]
+},
+{
+"sha256": "0e45ae3d6208263ebad1e1369c9e214dbd76e2d662800b34a3c63efcc98ca4c6",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 25119,
+"text": "This Agreement may not be assigned by Broker Dealer without the prior written consent of Issuer and   Distributor, which shall not be unreasonably withheld."
+},
+{
+"category": "Insurance",
+"start": 14085,
+"text": "In those states where Broker Dealer has not obtained an insurance license, Broker Dealer represents and   warrants that: it has entered into an insurance networking agreement with the undersigned duly licensed   insurance affiliate(s) to act on its behalf in the capacity of a licensed insurance agent or agency   (\"Affiliated Agency\")."
+}
+]
+},
+{
+"sha256": "c56352505b46b56b03def5a240fa4bd87d76565de9fee00b59136e6be991176b",
+"split": "dev",
+"spans": []
+},
+{
+"sha256": "c8366d11f3a251c8b0341a4c703e8285cef642b2a11a443870ef3cf6d9fa947b",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 7215,
+"text": "Prior to the earlier of Investor exercising the Option and the expiration of the Option Period, Company will not grant to any Third Party any rights to the Patents or to the Technical Information that extend beyond the expiration of the Option Period."
+},
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 13256,
+"text": "Notwithstanding the foregoing, if Company elects to abandon any patent application, to not pay maintenance fees or annuities to keep a patent in force, or to otherwise take or fail to take any action that will result in a loss of patent rights, Company shall give Investor at least sixty (60) days prior written notice and an opportunity to take over the prosecution of the patent application that would be abandoned and/or pay the fees necessary to keep the patent in force and/or take any other action necessary to avoid the loss of patent rights."
+},
+{
+"category": "Anti-Assignment",
+"start": 10473,
+"text": "Any assignment or agreement or other transaction by Company that fails to be in complete compliance with this Article 3.07 or any other provision of this IP Agreement shall be null and void."
+},
+{
+"category": "Anti-Assignment",
+"start": 22190,
+"text": "Investor will not assign to any Third Party any rights under this IP Agreement not specifically transferable by its terms without the prior written consent of Company, such consent not to be unreasonably withheld."
+},
+{
+"category": "License Grant",
+"start": 4563,
+"text": "Company grants to Investor, for the duration of the Option Period, a worldwide, royalty-free, non-exclusive, irrevocable license (with the right to grant sublicenses to Affiliates) under the Patents to practice the methods therein described and claimed and to make and have made, use, offer to sell, sell and import products made using such methods, and to make Improvements, and to engage in any activity which would give rise to a claim of infringement (direct or indirect or otherwise) of one or more of the Patents in the absence of a license."
+},
+{
+"category": "License Grant",
+"start": 15805,
+"text": "Investor hereby agrees to grant to Company a non-exclusive, irrevocable, royalty-free license under any Joint Improvement and any patent claiming such Joint Improvement solely for use in rare earth mineral processing and rare earth separation."
+},
+{
+"category": "License Grant",
+"start": 14819,
+"text": "Investor hereby agrees to grant to Company a non-exclusive, irrevocable, royalty-free license under any Investor Improvement and any patent claiming such Investor Improvement, solely for use in rare earth mineral processing and rare earth separation, to make and have made, use, offer to sell, sell and import products made using the Investor Improvements."
+},
+{
+"category": "License Grant",
+"start": 6781,
+"text": "If the Option is exercised before the expiration of the Option Period, the license grants set forth in Articles 3.00 and 3.01 will become exclusive to Investor for a perpetual term, shall not be subject to a licensing fee, the granted licenses in favor of the Investor shall be deemed fully paid-up, and the rights granted to Investor under Articles 3.00 and 3.01 shall include the right to grant sublicenses to Third Parties."
+},
+{
+"category": "License Grant",
+"start": 7474,
+"text": "The licenses granted in Articles 3.01 to 3.04 of this IP Agreement are subject to a reserved non-exclusive license in the Company to practice the methods described and claimed in the Patents and to make, have made, use, offer to sell, sell and import rare earth products made using such methods, and to use the Technical Information to practice the methods described and claimed in the Patents for such purposes. Such reserved non-exclusive license shall be solely for use by the Company and its Affiliates and shall not be transferable to any Third Party, except in connection with a merger, consolidation, or the sale or transfer of substantially all of the Company's assets associated with the performance of this IP Agreement."
+},
+{
+"category": "License Grant",
+"start": 5118,
+"text": "Company further grants to Investor, during the duration of the Option Period, a worldwide, royalty-free, non-exclusive, irrevocable license (with the right to grant sublicenses to Affiliates) to use the Technical Information to practice the methods described and claimed in the Patents and to make and have made, use, offer to sell, sell and import products made using the methods, and to make Improvements, and to engage in any activity which would give rise to a claim of infringement (direct or indirect or otherwise) of one or more of the Patents in the absence of a license."
+}
+]
+},
+{
+"sha256": "e335c24cfd77dd661c0c18aa9277ea3f526ac9540b7d3af96ef0deaa0fd2938a",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 19304,
+"text": "Provider may not assign, delegate or otherwise transfer either this Agreement or any of its rights, interests, or obligations hereunder without the prior written approval of Recipient."
+}
+]
+},
+{
+"sha256": "edaae9dbe93477b73c5bf8edbe2fe2f7775af5198cad21d7c9ed5b971b561f4a",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 38275,
+"text": "Neither Party shall assign any of its rights or obligations under this Agreement to any third party directly or indirectly without the prior written consent of the other Party."
+},
+{
+"category": "License Grant",
+"start": 4213,
+"text": "Subject to the terms of this Agreement, subject to Manufacturer meeting EMV's requirements for quality, price and lead- time, EMV hereby grants Manufacturer an exclusive, non-transferable, license (without the right to sublicense) under EMV's Proprietary Rights in the Territory, during the term of this Agreement, to copy the EMV firmware as may be provided by EMV from time to time onto Product units in the manufacturing process at each EMV-approved Manufacturer manufacturing facility."
+},
+{
+"category": "License Grant",
+"start": 3437,
+"text": "Subject to the terms of this Agreement, subject to Manufacturer meeting EMV's requirements for quality, price and lead- time, EMV hereby grants Manufacturer an exclusive, non-transferable, license (without the right to sublicense) under EMV's Proprietary Rights in the Territory, during the term of this Agreement, to use the Specifications solely for the purpose of manufacturing the Products to fulfil Purchase Orders for EMV."
+},
+{
+"category": "Post-Termination Services",
+"start": 30369,
+"text": "Upon the termination of this Agreement by either party:"
+},
+{
+"category": "Post-Termination Services",
+"start": 30906,
+"text": "(iv) within sixty (_60_) business days after the termination of this Agreement, Manufacturer shall prepare all such items in its possession for shipment, as EMV may direct, at EMV's expense."
+},
+{
+"category": "Audit Rights",
+"start": 8966,
+"text": "Upon prior written notice to Manufacturer, and subject to the confidentiality provisions herein, EMV will have the right to perform on-site inspections at Manufacturer's manufacturing facilities and Manufacturer will fully cooperate with EMV in that regard at mutually agreed upon times. If an inspection or test is made on Manufacturer's premises, Manufacturer will provide EMV's inspectors with reasonable assistance at no additional charge. In the event that any on-site inspection of the Products indicates that the Products do not conform to the requirements of this Agreement, Manufacturer will not ship such Products until such nonconformity has been cured and only Products meeting the conformance criteria may be shipped."
+},
+{
+"category": "Audit Rights",
+"start": 8300,
+"text": "Upon prior written notice to Manufacturer, EMV or its authorized representative(s) may conduct spot functional tests of the Products at Manufacturer's facility at which Products are being manufactured during Manufacturer's normal business hours. The parties will mutually agree upon the timing of such investigations, which will be conducted in such a manner as not to unduly interfere with Manufacturer's operations. If any Products fail any part of the test procedure set forth on the Specifications, EMV may require such Products to be rejected, and Manufacturer will promptly take all steps necessary to correct such failures at its expense."
+},
+{
+"category": "Audit Rights",
+"start": 5817,
+"text": "Manufacturer's manufacturing records shall be available to EMV during spot checks and site inspections pursuant to Section 2.4, and upon request to allow EMV to provide such information to certification authorities as may be required."
+}
+]
+},
+{
+"sha256": "17bea1f531d30d456d2df5787dfdf6a44723e822e397b5ad841c4f39cdfca4ef",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 37756,
+"text": "Notwithstanding the foregoing, it shall not be deemed unreasonable for Columbia to withhold consent, to any proposed or attempted assignment (including by merger or sale) by Fleet to a party which is not an Affiliate, if Columbia is not reasonably satisfied that the assignee possesses the management, finances, personnel, capabilities and facilities to perform fully the obligations of Fleet hereunder."
+},
+{
+"category": "Anti-Assignment",
+"start": 36964,
+"text": "Neither party shall, without the prior written consent (not to be unreasonably withheld or delayed) of the other party having been obtained, assign or transfer this Agreement to any person or entity, in whole or in part (and any attempt to do so shall be void), provided that, each party may assign or transfer this Agreement without such consent to any Affiliate or to any successor by merger of such party, or upon a sale or other transfer of all or substantially all of such party's assets or business to which the subject matter of this Agreement pertains, provided that the acquirer of the business confirms to the Supplier in writing its agreement to be bound by all of the terms and conditions of this Agreement and that the assignor shall remain liable for the obligations hereunder."
+},
+{
+"category": "Post-Termination Services",
+"start": 31789,
+"text": "Upon termination of this Agreement, Fleet agrees to perform its obligations under this Agreement until the earlier of [***]."
+},
+{
+"category": "Audit Rights",
+"start": 16363,
+"text": "Columbia or any other person appointed by Columbia shall have the right, in connection with any such audit, to inspect and obtain copies of any records or other documents and materials associated with or related to the manufacture of the Product."
+},
+{
+"category": "Audit Rights",
+"start": 15584,
+"text": "Columbia QA, any other person appointed by Columbia, Columbia's customer, and/or any Regulatory Authority may conduct inspections and audits of Fleet's manufacturing facility, Columbia Equipment, quality control laboratories, and other quality systems relating to the manufacture and storage of the Product according to Columbia's reasonable procedures upon reasonable prior written notice, during normal business hours, provided, however, that Columbia QA, any other person appointed by Columbia and/or any Regulatory Authority may conduct a \"For Cause\" audit during normal business hours upon three (3) business days prior written notice to Fleet."
+},
+{
+"category": "Audit Rights",
+"start": 16234,
+"text": "Any such audit undertaken by Columbia QA or any other person appointed by Columbia shall be at Columbia's sole cost and expense."
+},
+{
+"category": "Insurance",
+"start": 22747,
+"text": "Each party shall maintain such insurance during the Term and thereafter for so long as it customarily maintains insurance for itself for similar products and activities (but in no event less than [***] following termination or expiration)."
+},
+{
+"category": "Insurance",
+"start": 22112,
+"text": "Fleet and Columbia shall maintain comprehensive general liability insurance, including product liability insurance against claims regarding the manufacture of Product under this Agreement and sufficient cover to meet its liabilities under this Agreement in respect of the Columbia Equipment, with insurers having an AM Best rating within the top 2 categories at the time (at the date of this Agreement known as \"superior\" or \"excellent\") or reasonably comparable coverage, in such amounts as it customarily maintains for similar products and activities, but in no event less than [***] per individual claim and [***] in the aggregate."
+}
+]
+},
+{
+"sha256": "0c1d630fd900445bbf248da583ad3dd0c5b051a7f96e574c13839efdd7383490",
+"split": "dev",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 23312,
+"text": "During the term of this Agreement and for a period of one year thereafter, both parties agree not to hire or allow its respective affiliates to hire any employee of the other party, or any person who was an employee of the other party during the previous six months and who was directly involved in the provision of services under this Agreement."
+},
+{
+"category": "Anti-Assignment",
+"start": 3135,
+"text": "(c)    not assign this Agreement or transfer, lease, export or grant a sublicence of the Work to any Person, except as and when authorized to do so by Garman in writing;"
+},
+{
+"category": "Anti-Assignment",
+"start": 2777,
+"text": "Sparkling shall:"
+},
+{
+"category": "Anti-Assignment",
+"start": 25356,
+"text": "Neither party may assign this Agreement or any rights and obligations under this Agreement to any third party without the written consent of the other party."
+},
+{
+"category": "License Grant",
+"start": 19732,
+"text": "Garman hereby grants to Sparkling, a perpetual, fully paid, non-exclusive license entitling Sparkling to use and reproduce the Codes deposited with it pursuant to Section (a) to change, update, add to, or substitute the Codes, the Software or any part thereof, limited to Sparkling's needs for the use and improvement of the Software or Sparkling's operations, provided that Sparkling shall only be entitled to utilize such license if Sparkling terminates this Agreement pursuant to Section 17(c) due to Garman's default, or if Garman ceases to support the Software as required pursuant to this Agreement."
+},
+{
+"category": "License Grant",
+"start": 2225,
+"text": "Garman hereby grants to Sparkling, for the use of Sparkling and affiliated companies of Sparkling operating at Authorized Locations, a non-transferable and non-exclusive licence to use: (i) the Software, safely in executable object code format, at each AS400 at each of the Authorized Locations; and (ii) the Documentation."
+},
+{
+"category": "Source Code Escrow",
+"start": 19467,
+"text": "Sparkling shall not be entitled to make use of the Codes except as provided in Section (b), provided that Sparkling may itself or by retaining independent experts, examine and test the materials for compliance with the obligations of Garman hereunder."
+},
+{
+"category": "Source Code Escrow",
+"start": 19269,
+"text": "The Source Code on each AS400 shall be the most current version of all Codes for all corrections, bug fixes, Improvements and new releases of the Software which are licensed by Sparkling hereunder."
+},
+{
+"category": "Source Code Escrow",
+"start": 17950,
+"text": "Immediately upon execution of this Agreement, Garman shall maintain on each AS400 at an Authorized Location the most current version of:\n\n            (1)   all source code for the Software in machine readable form,                   with user option to print;\n\n            (2)   all program and user documentation in machine readable and                   printed form;\n\n            (3)   all tools such as compilers, assemblers, linkers and editors                   required to make the source code into the functional Software                   operating in accordance with the Specifications as amended                   from time to time;\n\n            (4)   a complete explanation of any procedures that are not standard                   practice, required to create from the source code the                   functional Software; (5) all documentation listing program and                   module inputs and their sources, outputs and their                   destinations, and any other relevant program and module                   documentation,\n\n(collectively, the \"Codes\")."
+},
+{
+"category": "Post-Termination Services",
+"start": 22621,
+"text": "If this Agreement is terminated by Sparkling, due to Garman's default, the license herein granted shall continue, but shall be converted to a perpetual license pursuant to which Sparkling shall not be required to pay any further fees to Garman hereunder, and Garman shall immediately return all fees paid under this Agreement for services\n\n\n\n\n\nnot yet rendered."
+},
+{
+"category": "Warranty Duration",
+"start": 7263,
+"text": "If Garman does not receive notice of any deficiencies within ten (10) business days after the completion of the acceptance period, then Sparkling shall be deemed to have accepted the Software at that Authorized Location."
+},
+{
+"category": "Warranty Duration",
+"start": 5853,
+"text": "For each new Authorized Location, upon written notice by Garman of the completion of the installation of the Software as contracted for in Section 4 including training provided for in Section 5, Sparkling shall operate and test the Software for an acceptance period of 30 business days in accordance with Sparkling's normal operating practices."
+},
+{
+"category": "Warranty Duration",
+"start": 7522,
+"text": "If during the acceptance period described in Section 6, the Software has failed to perform in accordance with the Specifications and Garman has been unable to correct the deficiency within 45 business days of written notice being provided to Garman of such failure then Sparkling shall have the option, exercisable on 15 business days written notice to Garman, in lieu of any other remedy, to reject the Software."
+},
+{
+"category": "Warranty Duration",
+"start": 13257,
+"text": "For the acceptance period and for a period of one year from the Maintenance Commencement Date, and thereafter for as long as the Software is covered by Maintenance Services and is used by Sparkling in accordance with this Agreement, Garman warrants that the Software shall perform in conformance with the Specifications in all material respects."
+}
+]
+},
+{
+"sha256": "64d989b896faeaaf5faa295dff3acce9ce13bf3b8a223b39ec2da903240b25da",
+"split": "test",
+"spans": []
+},
+{
+"sha256": "3bcd68919d852aef771a652fb959f6774a84cef37a1438c685b8e3cd96b486b9",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 1790,
+"text": "The Reseller shall have a right of first refusal to include within this Agreement any additional products developed, manufactured, or sold by the Company following the Effective Date that are not currently included in Exhibit A, and upon the exercise of such right, the term \"Products\" shall be expanded to mean such additional products as well."
+},
+{
+"category": "Anti-Assignment",
+"start": 29367,
+"text": "This Agreement and the rights granted hereunder shall not be assigned, encumbered by security interest or otherwise transferred by the Reseller without the prior written consent of Todos, except for the assignment or transfer of rights to a subsidiary company or an affiliated company."
+},
+{
+"category": "Volume Restriction",
+"start": 12027,
+"text": "Todos shall ship ordered Products to the Reseller within ninety (90) days of Todos's acceptance of the applicable purchase order DAP Reseller's warehouse (Incoterms 2010), provided that Reseller's order for the Products does not deviate from the applicable Forecast by more than ten percent (10%)."
+},
+{
+"category": "License Grant",
+"start": 1449,
+"text": "Subject to the terms and conditions of this Agreement, Todos hereby grants the Reseller a non-sublicensable, non-transferable, exclusive right to distribute and sell the Products to Customers in the Territory; provided, however, that Reseller may sub-license or transfer its distribution rights to a subsidiary or affiliate of the Reseller."
+},
+{
+"category": "License Grant",
+"start": 16905,
+"text": "Subject to the terms and conditions of this Agreement, Todos hereby grants Reseller a limited license to use the Todos name and Todos's trademarks, trade names, service marks, logos and related symbols (the \"Todos Marks\") in the performance of its activities hereunder and in the marketing of the Products in the Territory."
+},
+{
+"category": "Post-Termination Services",
+"start": 13016,
+"text": "During the term and for a period of three (3) years following the termination or expiration of this Agreement, the Reseller shall maintain complete books of accounts and records consistent with sound business and accounting principles and practices consistently applied."
+},
+{
+"category": "Audit Rights",
+"start": 13723,
+"text": "Todos shall have the right to have an inspection and audit of all the relevant accounting and sales books and records of Reseller conducted by an independent auditor reasonably acceptable to both parties"
+},
+{
+"category": "Audit Rights",
+"start": 14385,
+"text": "Todos shall have the right to conduct periodic on-site inspections to ensure the quality control of the cancer screening processes and the Reseller's compliance with Todos's protocols."
+},
+{
+"category": "Warranty Duration",
+"start": 14867,
+"text": "Todos warrants that for a period of one (1) year from the date of delivery of each Product to the Reseller, the Product, except for those components that have a shorter expiration date as set forth on Exhibit A, shall perform substantially in accordance with the Product's documentation and specifications, and shall be free from all defects in materials, manufacture, and workmanship."
+},
+{
+"category": "Insurance",
+"start": 16189,
+"text": "Each party shall carry appropriate and commercially reasonable amounts of insurance adequate for the activities detailed in this Agreement, as well as sufficient levels of all legally mandated insurance, if any."
+}
+]
+},
+{
+"sha256": "215905af08888e2ce4148306ff8e829af51cd17a34c888cbe26037bb59e1580e",
+"split": "test",
+"spans": []
+},
+{
+"sha256": "b3a2f969a3debf4ba466a2cde59c0f21a744a41f95e4715cec354084dd43164b",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 7583,
+"text": "This Agreement shall not be assignable by either party without the prior written consent of the other party."
+}
+]
+},
+{
+"sha256": "8bfbb8ed601688097ffffff9dc9c11bb709e677d2a9fd00ab6f5b5c5daf6f6f5",
+"split": "dev",
+"spans": [
+{
+"category": "Non-Disparagement",
+"start": 1707,
+"text": "In further consideration of this Agreement, XLI shall not in any way disparage the Trademarks, nor any of WCC's parent, subsidiary, or affiliated companies' trademarks or its or their products."
+},
+{
+"category": "License Grant",
+"start": 2384,
+"text": "1.1.2 XLI grants WCC a limited, non-exclusive, royalty-free license to use the registered trademark \"Light Sheets\" during the term of this Agreement in connection with national, regional or local print advertising, together with Internet, television, video and on-site advertising, for WCC and its Event(s) during the term of this Agreement, subject to all of the terms and conditions hereof."
+},
+{
+"category": "License Grant",
+"start": 975,
+"text": "1.1.1 WCC grants a limited, non-exclusive license to XLI to use the West Coast Customs name, image, likeness and signature, including specific West Coast Customs Trademarks (including West Coast Customs logo trademarks and approved West Coast Customs vehicle imagery and trademarks) (collectively the \"Trademarks\") during the term of this Agreement in connection with national, regional or local print advertising, together with Internet, television, video and on-site event advertising, only in connection with the PROMOTION, subject to all of the terms and conditions hereof."
+},
+{
+"category": "Insurance",
+"start": 7647,
+"text": "6.1 Both parties shall at all times while this Agreement is in effect and for one (1) year thereafter, at its expense, carry and maintain, at its own expense, insurance on all its operations necessary to comply with insurance laws as applicable."
+}
+]
+},
+{
+"sha256": "58356a12396d1fac4b19989fe1b0a9f21f8d1a3243f406fe782d154599d63e64",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 17359,
+"text": "If STW exercises its option to produce and transport the CRA water, STW will construct additional facilities or expand existing facilities, as necessary, to be able to produce and transport the CRA water for sale."
+},
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 16082,
+"text": "STW will have one year from completion of the last of the Post-Well Study (ies) completed on the Existing CRA Well or Replacement CRA Well to exercise its option to produce and transport the water produced from the CRA on the Property (\"Option to Produce\"). The AGREEMENT shall thereafter terminate as to both Parties if STW has not exercised its Option to Produce at the expiration of the one-year period unless STW pays as royalty on the first day of each month the sum of Five Hundred and 00/100 Dollars ($500.00) per month. STW shall have no right to maintain this AGREEMENT through payment of such a royalty for any one period greater than three consecutive years."
+},
+{
+"category": "Post-Termination Services",
+"start": 9691,
+"text": "Should COFS unilaterally terminate the provisions of this AGREEMENT related to COFS Property only, with the right to do so beginning on a period beginning no sooner than ninety (90) days following the Post-Well Study (ies), and ending at the one year period following the Post-Well Study (ies), during which STW may exercise its Option to Produce Water, in accordance with Section 15 of this AGREEMENT, COFS shall reimburse STW for 100% of the costs paid by STW up to the point of such termination, pursuant to the AGREEMENT, according to a reasonable accounting schedule of costs prepared by STW and submitted to COFS."
+},
+{
+"category": "Post-Termination Services",
+"start": 4220,
+"text": "Notwithstanding the 30-year term of this agreement, should STW procure sales agreements with customers for a duration of longer than 30 years, STW shall be authorized to maintain and service such contract(s) to the extent of the water volume(s) purchased, and this AGREEMENT shall not terminate during the initial term of any such water supply agreement with a term extending beyond this AGREEMENT."
+},
+{
+"category": "Post-Termination Services",
+"start": 3523,
+"text": "Upon termination of the provisions of this AGREEMENT related to the Property only, STW, or its successors or assigns, shall transfer title of all water conveyance pipelines from the Property to COFS."
+},
+{
+"category": "Audit Rights",
+"start": 12390,
+"text": "allow COFS or its authorized representatives to enter upon the premises at reasonable times to be arranged in advance of entry"
+},
+{
+"category": "Insurance",
+"start": 3723,
+"text": "STW shall administer and provide all necessary and reasonable insurance to insure its activities on the Property in relation to the AGREEMENT and shall list COFS as additional insured."
+},
+{
+"category": "Third Party Beneficiary",
+"start": 24770,
+"text": "Nothing in this AGREEMENT shall be construed to confer any right, privilege or benefit on, or to otherwise create any vested right or third-party beneficiary relationship with any person or entity not a party to the AGREEMENT, unless otherwise provided in this AGREEMENT."
+}
+]
+},
+{
+"sha256": "b700fd09580297d2160086acfea6d5dd834598018ab652f181d972be510b5549",
+"split": "dev",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 7378,
+"text": "In case OntoChem finds a novel and unexpected antiviral use of those Rejected Hit Compounds during this 2-years period, it will notify Anixa about these findings and Anixa has the right of first negotiation during a period of 6 months after this notification."
+},
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 7638,
+"text": "If Anixa decides to not license those uses or compounds for this novel antiviral use, OntoChem is free to develop those molecules further as its own intellectual property without any further restrictions."
+},
+{
+"category": "Anti-Assignment",
+"start": 7864,
+"text": "OntoChem may engage one or more subcontractors to perform its activities under the Research Plan with the prior written approval of Anixa and provided that, with respect to any such subcontractor, OntoChem will (a) be responsible and liable for the performance of such subcontractor and (b) enter into a written agreement (i) consistent with terms and conditions of this Agreement, including with respect to confidentiality and intellectual property, and (ii) prohibiting such subcontractor from further subcontracting. For clarity, vendors where commercial building blocks or compounds will be purchased are nor regarded as subcontractors."
+},
+{
+"category": "Anti-Assignment",
+"start": 38892,
+"text": "Neither Party may assign or otherwise transfer this Agreement (or any of its rights or obligations hereunder) without the prior written consent of the other Party, except that either Party may assign this Agreement without such consent to an entity that acquires all or substantially all of the business or assets of such Party to which this Agreement relates, whether by merger, consolidation, sale of assets or otherwise."
+},
+{
+"category": "Anti-Assignment",
+"start": 39316,
+"text": "Any assignment or transfer of this Agreement in violation of this Section 9.8 will be null and void."
+},
+{
+"category": "Volume Restriction",
+"start": 5851,
+"text": "Within one year following completion of all activities under the Research Plan (the \"Selection Deadline\"), Anixa, in good faith consultation with OntoChem, will have the right to select up to two hundred (200) Hit Compounds (each, a \"Selected Hit Compound\"), by providing OntoChem with written notice of such Selected Hit Compound(s) (the \"Selection Notice\"), and each Selected Hit Compound, along with all Variants of such Selected Hit Compound referenced in the Selection Notice, is hereby designated as a \"Lead Scaffold\" under this Agreement."
+},
+{
+"category": "License Grant",
+"start": 26028,
+"text": "OntoChem hereby grants to Anixa a non-exclusive, fully paid-up, royalty-free, perpetual, irrevocable, transferable, worldwide license (with the right to grant and authorize sublicenses through multiple tiers) under any patents which OntoChem or any of its Affiliates own or control during the term of this Agreement, to make, have made, use, sell, offer for sale and import the Lead Scaffold(s) and products that incorporate compounds from the Lead Scaffold(s)."
+},
+{
+"category": "Post-Termination Services",
+"start": 17114,
+"text": "In addition, if this Agreement is terminated prior to completion of the Research Program, OntoChem will promptly furnish to Anixa any Deliverable or other work product generated to date and not previously provided to Anixa, including work in process."
+},
+{
+"category": "Post-Termination Services",
+"start": 9985,
+"text": "Each Party will retain such records for at least three (3) years following expiration or termination of this Agreement or such longer period as may be required by applicable law or regulation."
+},
+{
+"category": "Audit Rights",
+"start": 9594,
+"text": "Each Party will provide the other Party with the right to inspect such records, and upon request will provide copies of all such records, to the extent reasonably required for the exercise or performance of such other Party's rights or obligations under this Agreement, provided that any information disclosed under this Section 2.7 will be subject to the terms and conditions of Section 5."
+},
+{
+"category": "Audit Rights",
+"start": 14065,
+"text": "These records will be available for inspection during regular business hours upon reasonable notice by Anixa, or its duly authorized representative, at Anixa's expense, for three (3) years following the end of the calendar year in which such expenses are invoiced."
+},
+{
+"category": "Insurance",
+"start": 34093,
+"text": "Each Party will maintain liability insurance, with reputable and financially secure insurance carriers, at levels consistent with industry standards based upon such Party's respective activities and indemnification obligations under this Agreement. Upon request, each Party will furnish to the other Party certificates issued by the applicable insurance company(ies) evidencing such insurance."
+}
+]
+},
+{
+"sha256": "93e278dfb01b1994b76f58b0c46d679979030e7ed3149e212ecc502b50ac7c10",
+"split": "test",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 31766,
+"text": "The Contractor and the Customer will not be allowed to employ employees of the other party, directly or indirectly, for one (1) year from the date the employee has ceased to be employed by the other party."
+},
+{
+"category": "Anti-Assignment",
+"start": 36125,
+"text": "Neither Party shall have the right to assign or otherwise transfer its rights or obligations under this Agreement except with the prior written consent of the other Party, not to be unreasonably withheld or delayed."
+},
+{
+"category": "Post-Termination Services",
+"start": 5616,
+"text": "In the event of termination of this Agreement or a cancellation of a Purchase Order, and/or discontinuance of a Product, or excess materials created by an Engineering Change, Customer agrees to compensate Contractor for unused material inventory which are affected by such termination, cancellation or discontinuance"
+},
+{
+"category": "Audit Rights",
+"start": 14289,
+"text": "Contractor shall permit Customer to audit its quality procedures, upon three (3) business day advance written notice to Contractor and shall provide all assistance which is reasonably necessary for Customer to evaluate the quality of the Products."
+},
+{
+"category": "Warranty Duration",
+"start": 15369,
+"text": "Contractor represents and warrants that, for the Warranty Period, the Products (i) will be free from defects in workmanship, material (only to the same extent as the original manufacturer of the material warrants the Contractor), and manufacture; (ii) will comply the Specifications IPC610.B standard (in all material respects and unless otherwise was instructed by Customer)."
+},
+{
+"category": "Warranty Duration",
+"start": 15246,
+"text": "For the purpose of this Agreement, \"Warranty Period\" shall mean twelve (12) months as of the date of delivery to Customer."
+},
+{
+"category": "Insurance",
+"start": 35721,
+"text": "Customer specifically agrees to maintain insurance coverage for any finished Products or materials which passes to Customer pursuant to this Agreement and which is stored on the premises of Contractor."
+}
+]
+},
+{
+"sha256": "2ab2f2c768a8cd5dab726a17b764a96b49d227350e3a534ae2a1adff914eb38a",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 16439,
+"text": "Except as herein expressly provided, the respective rights and obligations of the Consultant and the Company under this Agreement will not be assignable by either party without the written consent of the other party and will, subject to the foregoing, inure to the benefit of and be binding upon the Consultant and the Company and their permitted successors or assigns."
+}
+]
+},
+{
+"sha256": "1b4a0744754138176a7a3081a9c89a859248df2013a56f6ef13eeccbc264c9a1",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 38484,
+"text": "This Agreement may not be assigned by either party without prior written permission from the other party, which permission shall not be unreasonably withheld or delayed. Any attempt by either party to assign any right, or delegate any duty or obligation which arises under the Agreement without such permission will be voidable."
+},
+{
+"category": "Anti-Assignment",
+"start": 38654,
+"text": "Any attempt by either party to assign any right, or delegate any duty or obligation which arises under the Agreement without such permission will be voidable."
+},
+{
+"category": "Volume Restriction",
+"start": 20674,
+"text": "The total value of the returned Products shall not exceed [*] of the Net Shipments invoiced by NETGEAR for all Products, [*], during the [*] immediately preceding each of the above dates."
+},
+{
+"category": "License Grant",
+"start": 27710,
+"text": "Solely for this purpose, NETGEAR and Bay Networks grant Distributor a non-exclusive, royalty-free, limited right to use the Trademarks."
+},
+{
+"category": "Audit Rights",
+"start": 37693,
+"text": "NETGEAR or its representative, at NETGEAR's cost may review these records during normal business hours for the sole purpose of determining Distributor's compliance with this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 24110,
+"text": "From time to time, but not more than twice per year, NETGEAR may request access to information about the Distributor's business reasonably required to insure that Distributor is in compliance with the terms of this Agreement and the Distributor will grant the right for a NETGEAR representative to visit the Distributor's place of business during normal business hours at a mutually agreed upon time to examine such information."
+},
+{
+"category": "Warranty Duration",
+"start": 16941,
+"text": "Should a Product fail within this warranty period, Distributor shall replace such defective Product from Distributor's inventory and accept return of the failed Product from Distributor's customer."
+},
+{
+"category": "Warranty Duration",
+"start": 16741,
+"text": "NETGEAR warrants to end-user that each item of Hardware will be free from defects in workmanship and materials for its respective warranty period which begins on the date of purchase by the end user. Should a Product fail within this warranty period, Distributor shall replace such defective Product from Distributor's inventory and accept return of the failed Product from Distributor's customer."
+},
+{
+"category": "Warranty Duration",
+"start": 18154,
+"text": "If any item of Software fails to so perform during its warranty period, as the sole remedy NETGEAR of NETGEAR's supplier will at its discretion provide a suitable fix, patch or workaround for the problem which may be included in a future revision of the Software."
+},
+{
+"category": "Warranty Duration",
+"start": 17516,
+"text": "End-users' exclusive remedy is to receive replacement Product from reseller and NETGEAR's sole obligation and liability under this warranty is to issue an off-setting credit to reseller for Product returned by reseller on behalf of its end-user because of defects in workmanship or material."
+},
+{
+"category": "Warranty Duration",
+"start": 17837,
+"text": "NETGEAR warrants to the end-user that each item of Software, as delivered or updated by NETGEAR and properly installed and operated on the Hardware or other equipment it is originally licensed for, will function substantially as described in its then-current user documentation during its respective warranty period."
+},
+{
+"category": "Warranty Duration",
+"start": 20408,
+"text": "Distributor may return previously purchased Products for replacement by an equal or greater value of different Products, under the following conditions:\n\n         a) Distributor may return Products only within the [*] period following [*] of each year."
+},
+{
+"category": "Warranty Duration",
+"start": 16382,
+"text": "NETGEAR reserves the right to change a warranty period for a specific Product but only for orders placed after the effective date of such change, provided that the minimum warranty period for all Products is ninety days, except for those Products specifically identified in the Price List as provided \" AS IS\" with no warranties."
+},
+{
+"category": "Warranty Duration",
+"start": 16129,
+"text": "The warranty period for each Product is specified in the Price List that is in effect on the date NETGEAR receives Distributor's order, and shall apply regardless of any extended warranty period which Distributor may choose to provide to its customers."
+},
+{
+"category": "Insurance",
+"start": 34471,
+"text": "Upon Distributor's written request, NETGEAR will furnish the applicable certificate of insurance."
+},
+{
+"category": "Insurance",
+"start": 34049,
+"text": "NETGEAR, at its expense, agrees to maintain insurance coverage to protect against its liabilities under the Agreement in an amount no less than is reasonable or required by applicable statute."
+},
+{
+"category": "Insurance",
+"start": 34242,
+"text": "This insurance will include (a) worker's compensation insurance, (b) comprehensive general liability insurance, including coverage for product liability, bodily injury and property damage, and (c) automobile liability insurance."
+}
+]
+},
+{
+"sha256": "800a8e3e69cecab83863c1f6ff97587419bd873245d7f98b59e460a747f03228",
+"split": "dev",
+"spans": [
+{
+"category": "License Grant",
+"start": 1509,
+"text": "HDI shall provide the Company with access to, and\n\nthe right to use, a computer system on which the Site will be stored and operated, with a direct Internet connection of shared but greater than T-1 bandwidth, plus capacity to process continuously during burst periods."
+},
+{
+"category": "License Grant",
+"start": 8798,
+"text": "The Company hereby grants to HDI a non-exclusive, limited, non-transferable license to use the Company's \"Deerskin\" trademarks, service\n\n\n\n\n\nmarks, and logos (collectively, \"Marks\") solely for the purpose of carrying out its obligations under this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 4631,
+"text": "HDI's General Manager (as hereinafter defined), may upon no less than thirty (30) days prior written notice to the Company, have the right to inspect the records of the Company's General Manager reasonably related to the calculation of such payments during the Company's normal business hours."
+}
+]
+},
+{
+"sha256": "d83398bc5b3ef6d63a65d50e62cea845861e8aa5c8fac8b1e8b969f9f6699e7b",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 12073,
+"text": "Programmer may not assign this Agreement without the prior written consent of Licensee, which shall not be unreasonably withheld, conditioned, or delayed."
+},
+{
+"category": "License Grant",
+"start": 3263,
+"text": "Programmer shall not separately sell advertising time on the HD2 Channel but may market the WLIB Programs as being rebroadcast on the HD2 Channel."
+}
+]
+},
+{
+"sha256": "2968497b74ed1946495a91d7baa6d62f400ff981f462d6d945f601d8806694ca",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 11266,
+"text": "Licensee may not assign, transfer, pledge, mortgage or otherwise encumber this Agreement or its right to use the Brand (or assume this Agreement in bankruptcy), in whole or in part, without the prior written consent of Licensor in its sole discretion, except for an assignment outside of bankruptcy to a successor organization that is solely the result of a name change by Licensee."
+},
+{
+"category": "License Grant",
+"start": 1498,
+"text": "Subject to the terms and conditions herein, Licensor hereby grants to Licensee a non-exclusive, non- transferable, and (subject to Section 1.2 hereof) non-sublicensable license for the use of the Brand solely for the Permitted Activity."
+}
+]
+},
+{
+"sha256": "d284a337922c82e654949305ddcf3bb76bcfa1759a562a36930724cb02671035",
+"split": "test",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 11356,
+"text": "Both Parties agree that during the Term of this Agreement and for a period of two (2) years following the termination, both Parties will not (i) solicit, encourage, or take any other action, which is intended, directly or indirectly, to induce any employee to terminate his or her employment with a Party; or (ii) interfere in any manner with the contractual or employment relationship between the Parties and any their employees."
+},
+{
+"category": "Anti-Assignment",
+"start": 11958,
+"text": "Any attempted assignment or delegation in violation of this section shall be void."
+},
+{
+"category": "Anti-Assignment",
+"start": 11799,
+"text": "Neither Party may assign, delegate, or transfer this Agreement or any of its rights or duties hereunder, without the prior written consent of the other Party."
+},
+{
+"category": "License Grant",
+"start": 10050,
+"text": "Where appropriate and to the extent required, each party undertakes to grant a royalty free license to the other Party solely for the design and development of product(s) under this Agreement."
+},
+{
+"category": "Post-Termination Services",
+"start": 18578,
+"text": "If the Agreement is terminated, the Parties shall endeavour to ensure that assets contributed by each Party shall, so far as possible, be transferred back to that Party."
+},
+{
+"category": "Insurance",
+"start": 7941,
+"text": "Oak Ridge shall arrange product liability and warranty insurance."
+}
+]
+},
+{
+"sha256": "c00e73fa23804a8ea70f011dfaca0debf75bccdeb375ca864cbf2a36a0ff4ce8",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 5238,
+"text": "This Agreement shall not be assigned by mPhase without the prior          written consent of Lucent."
+}
+]
+},
+{
+"sha256": "88b810fa9527044401daf4620d710ab0077db4a2e866e55a2d9a45d217521ddf",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 28889,
+"text": "Neither this Agreement nor any interest herein may be assigned, in whole or in part, by either party without the prior written consent of the other, which consent shall not be unreasonably withheld or delayed, except that either party may assign its rights and obligations under this Agreement: (a) to an affiliate, division or subsidiary of such party; and/or (b) to any third party that acquires all or substantially all of the stock or assets of such party, whether by asset sale, stock sale, merger or otherwise, and, in any such event such assignee shall assume the transferring party's obligations hereunder."
+},
+{
+"category": "Audit Rights",
+"start": 11006,
+"text": "Within thirty (30) calendar days of the arrival of each lot of API at the manufacturing facility designated by INTERSECT, INTERSECT shall inspect and test each lot of API at its own cost and expense."
+},
+{
+"category": "Warranty Duration",
+"start": 11206,
+"text": "If, upon inspecting and testing the API, INTERSECT determines that a lot of API does not conform to the Product Specifications, then INTERSECT shall, within such thirty (30) day period, give HOVIONE written notice of such non-conformity (setting forth the details of such non-conformity):Unless HOVIONE objects, within 20 working days from the notice by INTERSECT, to the non-conformity INTERSECT will return the non-conforming API to HOVIONE. A"
+},
+{
+"category": "Insurance",
+"start": 23110,
+"text": "During the term of this Agreement and for a period [*] after any expiration or termination of this Agreement, each of INTERSECT and HOVIONE shall maintain in full force and effect a comprehensive general liability insurance policy, including Products Liability coverage, with minimum limits of [*] for bodily injury including death."
+}
+]
+},
+{
+"sha256": "c834764d9aec864afac1c8794a3afdb47fed6d81256548544c47ac63c8ec2cd3",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 30673,
+"text": "if this Agreement is terminated for any reason, Developer shall have the option, but not the obligation to"
+},
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 30827,
+"text": "assume at no cost to Developer, any or all of Distributor's third party agreements (including End-User Agreements) relating to the Products and to receive any and all fees therefrom."
+},
+{
+"category": "Anti-Assignment",
+"start": 36014,
+"text": "This Agreement is not assignable by either party hereto without the prior written consent of the other, except that this Agreement shall be assignable by Developer to an affiliated entity or upon the sale of the fight to license and sublicense the Products to the purchaser of said right."
+},
+{
+"category": "License Grant",
+"start": 1460,
+"text": "Upon the terms and subject to the conditions of this Agreement, Developer hereby grants to Distributor an exclusive, non-transferable fight and license to market and distribute the Products in the Territory."
+},
+{
+"category": "Post-Termination Services",
+"start": 29625,
+"text": "Distributor may continue running the Products solely for purposes of providing maintenance to End-Users granted licenses pursuant to an End-User License Agreement prior to termination."
+},
+{
+"category": "Audit Rights",
+"start": 19376,
+"text": "Upon reasonable notice to Distributor, Distributor shall make such books and records available to Developer, at Distributor's place of business during normal business hours, to audit the payments being made by Distributor hereunder."
+},
+{
+"category": "Warranty Duration",
+"start": 23920,
+"text": "For ninety (90) days after delivery of a Product to Distributor, Developer warrants that media upon which the Products are delivered shall be of good quality and workmanship."
+}
+]
+},
+{
+"sha256": "a89d914772be939230b36e8203170c5cff90b598ce640e6b11d5d49b191c7c1f",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 11016,
+"text": "This Agreement may not be assigned without the prior written consent of the other Party hereto."
+}
+]
+},
+{
+"sha256": "2e450b492547179d245558bc0209d8490ad9f4f152778271f80809784f79995e",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 25165,
+"text": "In the event of the merger or consolidation of Company with any other entity, Pey Dirt shall have the right to terminate the Contract Period by so notifying Company in writing on or before sixty (60) days after Pey Dirt has received notice of such merger or consolidation."
+},
+{
+"category": "Anti-Assignment",
+"start": 24999,
+"text": "The rights granted Company hereunder shall be used only by it and shall not, without the prior written consent of Pey Dirt, be transferred or assigned to any other."
+},
+{
+"category": "Volume Restriction",
+"start": 3583,
+"text": "Anything herein to the contrary notwithstanding, Company shall not have the right to distribute photographs of Manning which are larger than 5\" x 7\"."
+},
+{
+"category": "License Grant",
+"start": 2453,
+"text": "Pey Dirt grants to Company the exclusive right and license to use Manning Identification within the Contract Territory during the Contract Period in connection with the advertisement and promotion by Company of Products in television, radio, print and point of purchase."
+},
+{
+"category": "License Grant",
+"start": 12513,
+"text": "Upon registration of any such trademark, Pey Dirt shall grant to Company a license for the use of such registered trademark on or in connection with the advertisement, promotion and sale of Endorsed Products, which license shall be coextensive and coterminous with the rights granted thereunder with respect to Manning Identification and shall require no increase in the payments set forth but shall contain such additional provisions as Pey Dirt reasonably believes are necessary for the protection of such trademark registered in the name of Manning or Pey Dirt."
+},
+{
+"category": "License Grant",
+"start": 2725,
+"text": "Pey Dirt also grants to Company, subject to all of the terms and conditions herein, the non-exclusive right to use the Manning Identification in connection with certain merchandise that may be featured on the back panel of the Endorsed Products packaging, said merchandise to be subject to Pey Dirt's sole and exclusive discretion and approval."
+},
+{
+"category": "Post-Termination Services",
+"start": 20666,
+"text": "Any Endorsed Products that may have been manufactured by or for Company prior to the termination or expiration of the Contract Period may be sold by Company during the ninety (90) day period next following the date of termination or expiration; provided, however, that Company shall have no such rights unless (a) Company is not in default of any of its obligations hereunder on the date of termination or expiration, (b) within fifteen (15) days after the date of termination or expiration, Company shall furnish to Pey Dirt a written statement of the number and description of Endorsed Products actually in stock on the date of termination or expiration, (c) the quantity of Endorsed Products in stock on the date of termination or expiration is not in excess of a reasonable inventory based upon Company's selling requirements of Endorsed Products during the Contract Period, (d) Company shall continue to pay to Pey Dirt with respect to such sales a royalty at the rates specified herein, and (e) royalties payable pursuant to this section shall be paid within thirty (30) days following the end of each calendar month with respect\n\n\n\n\n\nto shipments made during such month."
+},
+{
+"category": "Audit Rights",
+"start": 10363,
+"text": "Pey Dirt, or its representatives, shall, upon two weeks' written notice, have the right at all reasonable times (prior to the expiration of two (2) years after the termination of the Contract Period) to inspect and make copies of the books and records of Company insofar as they shall relate to the computation of royalties to be paid to Pey Dirt hereunder and the shipment of Endorsed Products pursuant to this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 10787,
+"text": "In the event that any such inspections show an underreporting and underpayment in excess of five percent (5%) for any twelve (12) month period, then Company shall pay the cost of such examination."
+},
+{
+"category": "Insurance",
+"start": 23143,
+"text": "Company agrees to provide and maintain, at its own expense, general liability insurance and product liability insurance with limits no less than $3,000,000 and within thirty (30) days from the date hereof, Company will submit to Pey Dirt a fully paid policy or certificate of insurance naming Pey Dirt, Pey Dirt's agent and Manning as additional insured parties, requiring that the insurer shall not terminate or materially modify such without written notice to Pey Dirt at least twenty (20) days in advance thereof."
+}
+]
+},
+{
+"sha256": "8c0683c882687f9e6ba6241a62fd38f0327ba044d97f6020812b41662255b5ce",
+"split": "test",
+"spans": [
+{
+"category": "Volume Restriction",
+"start": 5980,
+"text": "For the amount of electricity generated up to 800 million KWH after the project is put into operation, it shall be charged of the energy saving service fee at 0.40 RMB/KWH."
+},
+{
+"category": "Volume Restriction",
+"start": 6153,
+"text": "After 800 million KWH, it shall be charged energy saving service fee with the rate of 0.20 RMB/KWH."
+}
+]
+},
+{
+"sha256": "6fedeb5bf615d4fb66911bb8e92299535ee320b2f913aa3acd8dabf6c90df986",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 24155,
+"text": "Neither Party may assign (voluntarily, by operation of law, or otherwise) this Agreement or any rights or obligations under this Agreement without the other Party's prior written consent, which shall not be unreasonably withheld, provided however, that either Party may assign this Agreement without approval or consent to any affiliate or purchaser of all or substantially all of said Party's assets related to the subject matter of this Agreement or to any successor by way of merger, stock sale, consolidation or similar transaction. Any attempted assignment other than in accordance herewith will be void."
+},
+{
+"category": "Anti-Assignment",
+"start": 7453,
+"text": "Customer will not modify, translate, alter, tamper with, repair, or otherwise create derivative works of any software included in any Service; reverse engineer, disassemble, or decompile any software or Service or apply any other process or procedure to derive source code of any software included in any Service; or resell, transfer, assign, or use as a service bureau any Service"
+},
+{
+"category": "Anti-Assignment",
+"start": 7285,
+"text": "Customer agrees that it will not transfer or (unless expressly and specifically approved by Kubient in advance and in writing) allow third-party access to the Service"
+},
+{
+"category": "License Grant",
+"start": 1734,
+"text": "In the event Customer shall utilize Kubient's ad serving technology as part of the Services, Kubient hereby grants to Customer a limited, royalty-free, non-exclusive, non-transferable, non-assignable, without right of sublicense, revocable license to access, participate in and use to the full extent the Auction Platform as hosted by Kubient, for the purpose of serving Inventory at Target Demand (\"\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\u202f\")."
+}
+]
+},
+{
+"sha256": "a98e1239e03d1dfb34c31eb10d553e43c43b85a8f17434561de1b05a73654cde",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 23092,
+"text": "Neither  NETTAXI  or  SpinRecords.com shall assign its              ---------- respective  rights  or delegate its obligations hereunder, either in whole or in part,  whether  by  operation  of  law  or  otherwise, without the prior written consent  of  the other party. Any attempted assignment or delegation without the other  party's  written  consent  will  be  void."
+},
+{
+"category": "License Grant",
+"start": 7117,
+"text": "NETTAXI hereby grants to              ----------------------------------------- SpinRecords.com  a non-exclusive, worldwide, nontransferable, revocable, royalty free  license to use the NETTAXI Brand Features as the same may be modified from time  to  time  for  the  purposes  of  this  Agreement"
+},
+{
+"category": "License Grant",
+"start": 7474,
+"text": "SpinRecords.com hereby              ------------------------------------------- grants  NETTAXI  a  nonexclusive, worldwide, nontransferable, revocable, royalty free  license  to display and distribute the, and make derivative works from the SpinRecords.com  Brand  Features  and  any  enhancements,  modifications  or improvements  thereto  as  necessary  to  carry out the terms of this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 41992,
+"text": "Upon  reasonable  prior  notice,   NETTAXI  will  have  the  right, exercisable  not more  than  once  every  twelve  (12)  months,  to  appoint  an independent   accounting   firm  or  other  agent   reasonably   acceptable   to SpinRecords.com,  at  NETTAXI'S  expense,  to examine  such  books,  records and accounts  during  SpinRecords.com's  normal business hours to verify the amounts due by  SpinRecords.com  to  NETTAXI  herein,  subject  execution  of  NETTAXI's standard  confidentiality  agreement by the accounting firm or agent;  provided, however,  that  execution of such  agreement  will not  preclude  such firm from reporting  its  results  to  NETTAXI."
+},
+{
+"category": "Audit Rights",
+"start": 40400,
+"text": "Upon reasonable notice of not less than seven (7) business  days,  but in no event more than once per year (unless the immediately preceding  audit  showed a material underpayment), NETTAXI shall have the right, subject  to  suitable  confidentiality  measures,  to  cause  a certified public accountant  to  inspect those portions of the books of account and records which relate  to  the royalties owed NETTAXI, to confirm that the correct amount owing NETTAXI  under this Agreement has been paid."
+}
+]
+},
+{
+"sha256": "60239701cac9b0eae2de8ba7bded280c3ebb716d853d28f6a96c8d26a0d9c100",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 7079,
+"text": "This Agreement may not be assigned by either party without the prior written consent of the other party."
+}
+]
+},
+{
+"sha256": "7c2390dde1298f7b6d6640069fd955d5dc762d409802e66e88bee173d8fc6843",
+"split": "dev",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 25311,
+"text": "During the term of employment and for one (1) year thereafter, the Executive will not directly or indirectly, either themselves or through others, encourage or solicit any employee of the Company to leave the Company for any reason. This obligation shall not affect any responsibility the Executive has as an employee of the Company with respect to the bona fide hiring and firing of Company personnel."
+},
+{
+"category": "Non-Disparagement",
+"start": 21363,
+"text": "makes any statement or other form of communication that disparages or undermines the goodwill or reputation of any Group Company."
+},
+{
+"category": "Non-Disparagement",
+"start": 19989,
+"text": "The Company may terminate the Executive's employment under this Agreement with immediate effect without notice and with no liability to make any further payment to the Executive (other than in respect of amounts accrued at the Termination Date) if in the reasonable opinion of the Company the Executive:"
+},
+{
+"category": "Joint Ip Ownership",
+"start": 16945,
+"text": "To the extent that the Company IP does not vest automatically in the Company the Executive hereby assigns all right, title and interest in the Company IP to the Company with full title guarantee by way of a present assignment of all future rights and shall otherwise hold them on trust for the Company."
+}
+]
+},
+{
+"sha256": "9209a2b3aa2863eeb83f5547c29cccf763970a3d33598a722b9e16549b4a26c9",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 30351,
+"text": "This Agreement is binding upon each party's assigns, transferees and successors; provided that no party may assign or otherwise transfer, by operation of law or otherwise, this Agreement in whole or in part, without the other party's prior written consent."
+},
+{
+"category": "Volume Restriction",
+"start": 12897,
+"text": "During the Term, for the activities described in this Agreement, IMNTV hereby grants Distributor non-exclusive rights and licenses necessary within the Territory to: (a) copy, store digitally, host and stream the Programming; (b) publicly perform, publicly display, electronically transmit, distribute and broadcast the Programming; (c) promote the Programming and use IMNTV Marks for Distributor's promotion of the Programming as activities described in Section 2.4 above; (d) archive the Programming on Distributor's servers; (e) encode, copy, and create continuous Programming excerpts of up to sixty (60) seconds and transmit, publicly perform, distribute, and redistribute such excerpts to"
+},
+{
+"category": "License Grant",
+"start": 12897,
+"text": "During the Term, for the activities described in this Agreement, IMNTV hereby grants Distributor non-exclusive rights and licenses necessary within the Territory to: (a) copy, store digitally, host and stream the Programming; (b) publicly perform, publicly display, electronically transmit, distribute and broadcast the Programming; (c) promote the Programming and use IMNTV Marks for Distributor's promotion of the Programming as activities described in Section 2.4 above; (d) archive the Programming on Distributor's servers; (e) encode, copy, and create continuous Programming excerpts of up to sixty (60) seconds and transmit, publicly perform, distribute, and redistribute such excerpts to end users via the Distributor's Portal for marketing purposes only(f) deep link to the Programming."
+},
+{
+"category": "Post-Termination Services",
+"start": 23322,
+"text": "In the event that Distributor terminates this Agreement pursuant to either Section 7.2 or 7.3 above, Distributor will notify Subscribers that the Programming is no longer available."
+}
+]
+},
+{
+"sha256": "7e80b5dd1216b8655da4c3fd44a2adae9ea0bcc7d3046e12b4c578f46b864f8a",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 11785,
+"text": "Otherwise, Shipper shall not assign this Agreement or any of its rights hereunder, except in accord with Article III, Section 11 of the General Terms and Conditions of Transporter's FERC Gas Tariff."
+},
+{
+"category": "Volume Restriction",
+"start": 1293,
+"text": "ransporter agrees to accept and receive daily on a firm basis, at the Point(s) of Receipt from Shipper or for Shipper's account such quantity of gas as Shipper makes available up to the Transportation Quantity, and to deliver to or for the account of Shipper to the Point(s) of Delivery an Equivalent Quantity of gas."
+},
+{
+"category": "Volume Restriction",
+"start": 639,
+"text": "TRANSPORTATION QUANTITY - shall mean the maximum daily quantity of gas which Transporter agrees to receive and transport on a firm basis, subject to Article II herein, for the account of Shipper hereunder on each day during each year during the term hereof, which shall be 51,000 dekatherms."
+}
+]
+},
+{
+"sha256": "b4322d0d017a7c697dee87ca9b3d5aa963c4b5ca6f8b136c583fcc87e5f0e5c4",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 6694,
+"text": "Upon  termination,  ENVISION shall have eighteen (18) months to exhaust          any  inventories,  packaging  and  advertising  materials  bearing  the          \"SierraSil\"  trademark  and SIERRA  shall have first option to buy back          any inventory at ENVISION's net purchase price."
+},
+{
+"category": "Anti-Assignment",
+"start": 14128,
+"text": "Any other assignment          by the parties, requires the prior written consent of the other Party."
+},
+{
+"category": "License Grant",
+"start": 6437,
+"text": "This          Agreement  grants  ENVISION a  non-exclusive  and  non-royalty  bearing          license to use the mark  \"SierraSil\"."
+},
+{
+"category": "License Grant",
+"start": 5978,
+"text": "SIERRA  hereby  grants  ENVISION an          exclusive,  royalty-free  sub-license of  the Product's future patents,          and patent  applications  to distribute,  sell  and market the Finished          Product."
+},
+{
+"category": "Post-Termination Services",
+"start": 6694,
+"text": "Upon  termination,  ENVISION shall have eighteen (18) months to exhaust          any  inventories,  packaging  and  advertising  materials  bearing  the          \"SierraSil\"  trademark  and SIERRA  shall have first option to buy back          any inventory at ENVISION's net purchase pric"
+},
+{
+"category": "Insurance",
+"start": 9239,
+"text": "ENVISION  warrants  that it          carries  general  liability  insurance of $1 million per occurrence and          product liability  insurance of not less than $2 million per occurrence          and that, upon execution of this  Agreement,  it will name SIERRA as an          additional insured on such policies."
+},
+{
+"category": "Insurance",
+"start": 7829,
+"text": "SIERRA  warrants  that it carries  general  liability  insurance of not          less than $2 million  per occurrence and product liability insurance of          not less than $5 million  per occurrence  and that,  upon the execution          of this Agreement,  it  will name ENVISION as an additional  insured on          such policies."
+}
+]
+},
+{
+"sha256": "98ba454bb3ccef1b7300bb7af2c43a7719eda9cb4e83f7c5d14578d32f8c5695",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 17341,
+"text": "The rights and obligations provided by this Agreement shall not be assignable by any Party."
+}
+]
+},
+{
+"sha256": "53c391863c306a2343f40af3d387d0e1559bf5bf534a0bab4401cc8608c65815",
+"split": "dev",
+"spans": [
+{
+"category": "License Grant",
+"start": 5740,
+"text": "Subject to the terms of this Agreement, Company grants Reseller the right to use and display the Company trademarks, tradenames and other designations of source, and proprietary notices, slogans, designs and distinct advertising as may appear on any documentation or other material with respect to Product (\"Marks\") with prior approval, that will not be unreasonable withheld."
+},
+{
+"category": "Post-Termination Services",
+"start": 4065,
+"text": "During the Term hereof and for a period of six (6) months following the termination of this Agreement or the discontinuation of any of the Company Products, (i) the Reseller shall have the exclusive right to commission for any Registered Referrals, (ii) the Company shall not market, promote, sell, or distribute Company Products or solicit or procure orders for the Company Products, or for any product(s) or service(s) similar to the Company Products, in the Territory other than through the Reseller and pursuant to this Agreement, except with the prior written consent of the Reseller, and (iii) without limitation to the foregoing, the Company shall not, directly or through other parties (whether agents, representatives, intermediaries, resellers or other parties), market, promote, sell, distribute, solicit or procure orders to any existing or prospective customer of the Reseller."
+}
+]
+},
+{
+"sha256": "df60e354f88a3b0120135e0886e3c6ff141309d8a0c253c0ac4c5a5b9ed50ce6",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 8089,
+"text": "This Limited Power of Attorney shall bind and benefit the respective successors and assigns of the Adviser and FASC; provided, however, that FASC shall have no power or authority hereunder to appoint a successor or substitute attorney in fact for the Adviser or any Fund."
+}
+]
+},
+{
+"sha256": "01a6a01aef555c3b1cf58d562a6a6970c91beb1cca066424ef8c1a962a047735",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 8777,
+"text": "Any attempt to assign without the other party's consent will be null and void and will afford the non-assigning  party the right to immediately cancel and terminate this Agreement."
+},
+{
+"category": "Anti-Assignment",
+"start": 8747,
+"text": "not be unreasonably withheld."
+},
+{
+"category": "Anti-Assignment",
+"start": 7694,
+"text": "Neither party may assign its rights or powers under this Agreement without the express written consent of the other, which consent shall"
+},
+{
+"category": "License Grant",
+"start": 3712,
+"text": "Each party shall have a non-exclusive, royalty free, non-transferable license to use the name, logo, any item used in connection with that  name or logo, and the registered symbols and trademarks of the other party (the \"Trademarks\") only for the purposes set forth in this Agreement."
+},
+{
+"category": "Insurance",
+"start": 7982,
+"text": "CGL coverages shall be written on ISO occurrence form CG 00 01 or a substitute form providing equivalent coverage and shall cover  liabilities arising from events, premises, operations, independent contractors, products-completed operations, personal injury and  advertising injury, and liability assumed under an insured contract."
+},
+{
+"category": "Insurance",
+"start": 8314,
+"text": "Subaru of America, Inc., its parent and subsidiaries shall be included as  additional insureds under the CGL using ISO additional insured endorsement CG 20 10 or a substitute providing equivalent coverage."
+},
+{
+"category": "Insurance",
+"start": 7856,
+"text": "Vendor shall maintain commercial general liability (CGL) insurance with a limit of not less than $1 million each occurrence."
+},
+{
+"category": "Insurance",
+"start": 6135,
+"text": "Vendor shall maintain insurance for not less than the following limits and coverage with duly licensed insurance companies having an A.M.  Best rating of A-, X or better."
+}
+]
+},
+{
+"sha256": "d74ebaf7b1969b0cf8eb44f7a0384e3083e9d99b08f38c593fc6fe626c1cc7c4",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 45554,
+"text": "This Agreement may be assigned or otherwise transferred, by operation of law or otherwise without the express written consent of PlanetCAD and Dassault Systemes, but in such event the assigning Party shall give notice to the non-assigning Party and the non-assigning Party shall have the right to terminate this Agreement within the 30-day period following receipt of such notice."
+},
+{
+"category": "Anti-Assignment",
+"start": 46005,
+"text": "Either party may assign or otherwise transfer all or part of this Agreement to any of its Affiliates, and for as long as it remains an Affiliate; provided that no such assignment shall relieve a party of any of its obligations under this Agreement."
+},
+{
+"category": "Joint Ip Ownership",
+"start": 12462,
+"text": "The parties hereby acknowledge and agree that any and all rights to Know-How developed or shared under this Agreement by either party shall be jointly owned by the parties and may be used by either party in the operation of their respective businesses during and following termination of this Agreement."
+},
+{
+"category": "License Grant",
+"start": 10576,
+"text": "PlanetCAD hereby grants to Dassault Systemes a fully-paid, non-exclusive, worldwide, revocable limited license to the Server Software and Infrastructure for the sole purpose of (i) hosting the Co-Branded Service and (ii) fulfilling its"
+},
+{
+"category": "License Grant",
+"start": 11815,
+"text": "On or before the Launch Date, each party shall grant the other party a non-exclusive, non-transferable, revocable right to use their approved Marks, for the sole purpose of advertising, marketing, promotion and sale of the Co-Branded Service."
+},
+{
+"category": "License Grant",
+"start": 10858,
+"text": "obligations under this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 23849,
+"text": "During such two-year period, and upon reasonable notice to the Billing Party, the Non-Billing Party shall have the right to have an audit conducted through a licensed independent accounting firm, of any billings, collections, and taxes on such itemized statement, and to examine the records and books of account of the Billing Party in connection therewith."
+},
+{
+"category": "Audit Rights",
+"start": 24433,
+"text": "Any audit conducted pursuant to this Section 5.7  [Records -] shall not be conducted in such a manner as to unreasonably interfere with the Non-Billing Party's operations and in no event shall an audit be conducted more frequently than once each year."
+}
+]
+},
+{
+"sha256": "faa9e354038e87c4e00f17d587da7c2c7d915e7fd6911e9506c6620686ff8221",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 33787,
+"text": "This  Agreement  is binding  upon and enures to the  benefit of the  parties and their  respective  successors and assigns,  and no party shall have the right to assign its rights  hereunder or any interest  herein  without the prior  written consent of the other parties."
+}
+]
+},
+{
+"sha256": "0e03737ee6eafee156bb168e59f3134ba959e8e5f38ef4b5548a62798caf3174",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 20579,
+"text": "Neither Party shall be entitled to assign any of its rights or duties      hereunder to any third parties without a written consent of the other Party      thereto."
+},
+{
+"category": "Volume Restriction",
+"start": 14631,
+"text": "The Company shall have a right to deliver Commodity to the Buyer with a      permissible +/-5% deviation from the number of batches of Commodit"
+}
+]
+},
+{
+"sha256": "f430f627738934e99e4ef645a86b95ed73b39f8c586b3c754a56400783256792",
+"split": "dev",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 25919,
+"text": "If COMPANY proposes to sell any equity securities or securities that are convertible into equity securities of COMPANY (collectively, \"Equity Securities\") in any new round of financing, then COMPANY shall offer JHU and/or its Assignee (as defined below) an opportunity to purchase either: (i) up to that portion of the Equity Securities that equals JHU's then current, fully-diluted percentage ownership interest in COMPANY, or (ii) if the percentage offered for sale by COMPANY is less, then up to five percent (5%) of the Equity Securities offered for sale."
+},
+{
+"category": "Anti-Assignment",
+"start": 4536,
+"text": "Company shall not sublicense to others under this Agreement, nor extend the rights granted hereunder to any affiliated company."
+},
+{
+"category": "Anti-Assignment",
+"start": 14426,
+"text": "This Agreement is binding upon and shall inure to the benefit of JHU, its successors and assignees and shall not be assignable to another party, except that the Company shall have the right to assign this Agreement to another party in the case of the sale or transfer by the Company of all, or substantially all, of its assets relating to the LICENSED PRODUCT(S), LICENSED SERVICE(S) or PATENT RIGHT(S), to that party."
+},
+{
+"category": "License Grant",
+"start": 4120,
+"text": "Subject to the terms and conditions of this Agreement and to non-exclusive license agreements executed prior to the EFFECTIVE DATE, JHU hereby grants to the Company a non-exclusive, non-transferable license to make, have made, import, offer for sale and sell the LICENSED PRODUCT(S) and the LICENSED SERVICE(S) in the United States and worldwide under the PATENT RIGHT(S) in the LICENSED FIELD."
+},
+{
+"category": "Audit Rights",
+"start": 14321,
+"text": "JHU shall have the right to audit any and all Company records related to this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 7526,
+"text": "The Company shall make and retain, for a period of three (3) years following the period of each report required by Paragraph 4.4, true and accurate records, files and books of account containing all the data reasonably required for the full computation and verification of sales and other information required in Paragraph 4.4."
+},
+{
+"category": "Audit Rights",
+"start": 7968,
+"text": "The Company shall permit the inspection and copying of such records, files and books of account by JHU or its agents during regular business hours upon ten (10) business days' written notice to the Company."
+},
+{
+"category": "Insurance",
+"start": 20698,
+"text": "Upon JHU's request, Company will furnish JHU with a Certificate of Insurance of each product liability insurance policy obtained."
+},
+{
+"category": "Insurance",
+"start": 20211,
+"text": "Prior to first commercial sale of any LICENSED PRODUCT(S) or LICENSED SERVICE(S) as the case may be in any particular country, Company shall establish and maintain, in each country in which Company shall sell LICENSED PRODUCT(S) or LICENSED SERVICE(S), product liability or other appropriate insurance coverage appropriate to the risks involved in marketing LICENSED PRODUCT(S) and/or LICENSED SERVICE(S) and will annually present evidence to JHU that such coverage is being maintained"
+},
+{
+"category": "Insurance",
+"start": 20828,
+"text": "JHU shall be listed as an additional insured in Company's said insurance policies"
+}
+]
+},
+{
+"sha256": "8107dbee4c50a6f200875fac0c8870cf33afbc7dbf018ebcda2167a43288db07",
+"split": "dev",
+"spans": [
+{
+"category": "Non-Disparagement",
+"start": 5405,
+"text": "Distributor shall not do anything which is contrary to or which in Erchonia's reasonable business judgment is harmful to its honor, goodwill or reputation."
+},
+{
+"category": "Anti-Assignment",
+"start": 18171,
+"text": "Erchonia may not assign any duties or obligations arising under this Agreement, except to a successor who acquires substantially all of the assets of Erchonia."
+},
+{
+"category": "Anti-Assignment",
+"start": 17724,
+"text": "Distributor may not assign to any person any duties or obligations arising under this Agreement without Erchonia's prior written consent (which consent may be withheld in Erchonia's sole discretion)."
+},
+{
+"category": "License Grant",
+"start": 13648,
+"text": "During the term of this Agreement, Erchonia grants Distributor a non-exclusive, non-transferable license to use the Trademarks for advertising and promotion of Products."
+},
+{
+"category": "License Grant",
+"start": 1413,
+"text": "Distributor shall only distribute or sell the Products to customers who are licensed health care professionals and meet the other requirements set forth in Exhibit B."
+},
+{
+"category": "License Grant",
+"start": 4753,
+"text": "Distributor shall not sell or export the Products outside the United States without prior written consent of Erchonia."
+},
+{
+"category": "License Grant",
+"start": 1112,
+"text": "Subject to the terms set forth in this agreement, Erchonia grants Distributor the exclusive, non- transferable right and license to promote, distribute and sell the Products identified in Exhibit A to those type of customer specified in Exhibit B and only within the Territory specified in Exhibit B."
+},
+{
+"category": "Audit Rights",
+"start": 3586,
+"text": "All such information shall be available for inspection by Erchonia, upon reasonable notice."
+}
+]
+},
+{
+"sha256": "c6d3bd7a840671da319819fad0b8c1cc1545ab83ddcf9016c7ce3aaf2b52c4de",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 10284,
+"text": "TKCI will have First Right of Refusal with regard to any sale or disposition of any part or the whole of companies or projects developed in relationship with this alliance."
+}
+]
+},
+{
+"sha256": "4d9af82e13bc95c4459e66c7d19439753237bc89e6e4bf10819aedcc4018534f",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 5201,
+"text": "Unless otherwise provided herein, Service Recipient shall not assign or transfer any rights or obligations hereunder to any third party without the prior written consent of Service Provider. Service Provider may assign or transfer its rights and obligations hereunder to any third party in connection with, among other things, equity restructuring or business restructuring, without the consent of Service Recipient."
+}
+]
+},
+{
+"sha256": "70d818aaac809a4ea97f778473b7235a9601f93c191c8a110595fc360aacb5f9",
+"split": "dev",
+"spans": [
+{
+"category": "Post-Termination Services",
+"start": 7972,
+"text": "Turpin shall  deliver to the Company all Work      Product and Company  Property,  including all originals and copies thereof,      in Turpin's possession and/or control,  at the request of the Company,  or,      in the  absence  of  such a  request,  upon  the  termination  of  Turpin's      employment with the Company."
+}
+]
+},
+{
+"sha256": "7863e8bf7aaff7ae207d0864a7a7066e1b7ad6a309117538ee2db1d9b4137bbb",
+"split": "dev",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 34212,
+"text": "Each Party agrees that during the term of this Agreement and for a period of twelve (12) consecutive months thereafter they shall not, directly, solicit, engage, compensate, induce in any way or hire for employment or other representation, any officer, employee, consultant or other representative employed or retained by the other Party or assist any other person or entity to do any of the foregoing."
+},
+{
+"category": "Anti-Assignment",
+"start": 30315,
+"text": "Neither Party may assign this Agreement or otherwise transfer in any way any of the rights and obligations arising out of this Agreement without the prior written consent of the other Party."
+},
+{
+"category": "Anti-Assignment",
+"start": 31015,
+"text": "Any attempted assignment or delegation without such prior written consent, except as expressly set forth herein, will be void, or at the non-assigning Party's sole discretion, may be treated as fully binding upon and in force and effect against any such successor or assign."
+},
+{
+"category": "License Grant",
+"start": 1068,
+"text": "Under the terms and conditions of this Agreement, VOTOCAST hereby grants to Licensee a nonexclusive, nontransferable license, to access the Services and provide Licensee's users (\"Licensee Users\") with access to the Services"
+},
+{
+"category": "License Grant",
+"start": 13537,
+"text": "Licensee hereby grants to VOTOCAST a non-exclusive, worldwide, royalty-free license during the term of this Agreement to edit, modify. adapt. translate, exhibit, publish, transmit, participate in the transfer of, reproduce, create derivative works from, distribute, perform, display and otherwise use Licensee Content as necessary to render Services to Licensee under this Agreement."
+}
+]
+},
+{
+"sha256": "d227de8dd0e5e03ed4b7dee2b451f01aa6ea195295539ab6453cb220acb6a930",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 22142,
+"text": "Neither Party shall assign, pledge or otherwise transfer any of its rights, interest or obligations hereunder, whether by operation of law or otherwise, without the prior express written consent of the other Party."
+},
+{
+"category": "Volume Restriction",
+"start": 10024,
+"text": "In addition to any other responsibilities stated in this Agreement, Company will: (a) Provide, at Distributor's reasonable request and without charge, up to 10 hours of training with regard to any characteristics of the Products that Distributor deems reasonably necessary for Distributor and its employees and agents to fulfill the purposes of Distributor's appointment,"
+},
+{
+"category": "Post-Termination Services",
+"start": 16158,
+"text": "In the event that this Agreement is terminated or expires on its own terms, Company shall have no further responsibilities to Distributor except that in the event the Agreement terminates for any reason other than a breach hereof by Distributor, Company shall be obligated to process orders accepted by Company prior to the effective date of such termination or expiration or within Ninety (90) days thereafter."
+},
+{
+"category": "Warranty Duration",
+"start": 6837,
+"text": "Within Seven (7) days of receipt of such Products, Distributor will notify Company of any shortages, defects, non-conformance, and Company will promptly replace such Products free of charge."
+}
+]
+},
+{
+"sha256": "4928e56782c0c6c8d589f9ceb019dc418e38b7b324be28f49a20a81b03d1eaa7",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 6943,
+"text": "This Agreement may not be assigned by Tickets without MP3.com's written consent, which shall be promptly granted or denied and not unreasonably withheld, except that Tickets may assign this Agreement without MP3.com's consent if another entity acquires substantially all the assets of Tickets."
+}
+]
+},
+{
+"sha256": "e40e805afe1baf5218409bb2c0fa1bfb0b04a422757a5d6d312ebed0beed515a",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 28845,
+"text": "This IP Agreement will be binding upon and inure to the benefit of the Parties hereto and their respective successors and  permitted assigns, but will not be assignable or delegable by any Party without the prior written consent of the other Party."
+},
+{
+"category": "Anti-Assignment",
+"start": 29392,
+"text": "Any attempted transfer in contravention of this Section 9.3 shall be null and void."
+},
+{
+"category": "License Grant",
+"start": 7134,
+"text": "SONY, on behalf of itself and its Affiliates, hereby grants to PURCHASER a worldwide, non-exclusive, fully paid-up, royalty-free  license (a) under the Licensed Patents to make, have made, use, offer to sell, sell, otherwise dispose of, and import any Competing Products  (including, without limitation, the SRAM Products); and (b) to use, reproduce, modify, prepare derivative works of, perform, display, and otherwise  practice and exploit in any manner any and all of the SRAM Intellectual Property in connection with the use and exploitation of the"
+},
+{
+"category": "License Grant",
+"start": 7911,
+"text": "Subject to SONY's compliance with the covenant not to compete in Section 8.3 of Asset Purchase Agreement, PURCHASER  hereby grants to SONY a worldwide, non-exclusive, fully paid-up, royalty-free license, under the Transferred Patents, to make, use, offer to sell,  sell, otherwise dispose of, and import any products, including any Competing Products."
+},
+{
+"category": "License Grant",
+"start": 7704,
+"text": "Transferred Assets, and to make, have made, use, offer to sell, sell, otherwise dispose of, and import Competing Products (including, without  limitation, SRAM Products)."
+},
+{
+"category": "Audit Rights",
+"start": 12914,
+"text": "PURCHASER allows SONY to audit PURCHASER's manufacture and testing of SRAM Products for purposes of  determining the quality of those SRAM Products that bear a marking which indicates a connection to SONY from time to time upon reasonable  request, subject to SONY's execution of a standard PURCHASER confidentiality agreement"
+},
+{
+"category": "Third Party Beneficiary",
+"start": 30642,
+"text": "Other than Affiliates of a Party, nothing expressed or implied in this IP Agreement is intended or will be construed to confer  upon or give any Person other than the Parties any rights or remedies under or by reason of this IP Agreement or any transaction contemplated  hereby."
+}
+]
+},
+{
+"sha256": "874eb07ae3632c67eb5eacb3f51e5927d112f8d6e7e0ba3c1a39d9614fb14f45",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 14042,
+"text": "CRO will not assign any right or delegate any obligation under this Agreement without the prior written consent of Client."
+},
+{
+"category": "Anti-Assignment",
+"start": 1909,
+"text": "CRO may not subcontract any parts of the Services to a third party without the prior written approval of Client, which approval shall not unreasonably be withheld."
+},
+{
+"category": "Anti-Assignment",
+"start": 14165,
+"text": "Any attempted assignment or delegation without such consent will be void."
+},
+{
+"category": "Post-Termination Services",
+"start": 10191,
+"text": "to deliver to Client, upon termination or expiration of this Agreement, all materials which were provided to CRO under the terms of this Agreement and which relate to the business of, or belong to, Client or which were provided by Client for the use of its employees, contractors or consultants;"
+}
+]
+},
+{
+"sha256": "9f065ac5ffd4d1c95be4c7e8f97967f77bc5689952f589429095e6a59003416f",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 24799,
+"text": "If Intuit elects to provide advertising, sponsorship or other      -------      promotional space on all or any portion of the Intuit Sites for a Client      Competitor, Intuit agrees to negotiate with Client in good faith regarding      such promotional opportunity."
+},
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 25068,
+"text": "In the event the parties fail to reach      agreement within ten (10) business days following the commencement of such      good faith negotiations (or such later date as the parties may agree to),      Intuit may offer the opportunity to any third party on terms and conditions      no less favorable then those offered to Client."
+},
+{
+"category": "Anti-Assignment",
+"start": 35703,
+"text": "Any attempt to assign this Agreement      other than as permitted above will be null and void."
+},
+{
+"category": "Anti-Assignment",
+"start": 35041,
+"text": "Neither party may assign this Agreement, in whole or in part,      ----------      without the other party's written consent (which will not be unreasonably\n\n\n\n\n\n     withheld or delayed); provided however, that either party may assign its      rights and obligations hereunder in the event of a sale of all, or      substantially all of such party's assets related to this Agreement, whether      by merger, reorganization, operation of law or otherwise, or (2) either      party's assignment and/or delegation of its rights and responsibilities      hereunder to a wholly-owned subsidiary or joint venture in which the      assigning party holds an interest."
+},
+{
+"category": "License Grant",
+"start": 25858,
+"text": "Each party hereby grants to the other a non-exclusive, limited      -------      license to use its trademarks, service marks or trade names only as      specifically described in this Agreement."
+},
+{
+"category": "Post-Termination Services",
+"start": 18539,
+"text": "The audit      rights set forth herein shall continue for one (1) year following the      termination of this Agreement for any reason."
+},
+{
+"category": "Audit Rights",
+"start": 18539,
+"text": "The audit      rights set forth herein shall continue for one (1) year following the      termination of this Agreement for any reason."
+},
+{
+"category": "Audit Rights",
+"start": 17603,
+"text": "Client      may, upon no less than thirty (30) days prior written notice to Intuit,      cause an independent Certified Public Accountant to inspect all relevant      records of Intuit upon which the calculation of Impressions under the Usage      Reports are based during Client's normal business hours."
+},
+{
+"category": "Audit Rights",
+"start": 21300,
+"text": "Intuit may,      upon no less than thirty (30) days prior written notice to Client, cause an      independent Certified Public Accountant to inspect all relevant records of      Client upon which the calculation of such payments are based during      Client's normal business hours."
+},
+{
+"category": "Audit Rights",
+"start": 18676,
+"text": "No such audit may occur more      than once a year during the Term."
+}
+]
+},
+{
+"sha256": "7ad4aef216d809694d967cf966fc42f9018f8d7c9667c59fa44c946c7bf0e08e",
+"split": "test",
+"spans": [
+{
+"category": "License Grant",
+"start": 9606,
+"text": "In addition, Party A shall not use the functions and information provided by Party B to carry out any commercial activities."
+}
+]
+},
+{
+"sha256": "60e84c78b61cf379963d4ae8b7749ebd9c33dd7833b961fdd2c6cb9b2d0a07ed",
+"split": "test",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 9020,
+"text": "Because of the trade secret subject matter of Developer's business, Client agrees that, during the term of this Agreement and for a period of two (2) years thereafter, it will not solicit the services of any of Developer's employees, consultants or suppliers for Client's own benefit or for the benefit of any other person or entity."
+},
+{
+"category": "Anti-Assignment",
+"start": 21519,
+"text": "The Developer may not, without the written consent of the Client, assign, subcontract, or delegate its obligations under this Agreement, except that the Developer may transfer the right to receive any amounts that may be payable to it for its Services under this Agreement, which transfer will be effective only after receipt by the Client of written notice of such assignment or transfer."
+},
+{
+"category": "License Grant",
+"start": 15905,
+"text": "If the Client, in its reasonable discretion, consents, the Client is hereby granted an exclusive, worldwide, royalty-free, perpetual, irrevocable license to use, distribute, modify, publish, and otherwise exploit the incorporated items in connection with the work product developed for the Client."
+},
+{
+"category": "Warranty Duration",
+"start": 10049,
+"text": "The developer will fix any bugs that may come up from the original contract after the 90 days warranty has passed."
+},
+{
+"category": "Warranty Duration",
+"start": 9475,
+"text": "The Developer hereby warrants and represents that following delivery of the Application System to the Client (which shall be deeded to occur only on the date the Web Application is uploaded to the AWS for distribution) pursuant to Exhibit A (the \"Support Period\"), the Application will be free from programming errors and defects in workmanship and materials, and will conform to the specifications of Exhibit A"
+},
+{
+"category": "Warranty Duration",
+"start": 31674,
+"text": "90 days warranty (bugfixing) support is included."
+},
+{
+"category": "Warranty Duration",
+"start": 9888,
+"text": "If programming errors or other defects are discovered during the Support Period, the Developer shall promptly remedy those errors or defects at its own expense."
+}
+]
+},
+{
+"sha256": "b3db6d72f9b7e01afbc4f535c2c4475bdbe758225567ea89ac2b3105276d6993",
+"split": "dev",
+"spans": [
+{
+"category": "Non-Disparagement",
+"start": 31111,
+"text": "(ii) DISTRIBUTOR, or any principal owner of DISTRIBUTOR, is convicted          of a crime which, in PPG SHANGHAI's reasonable judgment, may adversely          affect the goodwill or interest of DISTRIBUTOR or of PPG SHANGHAI;"
+},
+{
+"category": "Non-Disparagement",
+"start": 30722,
+"text": "PPG SHANGHAI shall have the right to terminate this Agreement and/or          suspend its performance hereunder immediately upon giving notice to          DISTRIBUTOR, which termination shall be effective upon receipt of          notice, if any one of the following occurs:"
+},
+{
+"category": "Anti-Assignment",
+"start": 10,
+"text": "."
+},
+{
+"category": "Anti-Assignment",
+"start": 30722,
+"text": "PPG SHANGHAI shall have the right to terminate this Agreement and/or          suspend its performance hereunder immediately upon giving notice to          DISTRIBUTOR, which termination shall be effective upon receipt of          notice, if any one of the following occurs:"
+},
+{
+"category": "Anti-Assignment",
+"start": 31346,
+"text": "(iii) DISTRIBUTOR becomes insolvent, assigns or attempts to assign its          business assets for the benefit of creditors, institutes or has          instituted against it proceedings in bankruptcy, or dissolves or          liquidates the business of DISTRIBUTOR"
+},
+{
+"category": "License Grant",
+"start": 14378,
+"text": "PPG SHANGHAI hereby grants to          DISTRIBUTOR during the Term, subject to the terms and conditions          hereinafter specified, a limited, nonexclusive, nonassignable and          nontransferable right to use the PPG Trademarks in the Territory for or          in connection with its advertisement, promotion, sale and distribution          of Products."
+},
+{
+"category": "Warranty Duration",
+"start": 19313,
+"text": "If Products are found damaged upon delivery,          DISTRIBUTOR or its customers who directly receive the delivery shall          report to PPG SHANGHAI in writing within 48 hours."
+},
+{
+"category": "Warranty Duration",
+"start": 19199,
+"text": "PPG          SHANGHAI will not accept any claims for discrepancy in delivery beyond          the 48 hours period."
+},
+{
+"category": "Warranty Duration",
+"start": 19007,
+"text": "In case of discrepancy found in Products\n\n\n\n\n\n         delivered, DISTRIBUTOR shall report to PPG SHANGHAI in writing,          detailing all the discrepancies within 48 hours after delivery."
+}
+]
+},
+{
+"sha256": "edb50810e93b97e83365e7e66f2bf583cfee3981ea1ffdbbcb9f0783d9050e2e",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 38322,
+"text": "This Agreement and any rights or authority granted hereunder shall not be assigned or transferred by either Party, including by operation of law, merger or otherwise, without the express written consent of the other Party, provided that Licensor may assign this Agreement without consent to any of its Affiliates and Licensee may assign this Agreement without consent to SINA Leju or an Affiliate of Licensee that is controlled by SINA Leju."
+},
+{
+"category": "License Grant",
+"start": 7855,
+"text": "Subject to the terms and conditions of this Agreement, Licensor hereby grants to Licensee, and Licensee hereby accepts from Licensor, an exclusive, non-transferable (except as set forth in Section 10.7) and non-sublicensable (except as provided in Section 2.1(c)) license to use the Licensed Domain Names in connection with the Business during the Term."
+},
+{
+"category": "License Grant",
+"start": 8355,
+"text": "Subject to the terms and conditions of this Agreement, Licensor hereby grants to Licensee, and Licensee hereby accepts from Licensor, an exclusive, non-transferable (except as set forth in Section 10.7) and non-sublicensable (except as provided in Section 2.1(c)) license to use the Licensed Content in connection with websites associated with the Licensed Domain Names until the earlier of (i) termination or expiration of this Agreement, or (ii) termination or expiration of the Agency Agreement, provided, however, that in the event the Agency Agreement is amended or restated, such amendment or restatement shall not be deemed a termination or expiration of the Agency Agreement."
+},
+{
+"category": "Post-Termination Services",
+"start": 23728,
+"text": "Upon termination (but not expiration) of this Agreement for any reason, Licensee shall be entitled to use the Licensed Domain Names and Licensed Content for a limited period of time, not to exceed ninety (90) days, during which it shall diligently work to transition to another solution."
+}
+]
+},
+{
+"sha256": "cec5f04420ae88b3e5efd45a814f83d161cae9765f95a3b06404a81266f85caa",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 36112,
+"text": "This Agreement may not be assigned by either party without the prior written consent of the other party."
+},
+{
+"category": "License Grant",
+"start": 27293,
+"text": "Power2Ship may use for purposes of this Agreement such trademarks and trade names as appear on the Products and on promotional materials therefore when received by Power2Ship from WLI."
+},
+{
+"category": "License Grant",
+"start": 9924,
+"text": "The MidLink software is licensed to Power2Ship for the exclusive use with WLI's products."
+},
+{
+"category": "License Grant",
+"start": 10014,
+"text": "Power2ship commits not to connect to WLI's MidLink software using any other wireless devices and /or terminal (s) and /or GPS devices other than WLI branded products."
+},
+{
+"category": "License Grant",
+"start": 1265,
+"text": "WLI hereby grants to Power2Ship the non-exclusive right and license to distribute certain WLI's products and services (the \"Products\" or \"Units\") and software programs (\"Licensed Programs\") to Power2Ship's customers (which are end users) located in North America."
+},
+{
+"category": "Post-Termination Services",
+"start": 31614,
+"text": "Upon expiration of this Agreement or termination by either party, Power2Ship may sell off any remaining inventory of the Products or Licensed Software acquired prior to termination."
+},
+{
+"category": "Audit Rights",
+"start": 20782,
+"text": "WLI, at its own discretion, may visit Power2Ship's warehouse at normal business hours to verify the actual number of Units in inventory and/or the number of Units suspended."
+},
+{
+"category": "Audit Rights",
+"start": 20339,
+"text": "Said examination shall be at WLI's sole cost and expense during normal business hours and upon reasonable notice, and may not be conducted more than once annually; provided, however,                                                           --------  ------- that if such audit reveals an underpayment by Power2Ship of more than 10% for the period audited, Power2Ship shall pay WLI's actual costs and expenses for performing such audit."
+},
+{
+"category": "Warranty Duration",
+"start": 38084,
+"text": "Within 14 days from discovery of a defect, the Integrator shall notify WLI      in writing of said defect."
+},
+{
+"category": "Warranty Duration",
+"start": 37230,
+"text": "The first year warranty starts with the date of shipment      and terminates on the anniversary of the first year."
+},
+{
+"category": "Warranty Duration",
+"start": 39207,
+"text": "Replacement or repaired units will be returned to      the Integrator within 14 working days of receipt of a defective unit at      WLI's cost."
+},
+{
+"category": "Warranty Duration",
+"start": 39869,
+"text": "Any implied warranties of the Licensed Software are LIMITED to one year      starting from the date it was shipped to the integrator or starting with      the date specified as the starting date in the leasing and / or purchase      agreement with the Integrator."
+},
+{
+"category": "Warranty Duration",
+"start": 49093,
+"text": "In addition, during the warranty period and/or duration of this agreement WLI from time to time may furnish Power2Ship with further releases of the Licensed Programs to provide corrections of significant programming or software errors."
+},
+{
+"category": "Warranty Duration",
+"start": 18974,
+"text": "The first year limited warranty starts on the day of the activation of the Unit on a wireless network."
+},
+{
+"category": "Warranty Duration",
+"start": 37088,
+"text": "WLI will provide a one year limited warranty      for its hardware products as per the terms and conditions described in      \"Attachment B\"."
+},
+{
+"category": "Warranty Duration",
+"start": 48470,
+"text": "Any implied warranties of the Licensed Software are LIMITED to one year starting from the date of purchase or for the period described in the contractual agreement with the Power2Ship."
+},
+{
+"category": "Warranty Duration",
+"start": 43056,
+"text": "WLI at\n\n\n\n\n\nits discretion will repair or replace the Equipment in accordance with the terms of this limited warranty and send it back to you."
+},
+{
+"category": "Warranty Duration",
+"start": 41724,
+"text": "Wireless Links (WLI) warrants to the original end user purchaser (\"You\") that the Equipment will be free from defects in workmanship and materials (\"Limited Warranty\") for a period of one (1) year from the date of the purchase of the Equipment (the \"Warranty Period\")."
+},
+{
+"category": "Insurance",
+"start": 17661,
+"text": "Power2Ship is advised to obtain and maintain property and casualty insurance for the Equipment against all risks of loss or damage."
+},
+{
+"category": "Insurance",
+"start": 17793,
+"text": "The amount of such insurance shall not be less than the replacement cost of the Equipment."
+}
+]
+},
+{
+"sha256": "5369ed2fb8fc914be45608b48bc734c4c5607ac6eb6c3cc9e76c4ad3f41c892f",
+"split": "dev",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 13856,
+"text": "During the Consultation Period and for a period of one year thereafter, the Consultant shall not, either alone or in association with others, (i) solicit, or permit any organization directly or indirectly controlled by the Consultant to solicit, any employee of the Company to leave the employ of the Company; or (ii) solicit for employment, hire or engage as an independent contractor, or permit any organization directly or indirectly controlled by the Consultant to solicit for employment, hire or engage as an independent contractor, any person who is employed or engaged by the Company; provided, that this clause (ii) shall not apply to any individual whose employment with the Company has been terminated for a period of six months or longer."
+},
+{
+"category": "Anti-Assignment",
+"start": 19961,
+"text": "Any non-consented-to assignment or delegation, whether express or implied or by operation of law, shall be void and shall constitute a breach and a default by the Consultant."
+},
+{
+"category": "Anti-Assignment",
+"start": 20451,
+"text": "This Agreement shall be binding upon, and inure to the benefit of, both parties and their respective successors and assigns, including any corporation with which, or into which, the Company may be merged or which may succeed to its assets or business, provided, however, that the obligations of the Consultant are personal and shall not be assigned by Consultant."
+},
+{
+"category": "Anti-Assignment",
+"start": 19744,
+"text": "This Agreement is personal to the Consultant and the Consultant shall not have the right to assign any of Consultant's rights or delegate any of Consultant's duties without the express written consent of the Company."
+},
+{
+"category": "License Grant",
+"start": 11716,
+"text": "The Consultant agrees that if, in the course of performing the Services, the Consultant incorporates into any Invention developed under this Agreement any preexisting invention, improvement, development, concept, discovery or other proprietary information owned by the Consultant or in which the Consultant has an interest (\"Prior Inventions\"), (i) the Consultant will inform the Company, in writing before incorporating such Prior Inventions into any Invention, and (ii) the Company is hereby granted a nonexclusive, royalty-free, perpetual, irrevocable, transferable worldwide license with the right to grant and authorize sublicenses, to make, have made, modify, use, import, offer for sale, sell, reproduce, distribute, modify, adapt, prepare derivative works of, display, perform, and otherwise exploit such Prior Inventions, without restriction, including, without limitation, as part of or in connection with such Invention, and to practice any method related thereto."
+}
+]
+},
+{
+"sha256": "451e4a9bf61e5bac71c66b8286b58894f0c7eca10291959a0c79ede533c4ef14",
+"split": "dev",
+"spans": [
+{
+"category": "Volume Restriction",
+"start": 2793,
+"text": "PageMaster Corporation shall provide a minimum of 100,000 up to                500,000 pagers for the fulfillment of this promotion to all                Purchase Customers who prepay their annual airtime."
+},
+{
+"category": "Audit Rights",
+"start": 7185,
+"text": "Such examination shall                be made at the regular place of business of PageMaster                Corporation where such books and records are maintained during                normal business hours and shall be conducted at Go Call's expense                by a certified public accountant or other Go Call executive so                designated by Go Call."
+},
+{
+"category": "Audit Rights",
+"start": 6965,
+"text": "Go                Call, upon ten (10) days written notice, shall have the right to                examine the books and records of PageMaster Corporation to verify                the sales resulting from this promotion."
+}
+]
+},
+{
+"sha256": "22947ccbf3dec3c83ec7567de73288f3e3e74681aa89dd59f0da5a5252168b7a",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 44597,
+"text": "Each Party's rights under this Agreement are                ----------------                                               personal to that Party and that Party shall not assign, sublet or otherwise transfer any right or interest under this Agreement to anyone, without the prior written consent of the other Party, which shall not be unreasonably withheld."
+},
+{
+"category": "License Grant",
+"start": 18042,
+"text": "following rights:\n\n(a) to make, use, lease, sell or otherwise dispose of, maintain and repair,     Licensed Products, to license the use of Licensed Products made by or for     Grantee, to practice any process involved in the manufacture or use of     Licensed Products, and to provide Licensed Services;\n\n(b) to have made Licensed Products by another manufacturer for the use, lease,     sale, disposal or transfer by Grantee, but only when both of the following     conditions are met:\n\n    (i)   the designs, specifications and working drawings for the manufacture            of such Licensed Products are furnished by Grantee; and\n\n   (ii)   such designs, specifications and working drawings are in sufficient           detail that no additional design by the manufacturer is required other           than adaptation to the production processes and standards normally           used by the manufacturer which change the characteristics of the           products only to a negligible extent;"
+},
+{
+"category": "License Grant",
+"start": 17342,
+"text": "Subject to the terms and               -----------------------------------                           conditions of this Agreement, Entrust, to the extent of its legal right to do so, hereby grants to Nortel, under the Entrust Patents, an irrevocable, non- transferable, non-assignable, indivisible, non-exclusive, royalty-free, worldwide license for Licensed Products and Licensed Services."
+},
+{
+"category": "License Grant",
+"start": 17775,
+"text": "The licenses granted pursuant to"
+},
+{
+"category": "License Grant",
+"start": 17882,
+"text": "Sections 6.01 and 6.02 (each such license being a \"Patent License\") include the"
+},
+{
+"category": "License Grant",
+"start": 16921,
+"text": "Subject to the terms and               --------------------------------                           conditions of this Agreement, NTL, to the extent of its legal right to do so, hereby grants to Entrust under the Nortel Patents, a non-transferable, non- assignable, indivisible, non-exclusive, royalty-free, worldwide license for Licensed Products and Licensed Services."
+},
+{
+"category": "License Grant",
+"start": 19082,
+"text": "(c) to make and have made, to use and have used, and to maintain machines,     tools, materials and other manufacturing instrumentalities, and to use and     have used methods and processes, insofar as such machines, tools, materials,     other manufacturing instrumentalities, methods and processes are involved in     or incidental to the development, manufacture, installation, testing,     maintenance or repair of Licensed Products, or to the training of personnel     in the use of such Licensed Products; provided, however, that the rights     granted in this Section 6.03(c) shall not serve to enlarge the scope of the     rights granted in Section 6.03(b);"
+},
+{
+"category": "License Grant",
+"start": 10273,
+"text": "ETI, on behalf of Entrust, grants to NTL and its              ------------                                                   Affiliates (as defined in the Enterprise License) a non-exclusive, fully paid- up, worldwide, perpetual license to use an unlimited number of copies of the Entrust Products subject to the terms and conditions of an agreement to be concluded between NTL and ETI promptly after the Effective Date in substantially the form of the license set forth in Exhibit B (the \"Enterprise License\") save                                                      ------------------        as amended to comply with the provisions of this Article III."
+}
+]
+},
+{
+"sha256": "0351a656e287a75d220da655a5ffff90f9cafdf47292478177e2ea7c1662d4fb",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 4147,
+"text": "No Party shall have the right to assign its rights or obligations under this Agreement without the consent of the other Parties hereto; provided, however, that either party hereto may make a collateral assignment of this Agreement solely to secure working capital financing for such party."
+}
+]
+},
+{
+"sha256": "65b642a2a325f2b974d30da010140e775df5226de003f971dfc32ac30b522915",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 21752,
+"text": "Cargill shall have the first option to prepare, file, prosecute, and maintain patent applications and issued/granted patents on  Bioamber Improvements and Joint Improvements, which option may be waived in whole or in part."
+},
+{
+"category": "Anti-Assignment",
+"start": 31530,
+"text": "Neither Party shall assign this Development Agreement or the obligations contained herein without the express written  consent of the other Party."
+},
+{
+"category": "Volume Restriction",
+"start": 11085,
+"text": "In the event Milestone 3 is achieved, Cargill will provide up to [***] to assist in a successful transfer of the Modified  CB1 technology to Bioamber in order to allow subsequent scale-up at the same FTE rate set forth in Section 2.2."
+},
+{
+"category": "Volume Restriction",
+"start": 4402,
+"text": "In addition to the payment in Section 2.1, Bioamber shall pay Cargill a total of [***] U.S. Dollars ($[***] per year per full-time equivalent  (FTE) person to perform the Work Plan, and Cargill will make available up to [***] FTE persons per year to perform the work as outlined in  the Work Plan."
+},
+{
+"category": "Joint Ip Ownership",
+"start": 19958,
+"text": "In the  event it is not clear as to ownership of any Improvement as described in this Section 5.2, in other words, if it is not clear whether an  invention or discovery is either a Bioamber Improvement or a Cargill Improvement, such Improvement shall be [***] and such Improvement  shall be designated \"Joint Improvements\"."
+},
+{
+"category": "License Grant",
+"start": 21443,
+"text": "Bioamber hereby grants Cargill, and Cargill hereby accepts, an exclusive, worldwide, royalty-free license with an unlimited right to  sublicense under and to Bioamber Improvements for use outside the Field during the term of this Development Agreement."
+},
+{
+"category": "License Grant",
+"start": 21202,
+"text": "Cargill shall also grant a commercial license to Bioamber for Cargill Improvements and Joint Improvements under the terms  and conditions of Exhibit D."
+},
+{
+"category": "License Grant",
+"start": 8289,
+"text": "In the event Cargill (i) is unable to achieve a given milestone described in Section 2.3 by the Target Date, or (ii)  terminates this Agreement pursuant to Section 10.2, Bioamber shall have the option to obtain a license during the term of this Development  Agreement to the patent applications and patents listed in Exhibit B (including any continuations, continued prosecutions, continuations- in-part, reissues, reexaminations, divisions or substitutions thereof) (collectively \"Licensed Patents\"), the tool kit listed in Exhibit C  (\"Licensed Tool Kit\"), and Cargill Improvements if any (as defined in Section 5.2 below), for research use only and for additional monetary  consideration (\"Research License\")."
+},
+{
+"category": "License Grant",
+"start": 20678,
+"text": "Cargill hereby grants Bioamber, and Bioamber hereby accepts, an exclusive, royalty-free license to Cargill Improvements and Joint  Improvements for use in the Field during the term of this Development Agreement with a reservation of right for Cargill to practice  such Cargill Improvements and Joint Improvements for use in the field of succinic acid and salts thereof during the term of this  Development Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 5402,
+"text": "Bioamber shall have the right to audit Cargill time sheets from time to time."
+},
+{
+"category": "Audit Rights",
+"start": 5480,
+"text": "Such audit shall occur once per year  during reasonable business hours by an independent third party agreed to by both parties, who shall be under obligations of  confidentiality."
+}
+]
+},
+{
+"sha256": "85182a8d5506adf149a0c8ea479167d6c11b979a821fa33a5da2ce1cdcd13c31",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 9690,
+"text": "No Joint      Venturer shall be authorized or empowered to mortgage, hypothecate, pledge,      sell, or transfer, an interest in the Joint Venture, nor confer on any      successor or assignee the right to become a Joint Venturer without the      consent of the other Joint Venturer."
+},
+{
+"category": "Audit Rights",
+"start": 5093,
+"text": "If requested      by a Joint Venturer, the Joint Venture books and records shall be audited      as of the close of each year by an independent accountant acceptable to      both Joint Venturers."
+},
+{
+"category": "Audit Rights",
+"start": 5289,
+"text": "All books and records of every kind and character, of      the Joint Venture, and other information, shall be kept at the principal      office of the Joint Venture, or at such other place or places as may be      agreed upon by the Joint Venturers, and shall be fully available to each      Joint Venturer or his duly authorized representative, all at reasonable      times."
+}
+]
+},
+{
+"sha256": "fbd91f8673f9f240dbc62ccfe0665bec3490abb191df5cff64061b4c00ac71f3",
+"split": "test",
+"spans": [
+{
+"category": "Third Party Beneficiary",
+"start": 4448,
+"text": "Upon the death of the Employee while this Agreement is in force, the Employee's beneficiary as named in the Beneficiary Designation Form on page 6 (or as it may be amended according to the terms set forth on page 6) for this Agreement will be entitled to receive from the Policy proceeds an amount equal to the lesser of: (a) (two (2) times the Employee's annualized base salary at the time of death as provided by the Employer's payroll department) plus $100,000, reduced by any amount payable under the Employer's group term life insurance plan, or (b) the Net Amount At Risk."
+},
+{
+"category": "Third Party Beneficiary",
+"start": 12019,
+"text": "Upon the death of the Employee, proceeds shall be paid in one sum to the Owner, its successors or assigns, to the extent of its interest in the Policy as described in the Agreement."
+}
+]
+},
+{
+"sha256": "552913b336a816ccd16a4acfdef63791d383dc26b7483b856cc717bf6e7d9cd1",
+"split": "test",
+"spans": [
+{
+"category": "Audit Rights",
+"start": 3636,
+"text": "Make available,  during normal business hours, at a Party=s offices      all records, books, agreements, policies and procedures relating to the use      and/or  disclosure  of  Confidential  Information  that is  subject to this      Agreement,  to the other  Party  within ten (10) days of a Party's  written      request,  for the purpose of  enabling a Party to verify the other  Party=s      compliance with the terms of this Agreement"
+}
+]
+},
+{
+"sha256": "4fcfd8db0d74abd10832ecbc5658a6a3b30e5a16a1220a462394ac9eb43b3268",
+"split": "test",
+"spans": [
+{
+"category": "Post-Termination Services",
+"start": 4752,
+"text": "Upon termination, Consultant agrees to perform the necessary information transfer required at the time."
+}
+]
+},
+{
+"sha256": "75cb8dce69c94723ec13f9414fc50d7712a20574ea077674d359447edb709a14",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 16132,
+"text": "Neither party any assign this Agreement, or their respective rights and obligations hereunder, in whole or in part, without the other party's prior written consent; PROVIDED, HOWEVER, that Tadeo shall be entitled to assign all of its rights and obligations hereunder to any subsidiary or affiliated entity without the consent of Diplomat."
+},
+{
+"category": "Anti-Assignment",
+"start": 16471,
+"text": "Any attempt to assign this Agreement without such consent (if required) shall be void and of no effect AB INITIO."
+},
+{
+"category": "Audit Rights",
+"start": 10301,
+"text": "Diplomat will be required to notify Tadeo at least five business days before the date of planned examination."
+},
+{
+"category": "Audit Rights",
+"start": 10570,
+"text": "seven days' notice to Diplomat; PROVIDED that Tadeo has cooperated with Diplomat in the examination of such books and records."
+},
+{
+"category": "Audit Rights",
+"start": 10411,
+"text": "If Diplomat's examination is not completed within one month from commencement, Tadeo at any time may require Diplomat to terminate such examination on"
+},
+{
+"category": "Audit Rights",
+"start": 10114,
+"text": "Diplomat may make examinations pursuant hereto during Tadeo's usual business hours, and at the place in the continental United States where Tadeo regularly keeps these books and records."
+}
+]
+},
+{
+"sha256": "6c0d2d0e9da5975f82e5ab81cc2990cd20e41b5d75f389fd020247b2535eff18",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 11580,
+"text": "The rights of Developer under this Agreement shall immediately cease and be terminated upon the sale or transfer of all or substantially all of the assets of Developer unless an assignment of such rights pursuant to such sale or transfer has been previously approved in writing by DSS."
+},
+{
+"category": "Anti-Assignment",
+"start": 11866,
+"text": "The rights of Developer under this Agreement shall immediately cease and be terminated upon the sale or transfer of no less than a majority of, or a controlling interest in or over, the voting capital or ownership capital of Developer unless an assignment of such rights pursuant to such sale or transfer has been previously approved in writing by DSS."
+},
+{
+"category": "Anti-Assignment",
+"start": 11137,
+"text": "Developer may not assign or transfer this Agreement, nor its rights and obligations hereunder, by operation of law or otherwise, to any third party without the prior express written approval of DSS. Any purported assignment without the consent of DSS shall be void."
+},
+{
+"category": "License Grant",
+"start": 1604,
+"text": "Subject to the terms and conditions set forth herein, DSS hereby grants to Developer, and Developer accepts from DSS, for the Term, a non-exclusive, limited, and non-transferable license to install and use the Technology for the sole purpose of developing the Improvements (as defined hereunder) thereto for the benefit of DSS (the \"Technology Development Services License\")."
+}
+]
+},
+{
+"sha256": "aa63496b5011130a8704272a732ce09d5ccea0103437b90a5cf4caa05fed3039",
+"split": "test",
+"spans": [
+{
+"category": "Rofr/Rofo/Rofn",
+"start": 13003,
+"text": "Richard Smith, MD will be given first consideration as a principal investigator for all new Product or Product- related clinical studies, in addition to other sites provided final site selection will be based on the best interest of the Project."
+},
+{
+"category": "Anti-Assignment",
+"start": 35630,
+"text": "No Party may assign any rights under this Agreement or delegate any duties hereunder without the prior written consent of the other Party."
+},
+{
+"category": "Joint Ip Ownership",
+"start": 19353,
+"text": "All intellectual property or patentable inventions arising out of or in connection with the Project that are discovered or invented jointly by Principal Investigator and ArTara shall be considered Joint Intellectual Property and shall be jointly owned by the University and ArTara."
+},
+{
+"category": "License Grant",
+"start": 18424,
+"text": "University hereby grants to ArTara an exclusive license to use the Program Data solely for the Project and in Regulatory Filings in the Field in the Territory."
+},
+{
+"category": "Post-Termination Services",
+"start": 32946,
+"text": "In the event of any termination of the Project by University, (a) University agrees to complete Phase I and II of the Project, and (b) ArTara will continue to provide annual funding until the completion of Phase II."
+},
+{
+"category": "Post-Termination Services",
+"start": 33162,
+"text": "Upon termination of the Project by ArTara this Agreement will terminate subject to Section 8.3 and ArTara will reassign to University the IND if assignment thereof previously occurred pursuant to Section 4.3."
+},
+{
+"category": "Audit Rights",
+"start": 10182,
+"text": "University will provide ArTara and CRO the opportunity to examine the originals of medical records and supporting records for the Program Data at the University during normal business hours and at mutually agreeable times."
+},
+{
+"category": "Insurance",
+"start": 31907,
+"text": "Insurance policies purchased to comply with this Article Seven will be kept in force for at least [\u2026***\u2026] after the last sale of licensed Product."
+},
+{
+"category": "Insurance",
+"start": 31302,
+"text": "The insurance will include coverage for product liability with a minimum of [\u2026***\u2026] dollars ($[\u2026***\u2026]) per occurrence and [\u2026 ***\u2026] dollars ($[\u2026***\u2026]) annual aggregate, coverage for contractual liability, clinical trials liability if any such trial is performed, bodily injury and property damage, including completed operations, personal injury, coverage for contractual employees, blanket contractual and products, and all other coverages standard for such policies."
+},
+{
+"category": "Insurance",
+"start": 30809,
+"text": "The insurance will identify University Indemnitees as additional insureds and will provide that the carrier will notify University in writing at least [\u2026***\u2026] prior to cancellation, non-renewal, or material change in coverage. Should ArTara fail to obtain replacement insurance providing comparable coverage within such [\u2026***\u2026] period, University will have the right to termination this Agreement effective as of the end of the [\u2026***\u2026] period without notice or any additional cure period."
+},
+{
+"category": "Insurance",
+"start": 30340,
+"text": "ArTara, Affiliates, and sublicensees will obtain and maintain commercial general liability insurance with a reputable and financially secure insurance carrier prior to clinical testing, making, using, importing, offering to sell, or selling any licensed Product or engaging in any other act involving any licensed Product or the patent rights, if such act could possibly create risk of a claim against University Indemnitees for personal injury or property damage."
+},
+{
+"category": "Insurance",
+"start": 32058,
+"text": "At University's request, such request to be made no more than annually, ArTara will provide University with a certificate of insurance and notices of subsequent renewals for its insurance and that of Affiliates extended rights under this Agreement and of sublicensees."
+},
+{
+"category": "Insurance",
+"start": 31770,
+"text": "Such insurance will additionally include errors and omissions insurance with a minimum of [\u2026***\u2026] dollars ($[\u2026***\u2026]) per occurrence."
+}
+]
+},
+{
+"sha256": "1455fd9c2d9b5abe65cbd8a5b96105312c40c612ad069775fff9619544b6f362",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 23400,
+"text": "Any attempted assignment in violation of this Section shall be null and void."
+},
+{
+"category": "Anti-Assignment",
+"start": 23251,
+"text": "This Agreement may not be assigned by any party or by operation of law or otherwise without the prior written consent  of each of the other parties."
+}
+]
+},
+{
+"sha256": "5e5547691fe99cd023da22a15b906d7c5d506a416da4902a653efea4900170e4",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 12877,
+"text": "This Agreement shall automatically terminate in the event the Management Agreement is assigned or otherwise terminated."
+},
+{
+"category": "Audit Rights",
+"start": 7373,
+"text": "The Adviser shall make available to the Trust during regular business hours all records and other data created and maintained pursuant to the foregoing provisions of this Agreement for reasonable audit and inspection by the Trust or any regulatory agency having authority over the Trust."
+}
+]
+},
+{
+"sha256": "c94be1a4bdea0863f185745689662951fe5dc0e32f6ed3637a780119a3e75a18",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 40668,
+"text": "Neither party may assign the Agreement without the written consent of the other party, which consent shall not be unreasonably withheld or delayed, except that either party may assign the Agreement without obtaining the consent of the other party to an affiliate or successor by way of purchase, merger, consolidation or similar transaction, subject to the requirement that the Agreement shall be binding and enforceable against any successor or assign."
+},
+{
+"category": "Volume Restriction",
+"start": 35771,
+"text": "The ebix Insurance Center shall be operational and fully functionally at least ninety nine percent (99.0%) of the time during the Term, without taking into account scheduled downtime and maintenance which shall not exceed in the aggregate, one (1) hour in any one (1) month perio"
+},
+{
+"category": "Joint Ip Ownership",
+"start": 23330,
+"text": "Upon request by About, ebix       shall provide About with About Customer Data in the aggregated form, which       aggregated form shall be jointly owned by ebix and About."
+},
+{
+"category": "License Grant",
+"start": 20432,
+"text": "Subject to the terms and conditions of this Agreement, ebix hereby grants       to About a limited, non-transferable, fully-paid, worldwide, non-exclusive       right and license to use, reproduce, adapt (but only to pursuant to its       rights under this Agreement), incorporate, integrate and distribute the       ebix Marks and ebix Content, during the Term, solely as necessary to       perform its obligations under this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 19547,
+"text": "About shall have the right to examine, or to have examined by a representative of About, ebix's books and records to verify the accuracy of payments made to About for a maximum period of last 6 months preceding a written notice of About, pursuant to this Agreement."
+},
+{
+"category": "Audit Rights",
+"start": 19813,
+"text": "About shall provide ebix with at least thirty (30) days' prior notice of an audit and such audit shall be conducted at ebix's offices for a maximum period of two business days, during regular business hours, subject to ebix's cooperation."
+}
+]
+},
+{
+"sha256": "429171f2a7d1169131390ecfe3db7e1ab8e4b208374858e898f470a64b69a990",
+"split": "test",
+"spans": [
+{
+"category": "Warranty Duration",
+"start": 5941,
+"text": "ITS will provide free technical support to customers who have           purchased ITS systems for a period of 30 days."
+},
+{
+"category": "Warranty Duration",
+"start": 7390,
+"text": "ITS  Products  are  warranted  free from  defects of material or      workmanship  for 3 years after  shipment from the  manufacturer.  Equipment      purchased from ITS, which becomes defective within that time period will be      repaired by ITS at its  headquarters  in San  Antonio,  Texas at no cost to      COMWARE  beyond cost of shipping  the  equipment  to ITS."
+}
+]
+},
+{
+"sha256": "a3434e0b2e5eb0f8d1548c6d7ba40a4f7f46d26f6f7381dbb8831bb929226444",
+"split": "test",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 19759,
+"text": "The interests of MORPHO in this Agreement are personal and shall not be      assigned, transferred, shared or divided in any manner by MORPHO without a      prior written consent of XIMAGE."
+}
+]
+},
+{
+"sha256": "691241b8540fc279c2ee8d72640cbfd5462e32ee7b6d991a7693b82227c88eb6",
+"split": "dev",
+"spans": []
+},
+{
+"sha256": "59b0d3dfd4d156a8bd7bb5a9ee77fe3886699636bfd79f7406b734bc7d100257",
+"split": "test",
+"spans": [
+{
+"category": "Warranty Duration",
+"start": 13890,
+"text": "Each of the Suppliers warrants that the Products shall comply with the specifications and documentation agreed by the relevant Supplier and the Company in writing that is applicable to such Products for the Warranty Period."
+},
+{
+"category": "Warranty Duration",
+"start": 24464,
+"text": "\"Warranty Period\" means a period of [***]from the relevant Supplier's shipment of the Product."
+},
+{
+"category": "Warranty Duration",
+"start": 14398,
+"text": "If a Product fails to comply with the foregoing warranty, the relevant Supplier shall, at its option, either [***]such Product, or, in the event the foregoing options are not commercially practicable, [***]to the Company any amounts paid for the applicable Product."
+}
+]
+},
+{
+"sha256": "e9b670a117b0093c45379e52dd4aca10ae2e7f5e7460d89816e6546ff7875d96",
+"split": "dev",
+"spans": [
+{
+"category": "Anti-Assignment",
+"start": 10425,
+"text": "This Agreement is not assignable by any party to the Agreement without the prior written consent of the other parties."
+}
+]
+},
+{
+"sha256": "09eac9cb5a8cacc009776409a7206c71ac2817174426dc2009ec7e06c2fb7af9",
+"split": "dev",
+"spans": [
+{
+"category": "No-Solicit Of Employees",
+"start": 18796,
+"text": "Neither party shall, during the term of this Agreement and for one (1) year after its termination, solicit for hire as an employee, consultant or otherwise any of the other party's personnel who have had direct involvement with the Services, without such other party's express written consent, which shall not be unreasonably withheld."
+},
+{
+"category": "Anti-Assignment",
+"start": 17114,
+"text": "Neither party shall assign, transfer, or subcontract this Agreement or any of its obligations hereunder without the other party's express, prior written consent, which will not be unreasonably withheld."
+},
+{
+"category": "License Grant",
+"start": 9628,
+"text": "To the extent that Contractor incorporates any of Contractor's Information into the Works, Contractor hereby grants to Company a royalty-free, non- exclusive perpetual license (including the right to grant a sublicense) to use, copy, modify, create, derivative version, publicly perform and publicly display such Contractor's Information in connection with Company's business operations."
+},
+{
+"category": "Insurance",
+"start": 19147,
+"text": "Throughout the term of this Agreement, Contractor shall maintain workers compensation insurance in the amount required by statute, comprehensive general liability insurance with coverage of at least one million dollars ($1,000,000) and professional errors and omissions insurance for bodily injury, property damage or other losses with coverage of at least one million dollars ($1,000,000), in connection with the provision of Services by Contractor pursuant to the terms of this Agreement. At Company's request, Contractor shall provide Company with certificates or other acceptable evidence of insurance or self-insurance evidencing the above coverage and shall provide Company with prompt written notice of any material change."
+}
+]
+}
+]
+}

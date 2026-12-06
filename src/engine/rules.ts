@@ -437,7 +437,7 @@ export const RULES: Rule[] = [
       return {
         severity: (after && (yrs[0] ?? 0) >= 2) || worldwide ? 'red' : 'amber',
         hurts: m[1],
-        explanation: `The ${m[1]} is blocked from other business ${after ? `for ${yrs[0] ?? 'several'} year(s) after the contract ends` : 'during the term'}${worldwide ? ', worldwide' : ''}. Broad restraints may be unenforceable in some jurisdictions, but they still deter future customers and employers.`,
+        explanation: `The ${m[1]} is blocked from other business ${after ? `for ${yrs[0] ?? 'several'} year(s) after the contract ends` : 'during the term'}${worldwide ? ', worldwide' : ''}. Broad restraints are treated differently from one jurisdiction to another, but they still deter future customers and employers.`,
         suggestion: `During the term only, the ${m[1]} shall not supply the same products or services to direct competitors named in Schedule B within the Territory. This restriction ends automatically on expiry or termination.`,
       };
     },
@@ -729,7 +729,7 @@ export const RULES: Rule[] = [
         severity: 'amber',
         hurts: who ?? null,
         title: noSue ? 'Promise not to sue' : undefined,
-        explanation: `${who ? `The ${who}` : 'One side'} promises not to ${noSue ? 'bring claims it might otherwise have' : 'question the other side\'s IP, even if it later turns out to be invalid or not theirs'}. That can block a defence you would need if a dispute comes up.`,
+        explanation: `${who ? `The ${who}` : 'One side'} promises not to ${noSue ? 'bring claims it might otherwise have' : 'question the other side\'s IP, even if it later turns out to be weak or not theirs'}. That can block a defence you would need if a dispute comes up.`,
         suggestion: 'Nothing in this Agreement prevents either party from challenging the validity or ownership of any intellectual property in proceedings brought against it, or from asserting any defence available by law.',
         confidence: 0.75,
       };

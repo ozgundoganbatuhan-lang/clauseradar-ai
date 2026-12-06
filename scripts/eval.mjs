@@ -180,7 +180,43 @@ const CUAD80 = lastTest
       '',
       'Test recall by category after tuning: cap on liability 26/36, minimum commitment 7/22, renewal term 14/21, exclusivity 10/21, termination for convenience 6/16, IP ownership assignment 5/14, renewal notice 8/13, change of control 3/11, non-compete 3/11, covenant not to sue 5/8, uncapped liability 6/7, most favoured nation 1/3, liquidated damages 1/2, no-solicit 1/1.',
       '',
-      'Dev is higher than test (64% vs 52% recall): the rules fit the dev contracts better than unseen ones, which is what the split is for. On dev (test errors were not inspected), most strict "false positives" are indemnity clauses, which CUAD does not annotate as a category. The two later test runs in the log were a one-regex narrowing prompted by our own sample (not by test data) and a severity-only change; neither moved a number.',
+      'Dev is higher than test (64% vs 52% recall): the rules fit the dev contracts better than unseen ones, which is what the split is for. On dev (test errors were not inspected), most strict "false positives" are indemnity clauses, which CUAD does not annotate as a category. The two later test runs in the log were a one-regex narrowing prompted by our own sample (not by test data) and a severity-only change; neither moved a number. The fifth run (6 Dec) is the clause-spotter test below; the core rules in it were the same as in the run before, so the core numbers are the same.',
+      '',
+    ]
+  : [];
+
+// Clause spotter (round 7): 13 more CUAD categories on the same 80 contracts and split; ONE test run, read from the log.
+const spotRun = [...cuadRuns].reverse().find((r) => r.spotter);
+const pc = (v) => (v === 'n/a' ? 'n/a' : `${v}%`);
+const SPOT = spotRun
+  ? [
+      '## Clause spotter: 13 more CUAD categories (round 7, 6 Dec)',
+      '',
+      'Review points, not risk findings: they never change the risk index or the red/amber/green counts. Same 80 contracts and the same dev/test split as above; expert spans of 13 more CUAD categories (`scripts/cuad-subset-new.py`, `samples/external/cuad-eval-spans-new.json`). The category list was fixed before any spotter rule was written: anti-assignment, licence grant, audit rights, no-solicit of employees, insurance, warranty duration, post-termination services, volume restriction, ROFR/ROFO/ROFN, joint IP ownership, source-code escrow, third-party beneficiary, non-disparagement. (IP ownership assignment, change of control, MFN, non-compete, no-solicit of customers, uncapped liability, minimum commitment and covenant not to sue were already in the 14 above; "cap on liability exceptions" is not a separate CUAD category.)',
+      '',
+      '**Metric (strict, per category).** A span is found only when a spot *of the same category* quotes an overlapping sentence; a spot is on target only when it overlaps a span of its own category.',
+      '',
+      `**Protocol.** Rules written and tuned on the 40 dev contracts only (\`--verbose-new\` refuses the test split). The spotter was then frozen and the test split was run **once** (${spotRun.at.slice(0, 10)}, spotter hash \`${spotRun.spotter.spotterHash}\`, logged in \`docs/eval/cuad-test-runs.jsonl\`). Dev: 132/173 spans = 76.3% recall, 73.1% precision.`,
+      '',
+      `**Test (held out): ${spotRun.spotter.found}/${spotRun.spotter.spans} spans = ${spotRun.spotter.recall}% recall, ${spotRun.spotter.flagsOnTarget}/${spotRun.spotter.flags} = ${spotRun.spotter.precision}% precision.**`,
+      '',
+      '| Category (test) | Spans | Found | Recall | Spots | On target | Precision | Shipped as |',
+      '|---|---|---|---|---|---|---|---|',
+      ...Object.entries(spotRun.spotter.perCat)
+        .sort((a, b) => b[1].spans - a[1].spans)
+        .map(([k, v]) => {
+          const dropped = v.spans >= 3 && v.found === 0;
+          const low = !dropped && (v.spans < 5 || Number(v.recall) < 50 || Number(v.precision) < 40 || v.precision === 'n/a');
+          return `| ${k} | ${v.spans} | ${v.found} | ${pc(v.recall)} | ${v.flags} | ${v.onTarget} | ${pc(v.precision)} | ${dropped ? '**dropped**' : low ? 'low confidence' : 'measured'} |`;
+        }),
+      '',
+      'Decision rule (written after the one test run, so it is a judgement call, not a pre-registered threshold): ship as *measured* when test recall ≥ 50% and precision ≥ 40% with at least 5 test spans; ship with a visible **low confidence** label otherwise; **drop** a category that found none of 3 or more test spans. Dropped: volume restriction (0/8) and third-party beneficiary (0/3); they are listed under "What we did not check". Five categories are measured (anti-assignment, licence grant, insurance, warranty duration, audit rights). ROFR/ROFO/ROFN (1/13) and post-termination services (4/17) are weak: CUAD marks many paraphrased clauses that a phrase rule does not catch. No-solicit of employees, joint IP, source-code escrow and non-disparagement have fewer than 5 test spans, so their numbers mean little.',
+      '',
+      `Core rules: unchanged in detection. Two explanation strings in \`rules.ts\` were reworded on 6 Dec (neutral wording requested by the legal review), which changed the engine hash to \`4d2b24d64a7f\`; a sentence-by-sentence diff of all 36 rules on all 80 contracts (369,684 evaluations) showed 0 differences apart from explanation text, and the dev numbers are identical (144/225, 133/192).`,
+      '',
+      '## Tax checks (experimental, not evaluated)',
+      '',
+      'Withholding tax / gross-up, VAT allocation, tax indemnity, and price inclusive/exclusive of tax. CUAD has no tax labels, so there is no expert ground truth: these four patterns have synthetic unit tests only (`test/legal-depth.test.ts`) and are labelled "experimental — not evaluated" in the app. They never change the risk index.',
       '',
     ]
   : [];
@@ -195,6 +231,7 @@ const md = [
   'There are two sets and they are reported separately: the **external set** (real contracts written by third parties) is the number that says something about contracts in the wild; the **own set** (our fictional samples) is only a regression check.',
   '',
   ...CUAD80,
+  ...SPOT,
   ...extMd,
   '## Own set: the three fictional samples (regression check)',
   '',

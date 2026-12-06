@@ -14,7 +14,7 @@ There are two sets and they are reported separately: the **external set** (real 
 
 **Metric (span level).** A labelled span is *found* when a red or amber rule finding quotes a sentence overlapping it. Recall = found spans / labelled spans. Precision = red/amber findings overlapping any labelled span / all red/amber findings (strict). The engine runs side-neutral, so this measures whether the risk is surfaced at all, not whether it is attributed to the right party.
 
-**Protocol.** Rules and the segmenter were changed on 5 Dec looking only at dev errors (`node scripts/eval-cuad.mjs --verbose` refuses to print test errors). The test split was run once before tuning (baseline) and then after tuning; every test run is appended to `docs/eval/cuad-test-runs.jsonl` with a hash of the engine. Runs logged: 4 (baseline-before-tuning 5.4%/11.1%; after-dev-tuning-final 51.6%/49.1%; final 51.6%/49.1%; confirmation only 51.6%/49.1%).
+**Protocol.** Rules and the segmenter were changed on 5 Dec looking only at dev errors (`node scripts/eval-cuad.mjs --verbose` refuses to print test errors). The test split was run once before tuning (baseline) and then after tuning; every test run is appended to `docs/eval/cuad-test-runs.jsonl` with a hash of the engine. Runs logged: 5 (baseline-before-tuning 5.4%/11.1%; after-dev-tuning-final 51.6%/49.1%; final 51.6%/49.1%; confirmation only 51.6%/49.1%; round 7 51.6%/49.1%).
 
 | Split | Rules | Contracts | Labelled spans | Found | Recall | Precision (strict) |
 |---|---|---|---|---|---|---|
@@ -25,7 +25,41 @@ There are two sets and they are reported separately: the **external set** (real 
 
 Test recall by category after tuning: cap on liability 26/36, minimum commitment 7/22, renewal term 14/21, exclusivity 10/21, termination for convenience 6/16, IP ownership assignment 5/14, renewal notice 8/13, change of control 3/11, non-compete 3/11, covenant not to sue 5/8, uncapped liability 6/7, most favoured nation 1/3, liquidated damages 1/2, no-solicit 1/1.
 
-Dev is higher than test (64% vs 52% recall): the rules fit the dev contracts better than unseen ones, which is what the split is for. On dev (test errors were not inspected), most strict "false positives" are indemnity clauses, which CUAD does not annotate as a category. The two later test runs in the log were a one-regex narrowing prompted by our own sample (not by test data) and a severity-only change; neither moved a number.
+Dev is higher than test (64% vs 52% recall): the rules fit the dev contracts better than unseen ones, which is what the split is for. On dev (test errors were not inspected), most strict "false positives" are indemnity clauses, which CUAD does not annotate as a category. The two later test runs in the log were a one-regex narrowing prompted by our own sample (not by test data) and a severity-only change; neither moved a number. The fifth run (6 Dec) is the clause-spotter test below; the core rules in it were the same as in the run before, so the core numbers are the same.
+
+## Clause spotter: 13 more CUAD categories (round 7, 6 Dec)
+
+Review points, not risk findings: they never change the risk index or the red/amber/green counts. Same 80 contracts and the same dev/test split as above; expert spans of 13 more CUAD categories (`scripts/cuad-subset-new.py`, `samples/external/cuad-eval-spans-new.json`). The category list was fixed before any spotter rule was written: anti-assignment, licence grant, audit rights, no-solicit of employees, insurance, warranty duration, post-termination services, volume restriction, ROFR/ROFO/ROFN, joint IP ownership, source-code escrow, third-party beneficiary, non-disparagement. (IP ownership assignment, change of control, MFN, non-compete, no-solicit of customers, uncapped liability, minimum commitment and covenant not to sue were already in the 14 above; "cap on liability exceptions" is not a separate CUAD category.)
+
+**Metric (strict, per category).** A span is found only when a spot *of the same category* quotes an overlapping sentence; a spot is on target only when it overlaps a span of its own category.
+
+**Protocol.** Rules written and tuned on the 40 dev contracts only (`--verbose-new` refuses the test split). The spotter was then frozen and the test split was run **once** (2026-12-06, spotter hash `1eddcb07567d`, logged in `docs/eval/cuad-test-runs.jsonl`). Dev: 132/173 spans = 76.3% recall, 73.1% precision.
+
+**Test (held out): 106/194 spans = 54.6% recall, 107/181 = 59.1% precision.**
+
+| Category (test) | Spans | Found | Recall | Spots | On target | Precision | Shipped as |
+|---|---|---|---|---|---|---|---|
+| Anti-Assignment | 42 | 31 | 73.8% | 39 | 34 | 87.2% | measured |
+| License Grant | 31 | 22 | 71.0% | 28 | 21 | 75.0% | measured |
+| Audit Rights | 28 | 15 | 53.6% | 31 | 14 | 45.2% | measured |
+| Warranty Duration | 25 | 14 | 56.0% | 25 | 14 | 56.0% | measured |
+| Insurance | 22 | 15 | 68.2% | 25 | 15 | 60.0% | measured |
+| Post-Termination Services | 17 | 4 | 23.5% | 15 | 4 | 26.7% | low confidence |
+| Rofr/Rofo/Rofn | 13 | 1 | 7.7% | 3 | 1 | 33.3% | low confidence |
+| Volume Restriction | 8 | 0 | 0.0% | 9 | 0 | 0.0% | **dropped** |
+| No-Solicit Of Employees | 3 | 3 | 100.0% | 3 | 3 | 100.0% | low confidence |
+| Third Party Beneficiary | 3 | 0 | 0.0% | 1 | 0 | 0.0% | **dropped** |
+| Joint Ip Ownership | 2 | 1 | 50.0% | 1 | 1 | 100.0% | low confidence |
+| Source Code Escrow | 0 | 0 | n/a | 0 | 0 | n/a | low confidence |
+| Non-Disparagement | 0 | 0 | n/a | 1 | 0 | 0.0% | low confidence |
+
+Decision rule (written after the one test run, so it is a judgement call, not a pre-registered threshold): ship as *measured* when test recall ≥ 50% and precision ≥ 40% with at least 5 test spans; ship with a visible **low confidence** label otherwise; **drop** a category that found none of 3 or more test spans. Dropped: volume restriction (0/8) and third-party beneficiary (0/3); they are listed under "What we did not check". Five categories are measured (anti-assignment, licence grant, insurance, warranty duration, audit rights). ROFR/ROFO/ROFN (1/13) and post-termination services (4/17) are weak: CUAD marks many paraphrased clauses that a phrase rule does not catch. No-solicit of employees, joint IP, source-code escrow and non-disparagement have fewer than 5 test spans, so their numbers mean little.
+
+Core rules: unchanged in detection. Two explanation strings in `rules.ts` were reworded on 6 Dec (neutral wording requested by the legal review), which changed the engine hash to `4d2b24d64a7f`; a sentence-by-sentence diff of all 36 rules on all 80 contracts (369,684 evaluations) showed 0 differences apart from explanation text, and the dev numbers are identical (144/225, 133/192).
+
+## Tax checks (experimental, not evaluated)
+
+Withholding tax / gross-up, VAT allocation, tax indemnity, and price inclusive/exclusive of tax. CUAD has no tax labels, so there is no expert ground truth: these four patterns have synthetic unit tests only (`test/legal-depth.test.ts`) and are labelled "experimental — not evaluated" in the app. They never change the risk index.
 
 ## External set: real contracts we did not write
 

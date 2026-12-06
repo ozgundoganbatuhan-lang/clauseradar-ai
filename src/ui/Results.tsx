@@ -12,10 +12,13 @@ import { WhatIf } from './WhatIf';
 import { Share } from './Share';
 import { Checklist } from './Checklist';
 import { plainFor, readingGrade } from '../engine/plain';
+import { Coverage } from './Coverage';
+import { Law, LawCtx, LawScope } from './Law';
+import { lawContext } from '../engine/law';
 
 const SEV_LABEL: Record<Severity, string> = { red: 'High risk', amber: 'Negotiate', green: 'OK' };
-type Tab = 'findings' | 'redline' | 'dates' | 'email';
-const TABS: Tab[] = ['findings', 'redline', 'dates', 'email'];
+type Tab = 'findings' | 'redline' | 'dates' | 'coverage' | 'email';
+const TABS: Tab[] = ['findings', 'redline', 'dates', 'coverage', 'email'];
 const STAT_SUB: Record<Severity, string> = { red: 'address before signing', amber: 'worth pushing back on', green: 'acceptable or in your favour' };
 /** Click-sync selection: a clause, and optionally one specific finding inside it. */
 type Selection = { clause: string; finding: string | null } | null;
@@ -45,6 +48,7 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
     const withPlain = analysis.findings.filter((f) => plainFor(f));
     return { before: readingGrade(withPlain.map((f) => f.explanation).join(' ')), after: readingGrade(withPlain.map((f) => plainFor(f)!).join(' ')), n: withPlain.length };
   }, [analysis.findings]);
+  const lawCtx = useMemo(() => lawContext(analysis.clauses), [analysis.clauses]);
   const dateCount = useMemo(() => extractDeadlines(analysis.clauses, '2000-01-01').length, [analysis.clauses]);
 
   const s = useMemo(() => score(analysis.findings), [analysis.findings]);
@@ -144,6 +148,7 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
   };
 
   return (
+    <LawCtx.Provider value={lawCtx}>
     <section className="results">
       {checklist && <Checklist analysis={analysis} docName={doc.name} disclaimer={DISCLAIMER} />}
       <div className="results-head">
@@ -340,7 +345,7 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
             <div className="tabs" role="tablist" aria-label="Report sections" onKeyDown={onTabKey}>
               {TABS.map((t) => (
                 <button key={t} id={`tab-${t}`} role="tab" aria-selected={tab === t} aria-controls={tab === t ? 'report-panel' : undefined} tabIndex={tab === t ? 0 : -1} className={tab === t ? 'on' : ''} onClick={() => setTab(t)} data-testid={`tab-${t}`}>
-                  {t === 'findings' ? `Findings (${analysis.findings.length})` : t === 'redline' ? `Redline (${redline.length})` : t === 'dates' ? `Deadlines (${dateCount})` : 'E-mail'}
+                  {t === 'findings' ? `Findings (${analysis.findings.length})` : t === 'redline' ? `Redline (${redline.length})` : t === 'dates' ? `Deadlines (${dateCount})` : t === 'coverage' ? 'Coverage' : 'E-mail'}
                 </button>
               ))}
             </div>
@@ -364,6 +369,7 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
                   </span>
                 )}
               </div>
+              <LawScope />
               <div className="filters" role="group" aria-label="Filter findings by severity">
                 {(['all', 'red', 'amber', 'green'] as Filter[]).map((f) => (
                   <button key={f} className={`filter ${f} ${filter === f ? 'on' : ''}`} aria-pressed={filter === f} onClick={() => setFilter(f)}>
@@ -425,6 +431,12 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
             </div>
           )}
 
+          {tab === 'coverage' && (
+            <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-coverage">
+              <Coverage clauses={analysis.clauses} findings={analysis.findings} onClause={(id) => (setSel({ clause: id, finding: null }), showClause(id))} />
+            </div>
+          )}
+
           {tab === 'email' && (
             <div className="tabpanel" role="tabpanel" id="report-panel" aria-labelledby="tab-email">
               <div className="panel-actions">
@@ -439,6 +451,7 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
         </aside>
       </div>
     </section>
+    </LawCtx.Provider>
   );
 }
 
@@ -478,6 +491,7 @@ function FindingCard({ f, active, onFocus, included, onToggle, whatIf, onWhatIf,
           </span>
         </p>
       )}
+      <Law keys={[f.ruleId]} />
       {f.suggestion && (
         <details className="counter">
           <summary>Counter-proposal</summary>

@@ -121,3 +121,25 @@ test('plain-English toggle and the before-you-sign checklist print view', async 
   await page.emulateMedia({ media: 'screen' });
   await expect(cl).toBeHidden();
 });
+
+test('legal depth: relevant law filtered to German law, coverage map with spotter, experimental tax and blind spots', async ({ page }) => {
+  await demo(page);
+  await expect(page.getByTestId('law-scope')).toContainText('German law chosen');
+  const law = page.locator('[data-testid="finding"][data-clause="3.2"]').first().getByTestId('law');
+  await expect(law).toContainText('Relevant law to check');
+  await expect(law).toContainText('2011/7/EU');
+  await expect(law).toContainText('qualified lawyer');
+  for (const href of await page.getByTestId('law').locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')))) expect(href).toMatch(/^https:\/\//);
+  // UK/US-only entries are not shown under German law.
+  await expect(page.getByTestId('law').filter({ hasText: 'Unfair Contract Terms Act' })).toHaveCount(0);
+  // The risk numbers are unchanged by the new layers.
+  await expect(page.getByTestId('risk-index')).toHaveText('92');
+
+  await page.getByTestId('tab-coverage').click();
+  await expect(page.getByTestId('tax-head')).toContainText('experimental — not evaluated');
+  await expect(page.locator('[data-testid="tax-note"][data-rule="tax-price-basis"]')).toContainText('§2.1');
+  await expect(page.getByTestId('blind-spot')).toHaveCount(13);
+  await expect(page.getByTestId('checked')).toContainText('Liability cap and exclusions');
+  await page.locator('[data-testid="tax-note"] .clause-ref').first().click();
+  await expect(page.locator('#clause-2\\.1')).toHaveClass(/active/);
+});

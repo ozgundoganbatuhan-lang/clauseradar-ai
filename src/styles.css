@@ -616,3 +616,41 @@ button.clause-id { min-width: 24px; min-height: 24px; }
 .tabs button { padding-left: 10px; padding-right: 10px; }
 @container (max-width: 660px) { .btn.dl-docx span { display: none; } }
 .lib-credit a { color: var(--accent-ink); }
+
+/* ---------- Relevant law (docs/legal/citations.json) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.law { margin: 10px 0 0; padding: 8px 10px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--card)); border-radius: 0 8px 8px 0; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
+.law-line { margin: 0 0 4px; }
+.law-tag { font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--accent-ink); margin-right: 4px; }
+.law-j { font: 600 10.5px var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--paper-2); color: var(--ink-2); }
+.law b { color: var(--ink); font-weight: 600; }
+.law-link { color: var(--accent-ink); white-space: nowrap; font-weight: 600; }
+.law-scope { display: block; color: var(--ink-3); font-size: 12px; }
+.law-more summary { cursor: pointer; color: var(--accent-ink); font-weight: 600; font-size: 12px; padding: 2px 0; }
+.law-more .law-line { margin-top: 6px; }
+.law-note { margin: 2px 0 0; font-size: 11.5px; color: var(--ink-3); font-style: italic; }
+
+/* ---------- Coverage map ---------- */
+.coverage .cov-h { font: 600 16px var(--serif); margin: 18px 0 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.coverage .cov-h:first-of-type { margin-top: 8px; }
+.cov-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.cov-item { padding: 10px 0; border-top: 1px solid var(--line); }
+.cov-title { margin: 0 0 6px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cov-title .clause-ref { margin-left: 0; }
+.cov-item blockquote { margin: 0 0 6px; padding: 8px 12px; border-radius: 8px; background: var(--paper-2); font: italic 400 13.5px/1.5 var(--serif); color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.cov-item .hint { margin: 2px 0 0; }
+.cov-score { font-size: 12px; }
+.badge { font: 600 10.5px var(--mono); padding: 2px 7px; border-radius: 99px; text-transform: uppercase; letter-spacing: .03em; }
+.badge.low { background: var(--amber-bg); color: var(--amber-ink); }
+.badge.exp { background: var(--paper-2); color: var(--ink-2); border: 1px dashed var(--ink-3); }
+.cov-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+.cov-table th, .cov-table td { text-align: left; padding: 6px 4px; border-top: 1px solid var(--line); vertical-align: top; }
+.cov-table th { font-weight: 550; color: var(--ink); }
+.cov-table .basis { color: var(--ink-3); font-size: 12px; white-space: nowrap; }
+.cov-table .clause-ref { margin-left: 0; }
+@media (max-width: 520px) { .cov-table .basis { white-space: normal; } }
+.law-head { margin: 0 0 2px; }
+.law-verify { font: 600 10px var(--mono); padding: 1px 5px; border-radius: 4px; background: var(--amber-bg); color: var(--amber-ink); text-transform: uppercase; }
+.law-date { color: var(--ink-3); }
+.law-none { font-size: 12px; color: var(--ink-3); border-left-color: var(--line); background: transparent; padding: 4px 10px; }
+.law-scope-note { font-size: 12.5px; margin: 0 0 10px; }
