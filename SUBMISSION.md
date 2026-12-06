@@ -118,8 +118,8 @@ Not legal advice. The "relevant law" references come from a separate AI-assisted
 
 ## Gallery order (upload in this order)
 1. `docs/screenshots/11-recorded-ai.png`: results with the recorded Claude review (17 of 17 AI claims verified). Also use it as the project thumbnail (crop to 3:2).
-2. `docs/screenshots/17-relevant-law.png`: §3.2 finding with "Relevant law to check" (BGB §288, Directive 2011/7/EU Art. 7(2)), filtered to the contract's German governing law, official links, "Not legal advice" (capture from the live site after the citation fix; file not created yet)
-3. `docs/screenshots/18-coverage.png`: Coverage tab, "What we did not check" blind spots (capture after the fix; file not created yet)
+2. `docs/screenshots/17-relevant-law.png`: §3.2 finding with "Relevant law to check" (BGB §288, Directive 2011/7/EU Art. 7(2)), filtered to the contract's German governing law, official links, "Not legal advice"
+3. `docs/screenshots/18-coverage.png`: Coverage tab, "What we did not check" blind spots
 4. `docs/screenshots/14-deadlines.png`: deadline calendar, renewal opt-out date with the verbatim clause and the .ics export
 5. `docs/screenshots/15-what-if.png`: "What if we rewrite it?", the counter-proposal applied and re-scored live (92 → 91)
 6. `docs/screenshots/13-market-check.png`: a finding card with its CUAD market check
@@ -152,4 +152,4 @@ Code: https://github.com/ozgundoganbatuhan-lang/clauseradar-ai
 ---
 
 ## Founder fills before submit
-- [ ] YouTube Unlisted link of the final cut (`docs/video/draft/clauseradar-v6-cut.mp4`, 2:58.2, local only; subtitles `clauseradar-v6-cut.en.srt`) → paste into the Devpost video field and the Links section above.
+- [ ] YouTube Unlisted link of the final cut (`docs/video/draft/clauseradar-v6-cut.mp4`, 2:58.6, local only; subtitles `clauseradar-v6-cut.en.srt`) → paste into the Devpost video field and the Links section above.
