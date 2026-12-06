@@ -135,7 +135,23 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
 
   const m = analysis.meta;
   const [checklist, setChecklist] = useState(false);
-  // The print view is mounted on first use only, so its (hidden) text never duplicates the report on screen.
+  const [preview, setPreview] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  // Step 1: show the checklist on screen. The print copy is mounted on first use only, so its (hidden) text never
+  // duplicates the report on screen.
+  const openChecklist = () => {
+    flushSync(() => {
+      setChecklist(true);
+      setPreview(true);
+    });
+    const d = dialogRef.current;
+    if (d && !d.open) (typeof d.showModal === 'function' ? d.showModal() : d.setAttribute('open', ''));
+  };
+  const closeChecklist = () => {
+    dialogRef.current?.close();
+    setPreview(false);
+  };
+  // Step 2: print or save as PDF from the preview.
   const printChecklist = () => {
     flushSync(() => setChecklist(true));
     document.body.classList.add('printing-checklist');
@@ -151,6 +167,21 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
     <LawCtx.Provider value={lawCtx}>
     <section className="results">
       {checklist && <Checklist analysis={analysis} docName={doc.name} disclaimer={DISCLAIMER} />}
+      <dialog ref={dialogRef} className="cl-dialog" aria-labelledby="cl-title" data-testid="checklist-dialog" onClose={() => setPreview(false)}>
+        {preview && (
+          <>
+            <div className="cl-dialog-bar">
+              <button className="btn primary" onClick={printChecklist} data-testid="checklist-print-now">
+                Print / Save as PDF
+              </button>
+              <button className="btn ghost" onClick={closeChecklist} data-testid="checklist-close">
+                Close
+              </button>
+            </div>
+            <Checklist analysis={analysis} docName={doc.name} disclaimer={DISCLAIMER} preview />
+          </>
+        )}
+      </dialog>
       <div className="results-head">
         <div>
           <p className="eyebrow">
@@ -172,7 +203,7 @@ export function Results({ doc, analysis, onRestart, onRerun, onRecorded }: Props
         </div>
         <div className="head-actions">
           <Share doc={doc} analysis={analysis} />
-          <button className="btn ghost" onClick={printChecklist} data-testid="print-checklist" title="Print or save as PDF: what to fix, what to push back on, and the dates to diarise">
+          <button className="btn ghost" onClick={openChecklist} data-testid="print-checklist" title="Preview, then print or save as PDF: what to fix, what to push back on, and the dates to diarise">
             Before-you-sign checklist
           </button>
           <button className="btn ghost" onClick={onRerun}>
@@ -491,7 +522,7 @@ function FindingCard({ f, active, onFocus, included, onToggle, whatIf, onWhatIf,
           </span>
         </p>
       )}
-      <Law keys={[f.ruleId]} />
+      <Law keys={[f.ruleId]} quote={f.quote} />
       {f.suggestion && (
         <details className="counter">
           <summary>Counter-proposal</summary>

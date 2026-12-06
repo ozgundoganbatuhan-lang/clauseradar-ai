@@ -121,9 +121,16 @@ try {
   // 9. Plain English + checklist.
   await page.getByTestId('plain-toggle').click();
   check('9 plain English: §4.2 "no top limit"', /no top limit/.test(await page.locator('[data-testid="finding"][data-clause="4.2"]').first().innerText()));
-  await page.evaluate(() => (window.print = () => {})); // no print dialog in the check
+  let printed = 0;
+  await page.exposeFunction('__printed', () => printed++);
+  await page.evaluate(() => (window.print = () => window.__printed())); // no print dialog in the check
   await page.getByTestId('print-checklist').click();
-  check('9 checklist: 14 fix / 3 push back', /Fix before signing \(14\)/.test(await page.getByTestId('checklist').textContent()) && /Push back if you can \(3\)/.test(await page.getByTestId('checklist').textContent()));
+  const pv = await page.getByTestId('checklist-preview').innerText({ timeout: t });
+  check('9 checklist: on-screen preview first (14 fix / 3 push back), no print yet', /Fix before signing \(14\)/.test(pv) && /Push back if you can \(3\)/.test(pv) && printed === 0);
+  await page.getByTestId('checklist-print-now').click();
+  await page.waitForTimeout(200);
+  check('9 checklist: Print is the second step', printed === 1 && /Fix before signing \(14\)/.test(await page.getByTestId('checklist').textContent()));
+  await page.getByTestId('checklist-close').click();
 
   // 10. Share link round trip.
   await page.getByTestId('share').click();
@@ -153,12 +160,23 @@ try {
   check('12 tax: experimental label + withholding and VAT on §4.3', /experimental — not evaluated/i.test(await page.getByTestId('tax-head').innerText()) && taxRules.includes('tax-withholding') && taxRules.includes('tax-indirect'));
   check('12 blind spots: 13 topics, indemnities mentioned in the PSA', (await page.getByTestId('blind-spot').count()) === 13 && /Indemnities[\s\S]{0,200}touch on it in/.test(cov));
   check('12 law scope: no governing law detected → EU/US note', /No governing law detected/.test(await page.getByTestId('law-scope').innerText()));
+  await page.getByTestId('tab-findings').click();
+  const psaText = await page.locator('.sidepane').innerText();
+  check('12 PSA (services): no Data Act, Product Liability, Trade Mark, P2B or UCC Article 2 references', !/2023\/2854|2024\/2853|2017\/1001|2019\/1150|UCC Article 2/.test(psaText));
+  check('12 PSA §2.1: carve-out respected (no "pre-existing IP" card)', !/pre-existing IP/i.test(psaText));
 
   // 13. Relevant law on the demo (German law chosen): §3.2 late-payment interest.
   await page.goto(base + '/');
   await page.getByTestId('demo').click();
   await page.getByTestId('trust').waitFor({ timeout: t });
   check('13 law scope: German law detected, CISG not excluded', /German law chosen/.test(await page.getByTestId('law-scope').innerText()) && /does not exclude the CISG/.test(await page.getByTestId('law-scope').innerText()));
+  const card32 = await page.locator('[data-testid="finding"][data-clause="3.2"]').first().innerText();
+  check('13 §3.2 card text agrees with BGB § 288(6): no "may be excluded", points to a lawyer', !/may (?:also )?be excluded/i.test(card32) && /§ 288\(6\)/.test(card32) && /check with a lawyer/i.test(card32));
+  const card61 = await page.locator('[data-testid="finding"][data-clause="6.1"]').first().innerText();
+  check('13 §6.1 supplier restraint: no VBER Art. 5 / Commercial Agents reference (buyer-only rules)', !/2022\/720|VBER|86\/653/.test(card61) && /Art\. 101/.test(card61));
+  const card31 = await page.locator('[data-testid="finding"][data-clause="3.1"]').first().innerText();
+  check('13 §3.1 no "presumptively unfair"; §7.1 no Data Act / PLD / § 276(3)', !/presumptive/i.test(card31) && !/2023\/2854|2024\/2853|§ 276/.test(await page.locator('[data-testid="finding"][data-clause="7.1"]').first().innerText()));
+  check('13 badge reads "Check with a lawyer", never "VERIFY"', !/\bverify\b/i.test(await page.locator('.sidepane').innerText()));
   const law32 = await page.locator('[data-testid="finding"][data-clause="3.2"]').first().getByTestId('law').innerText();
   check('13 §3.2 relevant law: BGB § 288 + Directive 2011/7/EU Art. 7(2), dated, with disclaimer', /BGB/.test(law32) && /2011\/7\/EU[^\n]*Art\. 7\(2\)/.test(law32) && /Checked 6 Dec 2026/.test(law32) && /qualified lawyer/.test(law32));
   const hrefs = await page.getByTestId('law').locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));

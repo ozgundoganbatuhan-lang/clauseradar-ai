@@ -34,8 +34,8 @@ Offline, no AI key, no login. Open https://clauseradar-ai.vercel.app, or run `np
 | Dev contracts the rules were tuned on | core 64.0% / 69.3%; spotter 76.3% / 73.1% | `npm run eval:cuad` |
 | Rules + Claude Haiku 5.5 on 3 real contracts we labelled (19 clauses) | 11 of 19 found vs 2 of 19 for the 4 Dec rules; **0 of 33 AI quotes failed the verbatim check** | `node scripts/eval.mjs` (cached) |
 | Tax checks (withholding, VAT, tax indemnity, price incl./excl. tax) | **not evaluated**: CUAD has no tax labels; synthetic unit tests only | `npm test` |
-| Unit tests / end-to-end tests | **147** passed (1 live test skipped) / **41** passed | `npm test` / `npm run e2e` |
-| Judge check: the steps above, against a running site | **38 of 38** (every AI POST aborted) | `node scripts/judge-check.mjs <url>` |
+| Unit tests / end-to-end tests | **156** passed (1 live test skipped) / **41** passed | `npm test` / `npm run e2e` |
+| Judge check: the steps above, against a running site | **45 of 45** (every AI POST aborted) | `node scripts/judge-check.mjs <url>` |
 | Lighthouse 12, local production build | mobile **98 / 100 / 100 / 100**, desktop **100 / 100 / 100 / 100** | reports in [docs/lighthouse/](docs/lighthouse/) |
 
 Spotter on test (recall / precision): anti-assignment 74 / 87%, licence grant 71 / 75%, insurance 68 / 60%, warranty period 56 / 56%, audit rights 54 / 45%. *Low confidence*: ROFR/ROFO/ROFN (1 of 13), post-termination duties (4 of 17), and four types with under 5 test spans. Dropped: volume restriction, third-party beneficiary.
@@ -46,7 +46,7 @@ Spotter on test (recall / precision): anti-assignment 74 / 87%, licence grant 71
 
 - **Perspective-aware rules.** 36 offline checks with numeric thresholds (penalty days, payment days, interest, renewal windows, caps, termination, exclusivity, IP, change of control…). Each records *who* a clause burdens, so the same cap is red for one side and green for the other.
 - **Clause spotter.** 11 more CUAD clause types as review points (assignment, licence, audit, insurance, warranty period…). Each shows its own test score; spots never change the risk index.
-- **Relevant law to check.** 90 references (EU, US, German, UK, international) from `docs/legal/citations.json`, a mapping produced by a separate legal-research pass, not written by the app. Only high/medium-confidence entries with an official link are shown, each with its scope note and check date, filtered to the governing law the contract names (none named → EU/US with a "depends on governing law" note; UK → the CISG and UCTA s. 26 caveat). Drafts and rules not in force are excluded. Patterns with no general statute (FX, unlimited revisions, service credits…) say "contract pattern — no statute mapped".
+- **Relevant law to check.** 90 references (EU, US, German, UK, international) from `docs/legal/citations.json`, a mapping produced by a separate legal-research pass, not written by the app. Only high/medium-confidence entries with an official link are shown, each with its scope note and check date, filtered to the governing law the contract names (none named → EU/US with a "depends on governing law" note; UK → the CISG and UCTA s. 26 caveat), and shown only on cards where it applies (contract type, party role, goods vs services; pair-by-pair review against the official texts in `docs/legal/precision-review-2026-12-06.md`). Medium-confidence entries carry a "Check with a lawyer" label. Drafts and rules not in force are excluded. Patterns with no general statute (FX, unlimited revisions, service credits…) say "contract pattern — no statute mapped".
 - **Coverage map.** Per contract: what was checked and found, checked and not found, and 13 blind spots (indemnities, warranty content, GDPR processor terms, sanctions, worker status, how the governing law treats each clause…), plus referenced schedules the scan never saw.
 - **Tax (experimental).** Withholding / gross-up, VAT allocation, tax indemnity and an "inclusive or exclusive of tax?" check, labelled "experimental — not evaluated".
 - **Claude review (optional).** Claude Haiku 5.5 explains risks, finds what rules missed and drafts balanced wording as typed JSON. Every new AI finding must quote the contract word for word or it is dropped and listed in the Trust panel; AI cannot downgrade a rule, and an explanation with a number not in the contract is reverted.
@@ -75,7 +75,7 @@ Code map: `src/engine/` (rules, spotter, tax, law routing, coverage), `src/parse
 
 ```bash
 npm install && npm run dev   # http://localhost:5173 (UI + /api/analyze)
-npm test                     # 147 unit tests
+npm test                     # 156 unit tests
 npm run e2e                  # 41 Playwright tests
 node scripts/judge-check.mjs http://localhost:5173   # 38 judge checks, no AI call
 ```

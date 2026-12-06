@@ -3,22 +3,26 @@ import { buildChecklist } from '../engine/checklist';
 import { extractDeadlines } from '../engine/deadlines';
 import type { Analysis } from '../engine/types';
 
-/** Print-only "Before you sign" checklist. Hidden on screen; shown by the print stylesheet when printing it. */
-export function Checklist({ analysis, docName, disclaimer }: { analysis: Analysis; docName: string; disclaimer: string }) {
+/**
+ * "Before you sign" checklist. `preview` renders it on screen inside the preview dialog; otherwise it is the print-only
+ * copy, hidden on screen and shown by the print stylesheet when printing it.
+ */
+export function Checklist({ analysis, docName, disclaimer, preview = false }: { analysis: Analysis; docName: string; disclaimer: string; preview?: boolean }) {
   const list = useMemo(() => {
     const d = new Date();
     const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     return buildChecklist(analysis, extractDeadlines(analysis.clauses, today));
   }, [analysis]);
+  const H = preview ? 'h3' : 'h2';
   return (
-    <section className="checklist-print" data-testid="checklist" aria-label="Before you sign checklist">
-      <h1>Before you sign: {docName}</h1>
+    <section className={preview ? 'checklist-preview' : 'checklist-print'} data-testid={preview ? 'checklist-preview' : 'checklist'} aria-label="Before you sign checklist">
+      {preview ? <h2 className="cl-title" id="cl-title">Before you sign: {docName}</h2> : <h1>Before you sign: {docName}</h1>}
       <p className="cl-meta">
         ClauseRadar checklist{analysis.you ? ` · reviewed as the ${analysis.you.name}` : ''} · {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. Dates assume the contract starts today.
       </p>
       {list.sections.map((s) => (
         <div key={s.id} className="cl-section">
-          <h2>{s.title}</h2>
+          <H>{s.title}</H>
           {!s.items.length && <p>Nothing here.</p>}
           <ul>
             {s.items.map((it, i) => (
@@ -34,7 +38,7 @@ export function Checklist({ analysis, docName, disclaimer }: { analysis: Analysi
         </div>
       ))}
       <div className="cl-section">
-        <h2>Always</h2>
+        <H>Always</H>
         <ul>
           {list.always.map((t) => (
             <li key={t}>

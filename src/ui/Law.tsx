@@ -12,8 +12,8 @@ function Line({ c }: { c: Citation }) {
       {c.jurisdiction && <span className="law-j">{c.jurisdiction}</span>} <b>{c.instrument}</b>
       {c.article && c.article !== 'n/a' ? `, ${c.article}` : ''}{' '}
       {/medium/i.test(c.confidence) && (
-        <span className="law-verify" title="Cited from established sources; re-read the official text before relying on it">
-          verify
+        <span className="law-verify" data-testid="law-verify" title="Cited from established secondary sources, not re-read on the official site today">
+          Check with a lawyer
         </span>
       )}{' '}
       <a href={c.url} target="_blank" rel="noopener noreferrer" className="law-link">
@@ -30,9 +30,9 @@ function Line({ c }: { c: Citation }) {
  * "Relevant law to check" under a finding. Entries come only from docs/legal/citations.json (high/medium, official
  * link), filtered to the contract's governing law; the first is shown, the rest sit behind "more".
  */
-export function Law({ keys }: { keys: (string | undefined)[] }) {
+export function Law({ keys, quote = '' }: { keys: (string | undefined)[]; quote?: string }) {
   const ctx = useContext(LawCtx);
-  const list = lawFor(keys, LAW, ctx);
+  const list = lawFor(keys, LAW, ctx, quote);
   if (!list.length) {
     if (!patternOnly(keys)) return null;
     return (

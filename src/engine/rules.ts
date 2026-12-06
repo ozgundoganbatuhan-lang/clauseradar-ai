@@ -127,6 +127,12 @@ function looseNonCompete(s: string): [string, string] | null {
   return [m[0], m[1]];
 }
 
+const PRE_EXISTING = /(pre-existing|background|know-how|tools|templates)/i;
+/** Removes carve-outs such as "Except for Pre-Existing Materials and Third-Party Materials," so they do not count as a grant. */
+export function withoutCarveOuts(s: string): string {
+  return s.replace(/\b(?:except(?:\s+for)?|excluding|other than|save for|but not|not including|with the exception of)\s+[^,;:.]*?(?:pre-existing|background|know-how|tools|templates)[^,;:.]*/gi, ' ');
+}
+
 export const RULES: Rule[] = [
   {
     id: 'ld-uncapped',
@@ -151,7 +157,7 @@ export const RULES: Rule[] = [
         explanation:
           `A ${pct ? pct[1] + '% per ' + pct[2].toLowerCase() : 'per-delay'} penalty${uncapped ? ' with no ceiling' : ''} can exceed the value of the order` +
           (daysToWipeOut ? ` — after ~${daysToWipeOut} days of delay it consumes 100% of the order value.` : '.') +
-          ' Courts in many countries reduce or refuse "penalties" that are not a genuine pre-estimate of loss, but relying on that is slow and costly.',
+          ' Some laws let a court reduce or refuse a penalty that is not a genuine pre-estimate of loss, but others do not (under German law a penalty promised by a merchant cannot be reduced by the court, HGB § 348), so negotiate a cap now rather than rely on a court.',
         suggestion: `If delivery is delayed for reasons within ${who ? 'the ' + who + "'s" : 'the delivering party\'s'} reasonable control, liquidated damages of 0.5% of the value of the delayed goods per full week of delay shall apply, capped at 5% of the value of the delayed goods, as the sole and exclusive remedy for delay.`,
       };
     },
@@ -174,7 +180,7 @@ export const RULES: Rule[] = [
         explanation:
           severity === 'green' && !discretion
             ? `${d}-day payment terms are within common B2B practice (EU Late Payment Directive default: 30–60 days).`
-            : `${d} days of credit means you finance the counterparty's working capital${discretion ? ', and the clock only starts when they "approve" at their sole discretion — so it may never start' : ''}. The EU Late Payment Directive treats terms over 60 days between businesses as presumptively unfair unless expressly agreed and not grossly unfair.`,
+            : `${d} days of credit means you finance the counterparty's working capital${discretion ? ', and the clock only starts when they "approve" at their sole discretion — so it may never start' : ''}. Under the EU Late Payment Directive, a payment period between businesses may exceed 60 days only if it is expressly agreed and not grossly unfair to the creditor.`,
         suggestion:
           severity === 'green' && !discretion
             ? ''
@@ -192,7 +198,7 @@ export const RULES: Rule[] = [
           severity: 'amber',
           hurts: 'provider',
           title: 'No interest on late payment',
-          explanation: 'Without late-payment interest there is no incentive to pay on time; statutory interest may also be excluded by this wording.',
+          explanation: 'Without late-payment interest there is no incentive to pay on time. Some laws limit clauses that exclude late-payment interest between businesses (for example German law, BGB § 288(6), and the EU Late Payment Directive), so this wording may not have the effect it states: check with a lawyer.',
           suggestion: 'Late payments shall accrue interest at the statutory rate for commercial transactions (or 1% per month, whichever is lower) from the due date until payment in full.',
         };
       }
@@ -237,11 +243,14 @@ export const RULES: Rule[] = [
       const explicit = /(unlimited|without limit(?!ation\b)|uncapped|, without limitation\.?$)/i.test(s);
       if (!explicit && /^(?:each|either) party|each of the parties|mutually/i.test(s)) return null;
       const who = subj(new RegExp(`${PARTY}\\s+shall indemnify`), s) ?? subj(new RegExp(`${PARTY}\\s+liability[^.]*unlimited`), s) ?? subj(/The ([A-Z][a-z]+)'s liability/, s) ?? (MUTUAL.test(s) ? null : actor(new RegExp(`${NAME}\\s+(?:shall|will|agrees to)\\s+(?:defend, )?indemnif`), s));
+      const carveOut = /\bcaps?\b[^.]*\b(?:do(?:es)? not|shall not|will not) apply\b/i.test(s);
       return {
         severity: explicit ? 'red' : 'amber',
         hurts: MUTUAL.test(s) && !who ? 'both' : who ?? null,
-        title: explicit ? undefined : 'Broad indemnity: check that a liability cap applies to it',
-        explanation: explicit
+        title: carveOut ? 'Some claims sit outside the liability cap' : explicit ? undefined : 'Broad indemnity: check that a liability cap applies to it',
+        explanation: carveOut
+          ? 'This sentence takes some claims outside the liability cap, so for those claims liability has no upper limit. Carve-outs like this are common (for example confidentiality, indemnities, wilful misconduct), but check exactly which claims are listed and that they apply to both sides.'
+          : explicit
           ? 'An uncapped indemnity for "any and all" claims can exceed the total value of the contract many times over, and is often uninsurable for a small business or freelancer.'
           : 'An indemnity for "any and all" claims, losses and costs. Unless a liability cap elsewhere in the contract clearly applies to it, it can exceed the value of the contract many times over.',
         suggestion: `Each party's total aggregate liability arising out of or in connection with this Agreement shall not exceed the total fees paid or payable under this Agreement in the twelve (12) months preceding the claim, except for liability for fraud, wilful misconduct or death or personal injury caused by negligence. Indemnities apply only to third-party claims caused by the indemnifying party's breach and are subject to this cap.`,
@@ -448,7 +457,8 @@ export const RULES: Rule[] = [
     title: 'Assignment of pre-existing IP / know-how',
     test: (s) => {
       if (!/(assign|vest|property of|remain[^.]*property)/i.test(s)) return null;
-      const pre = /(pre-existing|background|know-how|tools|templates)/i.test(s);
+      // "Except for Pre-Existing Materials, Provider assigns ... the Deliverables" carves pre-existing IP OUT (Common Paper PSA 2.1).
+      const pre = PRE_EXISTING.test(withoutCarveOuts(s));
       const tm = /trademark/i.test(s) && /registered by/i.test(s);
       if (!pre && !tm) return null;
       return {
@@ -701,8 +711,8 @@ export const RULES: Rule[] = [
     category: 'IP',
     title: 'Intellectual property is assigned to the other side',
     test: (s) => {
-      if (/(pre-existing|background|know-how|tools|templates)/i.test(s)) return null; // ip-preexisting covers these
-      const assigns = /\b(?:hereby (?:irrevocably )?(?:assigns?|transfers?)|(?:shall|will) (?:promptly )?assigns?|agrees? to assign|does hereby assign|(?:will|shall) be assigned)\b[^.]*\b(?:right,? title and interest|intellectual property|inventions?|work product|copyrights?|patents?|deliverables?|materials)/i.test(s);
+      if (PRE_EXISTING.test(withoutCarveOuts(s))) return null; // ip-preexisting covers these
+      const assigns = /\b(?:hereby (?:irrevocably )?(?:assigns?|transfers?)|assigns (?:all|its entire|the entire)\b|(?:shall|will) (?:promptly )?assigns?|agrees? to assign|does hereby assign|(?:will|shall) be assigned)\b[^.]*\b(?:right,? title and interest|intellectual property|inventions?|work product|copyrights?|patents?|deliverables?|materials)/i.test(s);
       const hire = /works? (?:made )?for hire/i.test(s);
       const owns = /\b(?:shall|will) own (?:and retain )?(?:all|the entire) right,? title and interest|(?:fully |exclusively )?vested in\b/i.test(s) && /(intellectual property|inventions?|work product|deliverables?|materials|developments|improvements?|results|data|patents?|copyrights?)/i.test(s) || /\bshall (?:be|become|vest in) (?:and remain )?(?:the )?(?:sole and )?(?:exclusive )?(?:property|owner)/i.test(s) && /(intellectual property|inventions?|work product|deliverables?|materials|developments|results|data)/i.test(s);
       if (!assigns && !hire && !owns) return null;
@@ -710,6 +720,7 @@ export const RULES: Rule[] = [
       return {
         severity: 'amber',
         hurts: assignor ?? null,
+        title: assignor ? `${assignor} assigns the IP in what it creates` : undefined,
         explanation: `${assignor ? `The ${assignor}` : 'One side'} hands over ownership of what is created${hire ? ' (as "work made for hire")' : ''}. That is normal for paid custom work, but check that it only covers deliverables made for this contract, only takes effect on payment, and leaves general tools and know-how with the creator.`,
         suggestion: 'On full payment, the client owns the deliverables created specifically for it under this Agreement. Each party keeps its pre-existing materials and general know-how, and grants the other a non-exclusive licence to use them as incorporated in the deliverables.',
         confidence: 0.8,

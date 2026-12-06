@@ -50,7 +50,7 @@ export function Coverage({ clauses, findings, onClause }: { clauses: Clause[]; f
             <blockquote>“{s.quote}”</blockquote>
             <p className="why">{s.explanation}</p>
             <p className="hint cov-score">{scoreLine(s.cuad)}</p>
-            <Law keys={[s.ruleId, s.cuad]} />
+            <Law keys={[s.ruleId, s.cuad]} quote={s.quote} />
           </li>
         ))}
       </ul>
@@ -68,7 +68,7 @@ export function Coverage({ clauses, findings, onClause }: { clauses: Clause[]; f
             </p>
             <blockquote>“{t.quote}”</blockquote>
             <p className="why">{t.explanation}</p>
-            <Law keys={[t.ruleId]} />
+            <Law keys={[t.ruleId]} quote={t.quote} />
           </li>
         ))}
       </ul>

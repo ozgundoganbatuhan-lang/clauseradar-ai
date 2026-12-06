@@ -106,13 +106,15 @@ describe('relevant law (plumbing; fixture only, no real citations here)', () => 
       { ...FIXTURE[0], jurisdiction: 'US-NY', instrument: 'NY Act' },
       { ...FIXTURE[0], jurisdiction: 'INTL', instrument: 'CISG' },
     ];
-    const names = (text: string) => lawFor(['late-interest'], j, lawContext([{ text }])).map((c) => c.instrument).sort();
+    // An international sale of goods, so the CISG fixture can apply; the CISG never shows on services or domestic deals.
+    const names = (text: string) => lawFor(['late-interest'], j, lawContext([{ text: `${text} Goods ship under Incoterms 2020.` }])).map((c) => c.instrument).sort();
     expect(names('This Agreement is governed by the laws of Germany, and the courts of Hamburg have jurisdiction.')).toEqual(['CISG', 'DE Act', 'EU Act']);
     expect(names('This Agreement is governed by the laws of England and Wales.')).toEqual(['UK Act']);
     expect(lawContext([{ text: 'This Agreement is governed by the laws of England and Wales.' }]).notes[0]).toMatch(/not a party to the CISG.*UCTA s\. 26/);
     expect(names('This Agreement is governed by the laws of the State of New York.')).toEqual(['CISG', 'NY Act']);
     expect(names('No law clause here.')).toEqual(['CISG', 'EU Act']);
     expect(lawContext([{ text: 'No law clause here.' }]).notes[0]).toMatch(/depends on the governing law/);
+    expect(lawFor(['late-interest'], j, lawContext([{ text: 'Services agreement. No law clause here.' }])).map((c) => c.instrument)).toEqual(['EU Act']);
     expect(names('Governed by the laws of Germany. The United Nations Convention on Contracts for the International Sale of Goods shall not apply.')).toEqual(['DE Act', 'EU Act']);
   });
   it('marks contract patterns with no statute (from the legal review list)', () => {

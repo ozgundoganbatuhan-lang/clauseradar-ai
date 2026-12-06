@@ -10,7 +10,7 @@
 
 # SLAY HACKS 2026: Devpost submission text
 
-Paste-ready. Numbers checked on 6 Dec 2026: `npm test` → 147 passed (1 live-API test skipped), `npm run e2e` → 41 passed, `node scripts/judge-check.mjs` → 38 of 38 (local production build), `npm run eval:cuad` (80 CUAD contracts, dev/test) and `node scripts/eval.mjs` → [docs/EVAL.md](https://github.com/ozgundoganbatuhan-lang/clauseradar-ai/blob/main/docs/EVAL.md). Entry: individual student, no company involved. Best Beginner Hack is not claimed.
+Paste-ready. Numbers checked on 6 Dec 2026: `npm test` → 156 passed (1 live-API test skipped), `npm run e2e` → 41 passed, `node scripts/judge-check.mjs` → 45 of 45 (local production build), `npm run eval:cuad` (80 CUAD contracts, dev/test) and `node scripts/eval.mjs` → [docs/EVAL.md](https://github.com/ozgundoganbatuhan-lang/clauseradar-ai/blob/main/docs/EVAL.md). Entry: individual student, no company involved. Best Beginner Hack is not claimed.
 
 ## Title
 ClauseRadar AI: a contract risk radar that shows its work
@@ -35,10 +35,10 @@ I also didn't want another AI tool that sounds confident and can't show where it
 - **Deadline calendar:** the dates that matter (initial term end, the last day to stop an automatic renewal, notice, cure and payment periods, obligations that survive the end) are read from the contract on your device, dated from a start date you set, and exported as an `.ics` file. Every reminder quotes its clause word for word. Example: "5 Jul 2029 · §9.1 Last day to stop the automatic renewal (180 days notice)" for a start on 1 Jan 2027. Periods with no fixed date (per invoice, per notice) are listed, not invented.
 - **"What if we rewrite it?"** Edit a flagged clause, or apply its counter-proposal in one click, and the rule engine re-scores that clause and the risk index instantly (for §9.1: 1 high → 0 high, risk index 92 → 91). Labelled "rule engine only · no AI call · not saved to the report".
 - **Share link:** the whole report, contract text included, is compressed into the URL fragment (about 8 kB for the sample; limit 60 kB). Browsers never send the fragment to a server, so there is no upload and no account; the panel warns that anyone with the link can read the contract. When a link is opened, every quote is checked again against the text it carries.
-- **Plain English + "Before you sign" checklist:** a hand-written plain version of every rule (reading level about grade 10 → 4, no AI) and a printable checklist: what to fix, what to push back on, which dates to diarise.
+- **Plain English + "Before you sign" checklist:** a hand-written plain version of every rule (reading level about grade 10 → 4, no AI) and a checklist with an on-screen preview, then print or save as PDF: what to fix, what to push back on, which dates to diarise.
 - **Open-licence sample library:** two real, lawyer-drafted standard agreements from Common Paper (Mutual NDA v1.0 and Professional Services Agreement, CC BY 4.0, markup removed, wording unchanged). A balanced standard scores far lower than the one-sided fictional sample (PSA as the Customer: 40 vs 92), a useful check against false alarms.
 - **Clause spotter (25 of CUAD's 41 clause types in total):** 11 more clause types (anti-assignment, licence grant, audit rights, insurance, warranty period, post-termination duties, ROFR/ROFO/ROFN, no-solicit of staff, joint IP, source-code escrow, non-disparagement) shown as review points with their own held-out test score; weak types carry a visible "low confidence" label, and two types that found nothing on the test set were dropped. Review points never change the risk index.
-- **Relevant law to check:** under each finding, the EU / US / German / UK provisions to look at (for example BGB § 288 and Late Payment Directive 2011/7/EU Art. 7(2) under the "no interest on late payment" clause), each with its scope note, official link and check date. 90 references come from a separate legal-research mapping (`docs/legal/citations.json`); the app only filters and routes them: high/medium confidence only, drafts and rules not in force excluded, filtered to the governing law the contract names. Wording is neutral ("relevant law to check"): it never says a clause is valid or not.
+- **Relevant law to check:** under each finding, the EU / US / German / UK provisions to look at (for example BGB § 288 and Late Payment Directive 2011/7/EU Art. 7(2) under the "no interest on late payment" clause), each with its scope note, official link and check date. Each reference is shown only on cards where it applies (contract type, party role, goods vs services, governing law), checked pair by pair against the official texts (`docs/legal/precision-review-2026-12-06.md`); medium-confidence ones carry a "Check with a lawyer" label. 90 references come from a separate legal-research mapping (`docs/legal/citations.json`); the app only filters and routes them: high/medium confidence only, drafts and rules not in force excluded, filtered to the governing law the contract names. Wording is neutral ("relevant law to check"): it never says a clause is valid or not.
 - **Coverage map ("what we did not check"):** per contract, the topics checked and found, checked and not found, and 13 blind spots (indemnities, warranty content, GDPR processor terms, sanctions, worker status, how the governing law treats each clause…) with the clauses that seem to touch on them.
 - **Tax (experimental, not evaluated):** withholding tax and gross-up, VAT allocation, tax indemnity, and "is the price inclusive or exclusive of tax?". CUAD has no tax labels, so these are labelled "experimental — not evaluated" and have synthetic tests only.
 - "Not legal advice" is shown on every screen.
@@ -61,7 +61,7 @@ Pasting a contract into a general chatbot gives a fluent summary, but no guarant
 - **Recorded runs:** the responses from the evaluation runs are stored in `docs/eval/ai-responses.json`. The "recorded Claude review" buttons feed one of them into the same merge and verification code as a live call, so judges can see the AI layer without a key and without cost.
 - **Privacy:** before any AI call, e-mail addresses, phone numbers, IBANs, labelled tax IDs and the party names defined in the preamble are replaced with placeholders and restored only in the browser. Switch AI off and nothing leaves the device.
 - **Cost shield:** a per-IP limit and a daily cap on AI calls. When either trips, or the key is missing, or the model times out or returns malformed JSON, the app falls back to the rule engine and says why.
-- **Tests:** 147 unit tests (Vitest) and 41 end-to-end tests (Playwright). They include the .ics export, the what-if re-score, a share link reopened in a fresh tab, the template library, OCR of a photographed page and of an image-only PDF with a check that no request leaves the origin, one that feeds in an invented quote and checks that it is rejected, one that checks the instant demo never claims an AI call, one that checks the recorded review makes zero API requests, and a 375 px mobile and keyboard pass.
+- **Tests:** 156 unit tests (Vitest) and 41 end-to-end tests (Playwright). They include the .ics export, the what-if re-score, a share link reopened in a fresh tab, the template library, OCR of a photographed page and of an image-only PDF with a check that no request leaves the origin, one that feeds in an invented quote and checks that it is rejected, one that checks the instant demo never claims an AI call, one that checks the recorded review makes zero API requests, and a 375 px mobile and keyboard pass.
 - Deployed on Vercel. Code is MIT-licensed. AI assistance: development used an AI coding assistant (Claude Code); the demo video's narration is a synthetic voice (Google Cloud Text-to-Speech).
 
 ## How well does it work? (honest numbers)
@@ -118,17 +118,19 @@ Not legal advice. The "relevant law" references come from a separate AI-assisted
 
 ## Gallery order (upload in this order)
 1. `docs/screenshots/11-recorded-ai.png`: results with the recorded Claude review (17 of 17 AI claims verified). Also use it as the project thumbnail (crop to 3:2).
-2. `docs/screenshots/14-deadlines.png`: deadline calendar, renewal opt-out date with the verbatim clause and the .ics export
-3. `docs/screenshots/15-what-if.png`: "What if we rewrite it?", the counter-proposal applied and re-scored live (92 → 91)
-4. `docs/screenshots/13-market-check.png`: a finding card with its CUAD market check
-5. `docs/screenshots/10-compare.png`: compare versions, what changed and who it favours
-6. `docs/screenshots/16-template-library.png`: one-click real open-licence templates (Common Paper, CC BY 4.0)
-7. `docs/screenshots/12-cuad-real.png`: a real third-party contract (CUAD) with its recorded Claude review
-8. `docs/screenshots/05-finding-focus.png`: verbatim quote ↔ highlighted clause, counter-proposal
-9. `docs/screenshots/06-redline.png`: word-level redline + .docx with tracked changes
-10. `docs/screenshots/02-setup.png`: "Which party are you?" + privacy-aware AI toggle
-11. `docs/architecture.png`: architecture diagram
-12. `docs/screenshots/09-mobile-results-dark.png`: mobile, dark mode
+2. `docs/screenshots/17-relevant-law.png`: §3.2 finding with "Relevant law to check" (BGB §288, Directive 2011/7/EU Art. 7(2)), filtered to the contract's German governing law, official links, "Not legal advice" (capture from the live site after the citation fix; file not created yet)
+3. `docs/screenshots/18-coverage.png`: Coverage tab, "What we did not check" blind spots (capture after the fix; file not created yet)
+4. `docs/screenshots/14-deadlines.png`: deadline calendar, renewal opt-out date with the verbatim clause and the .ics export
+5. `docs/screenshots/15-what-if.png`: "What if we rewrite it?", the counter-proposal applied and re-scored live (92 → 91)
+6. `docs/screenshots/13-market-check.png`: a finding card with its CUAD market check
+7. `docs/screenshots/10-compare.png`: compare versions, what changed and who it favours
+8. `docs/screenshots/16-template-library.png`: one-click real open-licence templates (Common Paper, CC BY 4.0)
+9. `docs/screenshots/12-cuad-real.png`: a real third-party contract (CUAD) with its recorded Claude review
+10. `docs/screenshots/05-finding-focus.png`: verbatim quote ↔ highlighted clause, counter-proposal
+11. `docs/screenshots/06-redline.png`: word-level redline + .docx with tracked changes
+12. `docs/screenshots/02-setup.png`: "Which party are you?" + privacy-aware AI toggle
+13. `docs/architecture.png`: architecture diagram
+14. `docs/screenshots/09-mobile-results-dark.png`: mobile, dark mode
 
 ## YouTube description (paste as is)
 ClauseRadar AI: a contract risk radar that shows its work. Pick your side of the deal; every AI flag is backed by a verbatim quote from the contract. Not legal advice. Sample contracts are fictional; the real contract is from CUAD (CC BY 4.0). Narration: synthetic voice (Google Cloud TTS).
@@ -137,20 +139,17 @@ Live demo: https://clauseradar-ai.vercel.app
 Code: https://github.com/ozgundoganbatuhan-lang/clauseradar-ai
 
 0:00 Result first: the uncapped penalty
-0:15 Pick your side
-0:23 Rules + a recorded Claude review (no API call)
+0:15 Pick your side · rules + a recorded Claude review (no API call)
 0:46 Trust panel: verified quotes · FX stress test
-1:18 Finding ↔ clause · counter-proposal
-1:33 Market check vs 510 real contracts (CUAD)
-1:51 Flip sides: same contract, different radar
-2:01 Tracked-changes .docx · negotiation e-mail
-2:12 Compare versions: who does the revision favour?
-2:20 New: deadline calendar (.ics) · what-if live redline
-2:28 Honest evaluation: 80 real contracts, held-out test
-2:43 On-device OCR · 132 unit + 40 e2e tests
-2:54 End
+1:14 Finding ↔ clause · counter-proposal
+1:30 Market check vs 510 real contracts (CUAD)
+1:48 New: relevant law, filtered by governing law · coverage blind spots
+2:08 Tracked-changes .docx · negotiation e-mail
+2:19 Compare versions · deadline calendar (.ics) · what-if live redline
+2:32 Honest evaluation: 80 real contracts, held-out test
+2:47 On-device OCR · 156 unit + 41 e2e tests
 
 ---
 
 ## Founder fills before submit
-- [ ] YouTube Unlisted link of the final cut (`docs/video/draft/clauseradar-v5-cut.mp4`, local only) → paste into the Devpost video field and the Links section above.
+- [ ] YouTube Unlisted link of the final cut (`docs/video/draft/clauseradar-v6-cut.mp4`, 2:58.2, local only; subtitles `clauseradar-v6-cut.en.srt`) → paste into the Devpost video field and the Links section above.

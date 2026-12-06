@@ -109,7 +109,16 @@ test('plain-English toggle and the before-you-sign checklist print view', async 
   await expect(page.getByTestId('plain-grade')).toContainText(/grade \d+ → \d+/);
   await page.evaluate(() => (window.print = () => document.body.setAttribute('data-printed', document.body.className)));
   await page.getByTestId('print-checklist').click();
+  // Step 1: an on-screen preview, no print dialog yet.
+  const pv = page.getByTestId('checklist-preview');
+  await expect(pv).toBeVisible();
+  await expect(pv).toContainText('Fix before signing (14)');
+  expect(await page.evaluate(() => document.body.getAttribute('data-printed'))).toBeNull();
+  // Step 2: print from the preview.
+  await page.getByTestId('checklist-print-now').click();
   expect(await page.evaluate(() => document.body.getAttribute('data-printed'))).toContain('printing-checklist');
+  await page.getByTestId('checklist-close').click();
+  await expect(pv).toBeHidden();
   await page.evaluate(() => document.body.classList.add('printing-checklist'));
   await page.emulateMedia({ media: 'print' });
   const cl = page.getByTestId('checklist');
